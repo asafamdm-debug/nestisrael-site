@@ -834,6 +834,7 @@ def build():
              "> " + ORG_LD["description"], "",
              lang_text(foot, "en"), "",
              "Website: %s/ (English and Hebrew). Free 20-minute intro call: %s/#contact. WhatsApp: %s." % (SITE, SITE, PHONE),
+             "Address: %s, %s, Israel." % (ORG_LD["address"]["streetAddress"], ORG_LD["address"]["addressLocality"]),
              "",
              "## Key facts", ""]
     for li in KEY_FACTS():
