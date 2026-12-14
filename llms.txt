@@ -63,3 +63,4 @@ Every page above also exists in Hebrew under https://nestisrael.com/he/ (for exa
 
 - [Full text of all pages](https://nestisrael.com/llms-full.txt)
 - [Privacy policy](https://nestisrael.com/privacy.html)
+- [Accessibility statement](https://nestisrael.com/accessibility.html)

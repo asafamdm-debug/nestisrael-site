@@ -798,7 +798,7 @@ body.an-open{overflow:hidden}
 .cs-credit{margin:0;max-width:34ch;font-weight:500}
 #form .bk-c{display:none}#form:has(input[name="book"][value="consult"]:checked) .bk-c{display:inline}#form:has(input[name="book"][value="consult"]:checked) .bk-i{display:none}
 </style>
-<link rel="stylesheet" href="refine.css?v=5">
+<link rel="stylesheet" href="refine.css?v=6">
 <style>
 /* design pass Dec 2026: phone fixes */
 @media(max-width:760px){
@@ -812,7 +812,7 @@ body.an-open{overflow:hidden}
 </style>
 </head>
 <body class="intro">
-<a class="skip" href="#" data-skip><span class="en">Skip to content</span><span class="he">דלגו לתוכן</span></a>
+<a class="skip" href="#home" data-skip><span class="en">Skip to content</span><span class="he">דלגו לתוכן</span></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="door" viewBox="0 0 16 20"><path d="M2 19V8a6 6 0 0 1 12 0v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10.4" cy="13" r="1.1" fill="currentColor"/></symbol>
 <symbol id="doorl" viewBox="0 0 40 52"><path d="M3 51V20a17 17 0 0 1 34 0v31" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 51h34" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="29" cy="34" r="1.6" fill="currentColor"/></symbol>
@@ -823,15 +823,15 @@ body.an-open{overflow:hidden}
 
 <header class="top" id="top">
 <div class="in hbar">
-<a class="logo" href="#home" aria-label="NestIsrael, home"><span class="l1">NEST</span><span class="l2">ISRAEL</span></a>
-<nav class="nav" aria-label="Main">
+<a class="logo" href="#home" aria-label="NestIsrael, home" data-al-he="NestIsrael, דף הבית"><span class="l1">NEST</span><span class="l2">ISRAEL</span></a>
+<nav class="nav" aria-label="Main" data-al-he="ראשי">
 <a href="/packages/" data-nav="packages"><span class="en">Packages</span><span class="he">חבילות</span></a><a href="/your-home/" data-nav="yourhome"><span class="en">Your home</span><span class="he">הבית</span></a><a href="/tax-benefits/" data-nav="taxes"><span class="en">Tax benefits</span><span class="he">הטבות מס</span></a>
 <a href="/how-it-works/" data-nav="how"><span class="en">How it works</span><span class="he">איך זה עובד</span></a>
 <a href="/returning-residents/" data-nav="returning"><span class="en">Coming home</span><span class="he">חוזרים הביתה</span></a>
 <a href="/guides/" data-nav="guides"><span class="en">Guides</span><span class="he">מדריכים</span></a>
 </nav>
 <div class="hr">
-<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-l="he" aria-pressed="false" lang="he" aria-label="עברית">עב</button></div>
+<div class="lang" role="group" aria-label="Language" data-al-he="שפה"><button type="button" data-l="en" aria-pressed="true" lang="en">EN<span class="vh"> English</span></button><span aria-hidden="true">/</span><button type="button" data-l="he" aria-pressed="false" lang="he">עב<span class="vh"> עברית</span></button></div>
 <a class="btn cta" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a>
 <button type="button" class="btn ghost menu-b" id="menu-b" aria-expanded="false" aria-controls="msheet"><span class="en">Menu</span><span class="he">תפריט</span></button>
 </div>
@@ -840,9 +840,9 @@ body.an-open{overflow:hidden}
 
 <div class="rprog" id="rprog" hidden aria-hidden="true"></div>
 
-<div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Menu" data-al-he="תפריט" hidden>
 <div class="mtop"><a class="logo" href="#home"><span class="l1">NEST</span><span class="l2">ISRAEL</span></a><button type="button" class="btn ghost" id="menu-x"><span class="en">Close</span><span class="he">סגירה</span></button></div>
-<nav aria-label="Menu">
+<nav aria-label="Menu" data-al-he="תפריט">
 <a href="#home" data-nav="home"><span class="en">Home</span><span class="he">דף הבית</span><span class="ar" aria-hidden="true">→</span></a>
 <a href="/packages/" data-nav="packages"><span class="en">Packages</span><span class="he">חבילות</span><span class="ar" aria-hidden="true">→</span></a>
 <a href="/your-home/" data-nav="yourhome"><span class="en">Your home</span><span class="he">הבית</span><span class="ar" aria-hidden="true">→</span></a>
@@ -868,9 +868,9 @@ body.an-open{overflow:hidden}
 <div class="acts"><a class="btn" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a><button type="button" class="lnk" data-open-ask><span class="en">Ask a question</span><span class="he">שאלו אותנו</span><span class="ar" aria-hidden="true">→</span></button></div>
 <p class="note"><span class="en">20 minutes, in English or Hebrew.</span><span class="he">20 דקות, באנגלית או בעברית.</span></p>
 </div>
-<figure class="arch h-tall"><img src="img/telaviv.jpg" alt="Illustration: a white Bauhaus building in Tel Aviv with Israeli flags on the roof and on a balcony" width="1200" height="1500"></figure>
-<figure class="h-small"><div class="pic"><img src="img/kotel.jpg" alt="Illustration: the Western Wall in Jerusalem, caper bushes in the stones and Israeli flags above" width="1350" height="900"></div></figure>
-<nav class="h-list" aria-label="Where are you in your move?">
+<figure class="arch h-tall"><img src="img/telaviv.jpg" alt="Illustration: a white Bauhaus building in Tel Aviv with Israeli flags on the roof and on a balcony" data-alt-he="איור: בניין באוהאוס לבן בתל אביב, עם דגלי ישראל על הגג ועל מרפסת" width="1200" height="1500"></figure>
+<figure class="h-small"><div class="pic"><img src="img/kotel.jpg" alt="Illustration: the Western Wall in Jerusalem, caper bushes in the stones and Israeli flags above" data-alt-he="איור: הכותל המערבי בירושלים, שיחי צלף בין האבנים ודגלי ישראל מעליו" width="1350" height="900"></div></figure>
+<nav class="h-list" aria-label="Where are you in your move?" data-al-he="איפה אתם במעבר?">
 <p class="label"><span class="en">Where are you in your move?</span><span class="he">איפה אתם במעבר?</span></p>
 <ul class="paths">
 <li><a href="/packages/" data-path="oleh"><span><span class="en">Planning aliyah</span><span class="he">מתכננים עלייה</span></span><span class="ar" aria-hidden="true">→</span></a></li>
@@ -896,7 +896,7 @@ body.an-open{overflow:hidden}
 
 <section class="sec alt" id="home-founder">
 <div class="in g12 fs">
-<figure class="c4 pic fpic"><img src="img/assaf.jpg" alt="Asaf Mimon, founder of NestIsrael" width="762" height="953" loading="lazy"></figure>
+<figure class="c4 pic fpic"><img src="img/assaf.jpg" alt="Asaf Mimon, founder of NestIsrael" data-alt-he="אסף מימון, מייסד NestIsrael" width="762" height="953" loading="lazy"></figure>
 <div class="c8">
 <p class="label"><span class="en">Why I started NestIsrael</span><span class="he">למה הקמתי את NestIsrael</span></p>
 <p class="fq"><span class="en">“My wife made aliyah from South Africa. I was next to her for every form, every queue and every phone call in Hebrew.”</span><span class="he">״אשתי עלתה לארץ מדרום אפריקה. הייתי לצידה בכל טופס, בכל תור ובכל שיחת טלפון בעברית.״</span></p>
@@ -948,7 +948,7 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- PACKAGES -->
-<main class="view" id="packages" data-view="packages" data-title="Relocation packages for moving to Israel: Nest Solo and Nest Family" data-desc="Two relocation tracks with one case manager: Nest Solo from $990 and Nest Family from $3,490, VAT included. AI assistant 24/7, a human assistant in office hours." hidden>
+<main class="view" id="packages" data-view="packages" data-title="Relocation packages for moving to Israel: Nest Solo and Nest Family" data-title-he="חבילות ליווי למעבר לישראל: מסלול סולו ומסלול משפחות" data-desc="Two relocation tracks with one case manager: Nest Solo from $990 and Nest Family from $3,490, VAT included. AI assistant 24/7, a human assistant in office hours." hidden>
 <section class="sec phead phead-top"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Support packages</span><span class="he">חבילות ליווי</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">Moving to Israel is a big step, and for many people a hard one. As a concierge service, we do the work with you and for you. Tell us who is moving, and we’ll show you what the support looks like.</span><span class="he">מעבר לישראל הוא צעד גדול, ולא פעם גם קשה. כשירות קונסיירז׳, אנחנו עושים את העבודה איתכם ובשבילכם. ספרו לנו מי עובר, ונראה לכם איך ייראה הליווי.</span></p><p class="motto motto-s"><span class="en">You make the decisions, and we do the running around.</span><span class="he">אתם מחליטים, ואנחנו עושים בשבילכם את הריצות.</span></p></div>
@@ -996,7 +996,7 @@ body.an-open{overflow:hidden}
 <section class="mistakes" aria-labelledby="mk-h"><h2 class="h3s" id="mk-h"><span class="en">What small mistakes can cost</span><span class="he">כמה יכולות לעלות טעויות קטנות</span></h2><p class="mute mk-lead"><span class="en">A few examples, with numbers from our guides.</span><span class="he">כמה דוגמאות, עם מספרים מהמדריכים שלנו.</span></p><ul class="mks"><li><p class="mk-t"><span class="en">Starting the arnona discount at the wrong home</span><span class="he">הנחת הארנונה מתחילה בדירה הלא נכונה</span></p><p class="mk-c"><span class="en">About ₪6,300 in our example, when arnona is ₪7,000 a year.</span><span class="he">כ-6,300 ₪ בדוגמה שלנו, כשהארנונה היא 7,000 ₪ בשנה.</span></p></li><li><p class="mk-t"><span class="en">Buying outside the purchase-tax window</span><span class="he">קנייה מחוץ לחלון של מס הרכישה</span></p><p class="mk-c"><span class="en">About ₪62,900 on a ₪3,500,000 single home.</span><span class="he">כ-62,900 ₪ על דירה יחידה ב-3,500,000 ₪.</span></p></li><li><p class="mk-t"><span class="en">Giving guarantees above the legal cap</span><span class="he">ערבויות מעל התקרה החוקית</span></p><p class="mk-c"><span class="en">On a ₪6,500 rent, the cap is ₪19,500: the lower of three months’ rent or a third of the lease.</span><span class="he">בשכירות של 6,500 ₪ התקרה היא 19,500 ₪: הנמוך מבין שלושה חודשי שכירות לבין שליש מתקופת החוזה.</span></p></li><li><p class="mk-t"><span class="en">A container that lands before your lease</span><span class="he">מכולה שמגיעה לפני החוזה</span></p><p class="mk-c"><span class="en">Storage fees until you have somewhere to put it.</span><span class="he">דמי אחסון עד שיש לכם לאן להכניס אותה.</span></p></li><li><p class="mk-t"><span class="en">Driving on your foreign licence after the first year</span><span class="he">נהיגה ברישיון הזר אחרי השנה הראשונה</span></p><p class="mk-c"><span class="en">Your car insurance may not cover you.</span><span class="he">ביטוח הרכב עלול לא לכסות אתכם.</span></p></li></ul><p class="small mute"><span class="en">Examples, not promises. Your figures depend on your case.</span><span class="he">דוגמאות, לא הבטחות. המספרים שלכם תלויים במקרה שלכם.</span></p></section>
 <section class="incl" aria-labelledby="incl-h">
 <h2 class="h3s" id="incl-h"><span class="en">What’s included, explained</span><span class="he">מה כלול, בפירוט</span></h2>
-<div class="itabs" role="tablist" aria-label="Packages">
+<div class="itabs" role="tablist" aria-label="Packages" data-al-he="חבילות">
 <button type="button" role="tab" class="itab" id="tab-family" data-tab="family" aria-controls="track-family" aria-selected="true"><span class="en">Nest Family</span><span class="he">מסלול משפחות</span></button>
 <button type="button" role="tab" class="itab" id="tab-solo" data-tab="solo" aria-controls="track-solo" aria-selected="false" tabindex="-1"><span class="en">Nest Solo</span><span class="he">מסלול סולו</span></button>
 </div>
@@ -1018,7 +1018,7 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- YOUR HOME -->
-<main class="view" id="yourhome" data-view="yourhome" data-title="Renting or buying a home in Israel with a licensed broker" data-desc="Our specialty: renting or buying a home in Israel. Market research, recent deals, schools and neighbourhoods, then a licensed broker who negotiates for you." hidden>
+<main class="view" id="yourhome" data-view="yourhome" data-title="Renting or buying a home in Israel with a licensed broker" data-title-he="שכירות וקניית דירה בישראל עם מתווך נדל״ן מורשה" data-desc="Our specialty: renting or buying a home in Israel. Market research, recent deals, schools and neighbourhoods, then a licensed broker who negotiates for you." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Your home in Israel</span><span class="he">הבית שלכם בישראל</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">Our specialty: renting, buying or both, at the pace that suits you.</span><span class="he">ההתמחות שלנו: שכירות, קנייה או שתיהן, בקצב שמתאים לכם.</span></p><p class="small yh-by"><span class="en">Led by Asaf Mimon, licensed real-estate broker in Israel, with real-estate work in Israel, Greece and Ukraine.</span><span class="he">בהובלת אסף מימון, מתווך נדל״ן מורשה בישראל, שעוסק בנדל״ן בישראל, ביוון ובאוקראינה.</span></p><p class="mute yh-back"><span class="en">Been away for years? Prices and neighbourhoods have changed. We’ll show you where they stand today.</span><span class="he">הייתם בחו״ל כמה שנים? המחירים והשכונות השתנו. נראה לכם איפה הם עומדים היום.</span></p></div>
@@ -1052,7 +1052,7 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- TAX BENEFITS -->
-<main class="view" id="taxes" data-view="taxes" data-title="Tax benefits for olim and returning residents in 2026" data-desc="What new olim, returning residents and veteran returning residents can get in 2026: income tax exemptions, credit points, purchase tax, arnona and customs, with examples." hidden>
+<main class="view" id="taxes" data-view="taxes" data-title="Tax benefits for olim and returning residents in 2026" data-title-he="הטבות מס לעולים חדשים ולתושבים חוזרים ב-2026" data-desc="What new olim, returning residents and veteran returning residents can get in 2026: income tax exemptions, credit points, purchase tax, arnona and customs, with examples." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Tax benefits</span><span class="he">הטבות מס</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">What new olim and returning residents can get, as of 2026. Timing matters.</span><span class="he">מה מגיע לעולים חדשים ולתושבים חוזרים, נכון ל-2026. התזמון משנה.</span></p></div>
@@ -1080,14 +1080,14 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- HOW IT WORKS -->
-<main class="view" id="how" data-view="how" data-title="How our relocation concierge works" data-desc="One case manager, a written plan and a network of licensed professionals. How the NestIsrael relocation concierge runs your move to Israel." hidden>
+<main class="view" id="how" data-view="how" data-title="How our relocation concierge works" data-title-he="איך עובד שירות הקונסיירז׳ למעבר לישראל" data-desc="One case manager, a written plan and a network of licensed professionals. How the NestIsrael relocation concierge runs your move to Israel." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">How it works</span><span class="he">איך זה עובד</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">One case manager runs your move, from the first plan to your first months, and brings in licensed professionals for the rest.</span><span class="he">מנהל תיק אחד מנהל את המעבר שלכם, מהתוכנית הראשונה ועד החודשים הראשונים, ומביא אנשי מקצוע מוסמכים לכל השאר.</span></p></div>
 </div></section>
 
 <section class="sec" id="timeline" style="padding-top:0"><div class="in g12 tl">
-<figure class="c4 arch"><img loading="lazy" src="img/map.jpg" alt="Illustration: a map of the Land of Israel, with a flight path landing near Tel Aviv and an Israeli flag" width="1200" height="1500"></figure>
+<figure class="c4 arch"><img loading="lazy" src="img/map.jpg" alt="Illustration: a map of the Land of Israel, with a flight path landing near Tel Aviv and an Israeli flag" data-alt-he="איור: מפה של ארץ ישראל, עם מסלול טיסה שנוחת ליד תל אביב ודגל ישראל" width="1200" height="1500"></figure>
 <div class="c8">
 <h2><span class="en">The move, in three phases</span><span class="he">המעבר, בשלושה שלבים</span></h2>
 <div class="phases">
@@ -1105,7 +1105,7 @@ body.an-open{overflow:hidden}
 <div class="in">
 <div class="g12 shead"><h2 class="c7"><span class="en">A move to Israel usually means ten different doors. With us, there is one person to go to.</span><span class="he">מעבר לישראל הוא בדרך כלל עשר דלתות שונות. אצלנו יש אדם אחד לפנות אליו.</span></h2><p class="c5 mute"><span class="en">We coordinate. Licensed professionals advise, and you hire them directly.</span><span class="he">אנחנו מתאמים. אנשי מקצוע מוסמכים מייעצים, ואתם שוכרים אותם ישירות.</span></p></div>
 <div class="doors" id="doors">
-<ul class="dgrid" aria-label="Ten doors">
+<ul class="dgrid" role="list" aria-label="Ten doors" data-al-he="עשר דלתות">
 <li class="door" style="--i:0"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Broker</span><span class="he">מתווך</span></span></li>
 <li class="door" style="--i:1"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Lawyer</span><span class="he">עורך דין</span></span></li>
 <li class="door" style="--i:2"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Bank</span><span class="he">בנק</span></span></li>
@@ -1145,7 +1145,7 @@ body.an-open{overflow:hidden}
 </div></section>
 
 <section class="sec" id="about" style="padding-top:0"><div class="in g12 fs">
-<figure class="c4 pic fpic"><img src="img/assaf.jpg" alt="Asaf Mimon, founder of NestIsrael" width="762" height="953" loading="lazy"></figure>
+<figure class="c4 pic fpic"><img src="img/assaf.jpg" alt="Asaf Mimon, founder of NestIsrael" data-alt-he="אסף מימון, מייסד NestIsrael" width="762" height="953" loading="lazy"></figure>
 <div class="c8">
 <p class="label"><span class="en">Why I started NestIsrael</span><span class="he">למה הקמתי את NestIsrael</span></p>
 <h2 style="margin-bottom:24px"><span class="en">It started at home.</span><span class="he">זה התחיל בבית.</span></h2>
@@ -1170,14 +1170,14 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- RETURNING -->
-<main class="view" id="returning" data-view="returning" data-title="Moving back to Israel: help for returning residents" data-desc="Coming back to Israel after years abroad: tax benefits by years abroad, customs, health insurance and finding a home." hidden>
+<main class="view" id="returning" data-view="returning" data-title="Moving back to Israel: help for returning residents" data-title-he="חוזרים לישראל אחרי שנים בחו״ל: ליווי לתושבים חוזרים" data-desc="Coming back to Israel after years abroad: tax benefits by years abroad, customs, health insurance and finding a home." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Coming back to Israel after years abroad?</span><span class="he">חוזרים לישראל אחרי שנים בחו״ל?</span></h1>
 <p class="lead" style="margin-top:24px"><span class="en">Coming home has its own offices, deadlines and benefits, and they change with the years you were away. We open the files with you before the flight, find the home, and walk you through the first offices after you land.</span><span class="he">לחזרה הביתה יש משרדים, מועדים והטבות משלה, והם משתנים לפי השנים שהייתם בחו״ל. אנחנו פותחים איתכם את התיקים לפני הטיסה, מוצאים את הבית, ומלווים אתכם במשרדים הראשונים אחרי הנחיתה.</span></p></div>
-<figure class="c5 pic rpic"><img loading="lazy" src="img/rooftops.jpg" alt="Illustration: rooftops with solar water heaters, an Israeli flag and a string of small flags, the sea behind them" width="1350" height="900"></figure>
+<figure class="c5 pic rpic"><img loading="lazy" src="img/rooftops.jpg" alt="Illustration: rooftops with solar water heaters, an Israeli flag and a string of small flags, the sea behind them" data-alt-he="איור: גגות עם דודי שמש, דגל ישראל ושרשרת דגלונים, והים מאחוריהם" width="1350" height="900"></figure>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
-<div class="seg yseg" role="group" aria-label="Years abroad"><span class="label"><span class="en">Years abroad</span><span class="he">שנים בחו״ל</span></span><button type="button" data-y="2" aria-pressed="true"><span class="en">2+</span><span class="he">2+</span></button><button type="button" data-y="6" aria-pressed="false"><span class="en">6 to 10</span><span class="he">6 עד 10</span></button><button type="button" data-y="10" aria-pressed="false"><span class="en">10+</span><span class="he">10+</span></button></div>
+<div class="seg yseg" role="group" aria-label="Years abroad" data-al-he="שנים בחו״ל"><span class="label"><span class="en">Years abroad</span><span class="he">שנים בחו״ל</span></span><button type="button" data-y="2" aria-pressed="true"><span class="en">2+</span><span class="he">2+</span></button><button type="button" data-y="6" aria-pressed="false"><span class="en">6 to 10</span><span class="he">6 עד 10</span></button><button type="button" data-y="10" aria-pressed="false"><span class="en">10+</span><span class="he">10+</span></button></div>
 <div class="yrs">
 <div class="yr blk act" data-y="2"><p class="fig"><span class="en">2+ years</span><span class="he">2+ שנים</span></p><p class="label"><span class="en">Returning resident</span><span class="he">תושב חוזר</span></p>
 <ul class="dash"><li><span class="en">Ministry of Aliyah support for 24 months from your return</span><span class="he">סיוע ממשרד העלייה והקליטה במשך 24 חודשים מיום החזרה</span></li><li><span class="en">Household goods without tax, in up to two shipments within nine months</span><span class="he">חפצי בית בלי מסים, בעד שני משלוחים בתוך תשעה חודשים</span></li><li><span class="en">Possible Ministry support for up to three months in your first year</span><span class="he">תמיכה אפשרית מהמשרד עד שלושה חודשים בשנה הראשונה</span></li></ul></div>
@@ -1195,7 +1195,7 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- PLAN -->
-<main class="view" id="plan" data-view="plan" data-title="Your personal plan for moving to Israel" data-desc="Answer a few questions and get a step-by-step plan for your move to Israel." hidden>
+<main class="view" id="plan" data-view="plan" data-title="Your personal plan for moving to Israel" data-title-he="התוכנית האישית שלכם למעבר לישראל" data-desc="Answer a few questions and get a step-by-step plan for your move to Israel." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Your move, step by step</span><span class="he">המעבר שלכם, צעד אחר צעד</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">Answer a few questions and get a plan for your move, with the benefits you may be entitled to. Your ticks stay on this device.</span><span class="he">עונים על כמה שאלות ומקבלים תוכנית למעבר, עם ההטבות שאולי מגיעות לכם. הסימונים נשמרים במכשיר הזה.</span></p></div>
@@ -1203,26 +1203,26 @@ body.an-open{overflow:hidden}
 <section class="sec" style="padding-top:0"><div class="in g12 pg">
 <div class="c5 pq">
 <div class="q"><p class="label"><span class="en">Where are you in your move?</span><span class="he">איפה אתם במעבר?</span></p>
-<div class="chips" role="group" aria-label="Where are you in your move?">
+<div class="chips" role="group" aria-label="Where are you in your move?" data-al-he="איפה אתם במעבר?">
 <button type="button" data-k="path" data-v="oleh"><span class="en">Planning aliyah</span><span class="he">מתכננים עלייה</span></button>
 <button type="button" data-k="path" data-v="back"><span class="en">Coming back to Israel</span><span class="he">חוזרים לישראל</span></button>
 <button type="button" data-k="path" data-v="here"><span class="en">Already in Israel</span><span class="he">כבר בישראל</span></button>
 <button type="button" data-k="path" data-v="work"><span class="en">Moving for work</span><span class="he">עוברים בשביל עבודה</span></button>
 </div></div>
 <div class="q" id="q-years"><p class="label"><span class="en">How long did you live abroad?</span><span class="he">כמה זמן גרתם בחו״ל?</span></p>
-<div class="chips" role="group" aria-label="Years abroad">
+<div class="chips" role="group" aria-label="Years abroad" data-al-he="שנים בחו״ל">
 <button type="button" data-k="years" data-v="2"><span class="en">2 to 6 years</span><span class="he">2 עד 6 שנים</span></button>
 <button type="button" data-k="years" data-v="6"><span class="en">6 to 10 years</span><span class="he">6 עד 10 שנים</span></button>
 <button type="button" data-k="years" data-v="10"><span class="en">10 years or more</span><span class="he">10 שנים ומעלה</span></button>
 </div></div>
 <div class="q"><p class="label"><span class="en">Your home</span><span class="he">הבית</span></p>
-<div class="chips" role="group" aria-label="Your home">
+<div class="chips" role="group" aria-label="Your home" data-al-he="הבית">
 <button type="button" data-k="home" data-v="rent"><span class="en">Renting</span><span class="he">שכירות</span></button>
 <button type="button" data-k="home" data-v="buy"><span class="en">Buying</span><span class="he">קנייה</span></button>
 <button type="button" data-k="home" data-v="unsure"><span class="en">Not sure yet</span><span class="he">עוד לא יודעים</span></button>
 </div></div>
 <div class="q"><p class="label"><span class="en">Children moving with you?</span><span class="he">ילדים עוברים איתכם?</span></p>
-<div class="chips" role="group" aria-label="Children">
+<div class="chips" role="group" aria-label="Children" data-al-he="ילדים">
 <button type="button" data-k="kids" data-v="yes"><span class="en">Yes</span><span class="he">כן</span></button>
 <button type="button" data-k="kids" data-v="no"><span class="en">No</span><span class="he">לא</span></button>
 </div></div>
@@ -1248,14 +1248,14 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- GUIDES -->
-<main class="view" id="guides" data-view="guides" data-title="Guides for moving to Israel: renting, buying, taxes, first week" data-desc="Plain guides on moving to Israel, with sources: renting, buying, purchase tax, mortgages, arnona, taxes for olim, returning residents and the first week." hidden>
+<main class="view" id="guides" data-view="guides" data-title="Guides for moving to Israel: renting, buying, taxes, first week" data-title-he="מדריכים למעבר לישראל: שכירות, קנייה, מסים והשבוע הראשון" data-desc="Plain guides on moving to Israel, with sources: renting, buying, purchase tax, mortgages, arnona, taxes for olim, returning residents and the first week." hidden>
 <section class="sec phead"><div class="in g12">
 <div class="c7"><h1 class="title"><span class="en">Guides, laws and numbers</span><span class="he">מדריכים, חוקים ונתונים</span></h1></div>
 <div class="c5"><p class="lead"><span class="en">Plain answers to the questions people ask most, with the rules and sources behind them. Updated December 2026.</span><span class="he">תשובות פשוטות לשאלות שהכי שואלים, עם החוקים והמקורות שמאחוריהן. עודכן בדצמבר 2026.</span></p><p class="gfree"><span class="en">All our guides are free, and you can do a lot with them on your own. If you’d like someone to do it with you, we can help.</span><span class="he">כל המדריכים שלנו חינם, ואפשר לעשות איתם הרבה לבד. ואם תרצו שמישהו יעשה את זה איתכם, נשמח לעזור.</span></p><p class="g-lead"><button type="button" class="btn ghost" data-lead><span class="en">Get the full guide as a free PDF</span><span class="he">קבלו את המדריך המלא כ-PDF בחינם</span></button></p></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
 <div class="gsearch"><svg aria-hidden="true"><use href="#srch"/></svg><label for="gq" class="vh"><span class="en">Search the guides</span><span class="he">חיפוש במדריכים</span></label><input id="gq" type="search" autocomplete="off" data-en="Search the guides" data-he="חיפוש במדריכים" placeholder="Search the guides"></div>
-<div class="filters" role="group" aria-label="Filter guides" id="filters">
+<div class="filters" role="group" aria-label="Filter guides" data-al-he="סינון מדריכים" id="filters">
 <button type="button" data-c="all" aria-pressed="true"><span class="en">All guides</span><span class="he">כל המדריכים</span></button>
 <button type="button" data-c="arrive" aria-pressed="false"><span class="en">Arriving</span><span class="he">הגעה</span></button>
 <button type="button" data-c="home" aria-pressed="false"><span class="en">Renting and buying</span><span class="he">שכירות וקנייה</span></button>
@@ -1265,7 +1265,7 @@ body.an-open{overflow:hidden}
 </div>
 <h2 class="vh"><span class="en">All guides</span><span class="he">כל המדריכים</span></h2>
 <div class="idx" id="cards"></div>
-<p class="gempty" id="gempty" hidden><span class="en">No guide matches that yet.</span><span class="he">אין עדיין מדריך שמתאים לזה.</span> <button type="button" class="lnk" data-open-ask><span class="en">Ask a question</span><span class="he">שאלו אותנו</span></button></p>
+<p class="vh" id="gcount" role="status"></p><p class="gempty" id="gempty" hidden><span class="en">No guide matches that yet.</span><span class="he">אין עדיין מדריך שמתאים לזה.</span> <button type="button" class="lnk" data-open-ask><span class="en">Ask a question</span><span class="he">שאלו אותנו</span></button></p>
 <div class="kn">
 <h2 style="font-size:clamp(26px,2.6vw,34px);margin-bottom:28px"><span class="en">Key numbers for 2026</span><span class="he">מספרים חשובים ל-2026</span></h2>
 <div class="kgrid"><a class="k" href="/guides/purchase-tax/"><b>₪1,978,745</b><span class="en">Purchase tax is 0% on a single home up to this price</span><span class="he">מס רכישה 0% על דירה יחידה עד המחיר הזה</span></a>
@@ -1284,7 +1284,7 @@ body.an-open{overflow:hidden}
 </main>
 
 <!-- CONTACT -->
-<main class="view" id="contact" data-view="contact" data-title="Book a free intro call" data-desc="A free 20-minute call, in English or Hebrew, to see which relocation track fits, if any." hidden>
+<main class="view" id="contact" data-view="contact" data-title="Book a free intro call" data-title-he="קבעו שיחת היכרות חינם" data-desc="A free 20-minute call, in English or Hebrew, to see which relocation track fits, if any." hidden>
 <section class="sec phead" style="padding-bottom:var(--sec)"><div class="in g12 cg">
 <div class="c5">
 <h1 class="title"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></h1>
@@ -1302,14 +1302,14 @@ body.an-open{overflow:hidden}
 <label><input type="radio" name="book" value="intro" checked><span class="en">Free intro call, 20 minutes</span><span class="he">שיחת היכרות חינם, 20 דקות</span></label>
 <label><input type="radio" name="book" value="consult"><span class="en">Consultation, 1½ hours, $149</span><span class="he">פגישת ייעוץ, שעה וחצי, $149</span></label>
 </div></fieldset>
-<fieldset><legend class="label"><span class="en">Where are you in your move?</span><span class="he">איפה אתם במעבר?</span></legend>
+<fieldset><legend class="label"><span class="en">Where are you in your move?</span><span class="he">איפה אתם במעבר?</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></legend>
 <div class="rch">
 <label><input type="radio" name="sit" value="oleh"><span class="en">Planning aliyah</span><span class="he">מתכננים עלייה</span></label>
 <label><input type="radio" name="sit" value="back"><span class="en">Coming back to Israel</span><span class="he">חוזרים לישראל</span></label>
 <label><input type="radio" name="sit" value="here"><span class="en">Already in Israel</span><span class="he">כבר בישראל</span></label>
 <label><input type="radio" name="sit" value="work"><span class="en">Moving for work</span><span class="he">עוברים בשביל עבודה</span></label>
 </div></fieldset>
-<fieldset><legend class="label"><span class="en">Who is moving?</span><span class="he">מי עובר?</span></legend>
+<fieldset><legend class="label"><span class="en">Who is moving?</span><span class="he">מי עובר?</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></legend>
 <div class="rch">
 <label><input type="radio" name="who" value="solo"><span class="en">Just me</span><span class="he">רק אני</span></label>
 <label><input type="radio" name="who" value="couple"><span class="en">A couple</span><span class="he">זוג</span></label>
@@ -1317,7 +1317,7 @@ body.an-open{overflow:hidden}
 </div></fieldset>
 <fieldset><legend class="label"><span class="en">Your home in Israel</span><span class="he">הבית בישראל</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></legend>
 <div class="rch"><label><input type="radio" name="home" value="rent"><span class="en">Renting</span><span class="he">שכירות</span></label><label><input type="radio" name="home" value="buy"><span class="en">Buying</span><span class="he">קנייה</span></label><label><input type="radio" name="home" value="both"><span class="en">Rent first, buy later</span><span class="he">קודם שכירות, אחר כך קנייה</span></label><label><input type="radio" name="home" value="none"><span class="en">Not needed</span><span class="he">לא צריך</span></label></div></fieldset>
-<fieldset><legend class="label"><span class="en">When?</span><span class="he">מתי?</span></legend>
+<fieldset><legend class="label"><span class="en">When?</span><span class="he">מתי?</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></legend>
 <div class="rch">
 <label><input type="radio" name="when" value="3"><span class="en">Within 3 months</span><span class="he">תוך 3 חודשים</span></label>
 <label><input type="radio" name="when" value="12"><span class="en">In 3 to 12 months</span><span class="he">בעוד 3 עד 12 חודשים</span></label>
@@ -1327,8 +1327,8 @@ body.an-open{overflow:hidden}
 <div class="f"><label for="nm"><span class="en">Your name</span><span class="he">השם שלכם</span></label><input id="nm" name="nm" autocomplete="name" required aria-required="true"><p class="ferr" id="nm-err" role="alert" hidden><span class="en">Add your name.</span><span class="he">הוסיפו את השם שלכם.</span></p></div>
 <div class="f"><label for="em"><span class="en">WhatsApp number or email</span><span class="he">וואטסאפ או אימייל</span></label><input id="em" name="em" autocomplete="on" required aria-required="true"><p class="ferr" id="em-err" role="alert" hidden><span class="en">Add a WhatsApp number or an email, so we can reach you.</span><span class="he">הוסיפו מספר וואטסאפ או אימייל, כדי שנוכל לחזור אליכם.</span></p></div>
 </div>
-<p class="intr" id="intr" hidden><span class="en">Interested in:</span><span class="he">מתעניינים ב:</span> <b id="intr-t"></b> <button type="button" id="intr-x" aria-label="Remove">×</button></p>
-<details class="more" id="notes"><summary><span class="en">Add a note (optional)</span><span class="he">להוסיף הערה (לא חובה)</span></summary><label for="ms" class="vh">Note</label><textarea id="ms" name="ms"></textarea></details>
+<p class="intr" id="intr" hidden><span class="en">Interested in:</span><span class="he">מתעניינים ב:</span> <b id="intr-t"></b> <button type="button" id="intr-x" aria-label="Remove" data-al-he="הסרה">×</button></p>
+<details class="more" id="notes"><summary><span class="en">Add a note (optional)</span><span class="he">להוסיף הערה (לא חובה)</span></summary><label for="ms" class="vh"><span class="en">Note</span><span class="he">הערה</span></label><textarea id="ms" name="ms"></textarea></details>
 <div class="acts"><button class="btn" type="submit"><span class="bk-i"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></span><span class="bk-c"><span class="en">Book the consultation</span><span class="he">לקביעת פגישת הייעוץ</span></span></button><span class="small"><span class="bk-i"><span class="en">Free, 20 minutes, in English or Hebrew.</span><span class="he">חינם, 20 דקות, באנגלית או בעברית.</span></span><span class="bk-c"><span class="en">1½ hours, $149, credited in full if you take a package.</span><span class="he">שעה וחצי, $149, מזוכה במלואה אם לוקחים חבילה.</span></span></span></div>
 <p class="done" id="done" hidden role="status"></p>
 </form>
@@ -1390,8 +1390,8 @@ body.an-open{overflow:hidden}
 <p>תחזיקו תיקייה אחת, מודפסת וגם בטלפון, עם הדרכון, תעודת הזהות הזמנית, תעודת העולה, פרטי הבנק וחוזה השכירות. כמעט כל משרד מבקש חלק מהמסמכים האלה.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/olim.aspx">Bituach Leumi: Registration for new immigrants</a></li>
-<li><a href="https://www.kolzchut.org.il/he/המרת_רישיון_נהיגה_זר_לרישיון_נהיגה_ישראלי">כל זכות: המרת רישיון נהיגה זר</a></li>
+<li><a href="https://btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/olim.aspx" lang="en">Bituach Leumi: Registration for new immigrants</a></li>
+<li><a href="https://www.kolzchut.org.il/he/המרת_רישיון_נהיגה_זר_לרישיון_נהיגה_ישראלי" lang="he">כל זכות: המרת רישיון נהיגה זר</a></li>
 </ol>
 </article>
 <article class="post" id="guide-schools" data-cat="arrive" hidden>
@@ -1444,11 +1444,11 @@ body.an-open{overflow:hidden}
 <li>כשאפשר, בקרו בגן או בבית הספר לפני שבוחרים שכונה.</li>
 </ul></div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/רישום_לגן_ילדים">כל זכות: רישום לגן ילדים</a></li>
-<li><a href="https://meyda.education.gov.il/files/MinhalPedagogy/amchi/hoveret_rishum_alef_tashpaz.pdf">משרד החינוך: חוזר הרישום לבתי ספר ולגני ילדים</a></li>
-<li><a href="https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx">Tel Aviv-Yafo: Elementary schools</a></li>
-<li><a href="https://www.kolzchut.org.il/he/התאמות_בבחינות_הבגרות_לתלמידים_עולים">כל זכות: התאמות בבחינות הבגרות לתלמידים עולים</a></li>
-<li><a href="https://fs.knesset.gov.il/globaldocs/MMM/9d13b20d-12a2-ed11-8152-005056aac6c3/2_9d13b20d-12a2-ed11-8152-005056aac6c3_11_20024.pdf">מרכז המחקר של הכנסת: שעות עברית לתלמידים עולים</a></li>
+<li><a href="https://www.kolzchut.org.il/he/רישום_לגן_ילדים" lang="he">כל זכות: רישום לגן ילדים</a></li>
+<li><a href="https://meyda.education.gov.il/files/MinhalPedagogy/amchi/hoveret_rishum_alef_tashpaz.pdf" lang="he">משרד החינוך: חוזר הרישום לבתי ספר ולגני ילדים</a></li>
+<li><a href="https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx" lang="en">Tel Aviv-Yafo: Elementary schools</a></li>
+<li><a href="https://www.kolzchut.org.il/he/התאמות_בבחינות_הבגרות_לתלמידים_עולים" lang="he">כל זכות: התאמות בבחינות הבגרות לתלמידים עולים</a></li>
+<li><a href="https://fs.knesset.gov.il/globaldocs/MMM/9d13b20d-12a2-ed11-8152-005056aac6c3/2_9d13b20d-12a2-ed11-8152-005056aac6c3_11_20024.pdf" lang="he">מרכז המחקר של הכנסת: שעות עברית לתלמידים עולים</a></li>
 </ol>
 </article>
 <article class="post" id="guide-returning" data-cat="arrive" hidden>
@@ -1519,15 +1519,15 @@ body.an-open{overflow:hidden}
 </ul>
 </div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/הגדרת_תושב_חוזר_-_משרד_הקליטה">כל זכות: הגדרת תושב חוזר במשרד הקליטה</a></li>
-<li><a href="https://www.gov.il/he/service/check-for-eligibility-status">gov.il: בדיקת זכאות למעמד במשרד העלייה והקליטה</a></li>
-<li><a href="https://www.kolzchut.org.il/he/תושב_חוזר">כל זכות: תושב חוזר</a></li>
-<li><a href="https://www.btl.gov.il/Audience/toshavChozer/Pages/kviatToshavut.aspx">ביטוח לאומי: קביעת תושבות לתושב חוזר</a></li>
-<li><a href="https://www.btl.gov.il/Insurance/Health_Insurance/Pages/pidyonHamtana.aspx">ביטוח לאומי: פדיון תקופת המתנה</a></li>
-<li><a href="https://www.kolzchut.org.il/he/הצטרפות_תושב_חוזר_לביטוח_בריאות">כל זכות: הצטרפות תושב חוזר לביטוח בריאות</a></li>
-<li><a href="https://www.btl.gov.il/benefits/Income_support/Pages/toshav_hozer.aspx">ביטוח לאומי: הבטחת הכנסה לתושב חוזר</a></li>
-<li><a href="https://www.gov.il/he/service/request-for-entitlement-exemption-for-returning-resident-student">gov.il: בקשת זכאות לפטור לתושבים חוזרים במכס</a></li>
-<li><a href="https://www.kolzchut.org.il/he/יבוא_חפצי_בית_ע%22י_תושב_חוזר">כל זכות: יבוא חפצי בית על ידי תושב חוזר</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הגדרת_תושב_חוזר_-_משרד_הקליטה" lang="he">כל זכות: הגדרת תושב חוזר במשרד הקליטה</a></li>
+<li><a href="https://www.gov.il/he/service/check-for-eligibility-status" lang="he">gov.il: בדיקת זכאות למעמד במשרד העלייה והקליטה</a></li>
+<li><a href="https://www.kolzchut.org.il/he/תושב_חוזר" lang="he">כל זכות: תושב חוזר</a></li>
+<li><a href="https://www.btl.gov.il/Audience/toshavChozer/Pages/kviatToshavut.aspx" lang="he">ביטוח לאומי: קביעת תושבות לתושב חוזר</a></li>
+<li><a href="https://www.btl.gov.il/Insurance/Health_Insurance/Pages/pidyonHamtana.aspx" lang="he">ביטוח לאומי: פדיון תקופת המתנה</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הצטרפות_תושב_חוזר_לביטוח_בריאות" lang="he">כל זכות: הצטרפות תושב חוזר לביטוח בריאות</a></li>
+<li><a href="https://www.btl.gov.il/benefits/Income_support/Pages/toshav_hozer.aspx" lang="he">ביטוח לאומי: הבטחת הכנסה לתושב חוזר</a></li>
+<li><a href="https://www.gov.il/he/service/request-for-entitlement-exemption-for-returning-resident-student" lang="he">gov.il: בקשת זכאות לפטור לתושבים חוזרים במכס</a></li>
+<li><a href="https://www.kolzchut.org.il/he/יבוא_חפצי_בית_ע%22י_תושב_חוזר" lang="he">כל זכות: יבוא חפצי בית על ידי תושב חוזר</a></li>
 </ol>
 </article>
 <article class="post" id="guide-returning-tax" data-cat="money" hidden>
@@ -1598,13 +1598,13 @@ body.an-open{overflow:hidden}
 <p>כדאי לתכנן את זה עם רואה החשבון לפני שקובעים תאריך טיסה. כמה שבועות לכאן או לכאן יכולים לשנות את ההטבה.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/הטבות_במס_לתושבים_חוזרים_ששהו_בחו%22ל_בין_6_ל-10_שנים">כל זכות: הטבות מס לתושבים חוזרים ששהו בחו״ל 6 עד 10 שנים</a></li>
-<li><a href="https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_לעולים_חדשים_ולתושבים_חוזרים_ותיקים">כל זכות: פטור ממס הכנסה לעולים ולתושבים חוזרים ותיקים</a></li>
-<li><a href="https://www.gov.il/he/service/tax-relief-new-immigrants">gov.il: בקשה למימוש הקלות מס לעולים ולתושבים חוזרים ותיקים 2026 עד 2030</a></li>
-<li><a href="https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf">רשות המסים: חוזר מס הכנסה 7/2026</a></li>
-<li><a href="https://www.shibolet.com/en/extension-of-the-period-of-eligibility-for-tax-benefits-for-new-immigrants-and-veteran-returning-residents/">Shibolet: extension of the eligibility period to 10 February 2027</a></li>
-<li><a href="https://www.bizportal.co.il/guides/news/article/20044403">ביזפורטל: התקרות לשנים 2026 עד 2030</a></li>
-<li><a href="https://www.mako.co.il/finances-money/Article-adae47f6ed92a91026.htm">mako: ביטול הפטור מדיווח מ-2026</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הטבות_במס_לתושבים_חוזרים_ששהו_בחו%22ל_בין_6_ל-10_שנים" lang="he">כל זכות: הטבות מס לתושבים חוזרים ששהו בחו״ל 6 עד 10 שנים</a></li>
+<li><a href="https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_לעולים_חדשים_ולתושבים_חוזרים_ותיקים" lang="he">כל זכות: פטור ממס הכנסה לעולים ולתושבים חוזרים ותיקים</a></li>
+<li><a href="https://www.gov.il/he/service/tax-relief-new-immigrants" lang="he">gov.il: בקשה למימוש הקלות מס לעולים ולתושבים חוזרים ותיקים 2026 עד 2030</a></li>
+<li><a href="https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf" lang="he">רשות המסים: חוזר מס הכנסה 7/2026</a></li>
+<li><a href="https://www.shibolet.com/en/extension-of-the-period-of-eligibility-for-tax-benefits-for-new-immigrants-and-veteran-returning-residents/" lang="en">Shibolet: extension of the eligibility period to 10 February 2027</a></li>
+<li><a href="https://www.bizportal.co.il/guides/news/article/20044403" lang="he">ביזפורטל: התקרות לשנים 2026 עד 2030</a></li>
+<li><a href="https://www.mako.co.il/finances-money/Article-adae47f6ed92a91026.htm" lang="he">mako: ביטול הפטור מדיווח מ-2026</a></li>
 </ol>
 </article>
 <article class="post" id="guide-renting" data-cat="home" hidden>
@@ -1655,11 +1655,11 @@ body.an-open{overflow:hidden}
 <p>עוד על הזכויות שלכם כשוכרים: <a href="/guides/fair-rental-law/">חוק שכירות הוגנת בשישה כללים</a>.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://www.hon.co.il/חוזה-שכירות/">הון: חוזה שכירות, סעיפי חובה ומגבלת ערבויות</a></li>
-<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין">כל זכות: זכותון ללקוחות של מתווכים</a></li>
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20014455">ביזפורטל: דמי תיווך בשכירות</a></li>
-<li><a href="https://landager.com/he/property-compliance/israel/national/overview">חוק שכירות הוגנת, סעיף 25ט: דמי תיווך</a></li>
-<li><a href="https://www.kolzchut.org.il/he/הגבלת_סכום_הערובה_שמותר_לדרוש_משוכר_דירה">כל זכות: הגבלת סכום הערובה</a></li>
+<li><a href="https://www.hon.co.il/חוזה-שכירות/" lang="he">הון: חוזה שכירות, סעיפי חובה ומגבלת ערבויות</a></li>
+<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין" lang="he">כל זכות: זכותון ללקוחות של מתווכים</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20014455" lang="he">ביזפורטל: דמי תיווך בשכירות</a></li>
+<li><a href="https://landager.com/he/property-compliance/israel/national/overview" lang="he">חוק שכירות הוגנת, סעיף 25ט: דמי תיווך</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הגבלת_סכום_הערובה_שמותר_לדרוש_משוכר_דירה" lang="he">כל זכות: הגבלת סכום הערובה</a></li>
 </ol>
 </article>
 <article class="post" id="guide-fair-rental-law" data-cat="law" hidden>
@@ -1667,30 +1667,30 @@ body.an-open{overflow:hidden}
 <p class="lede"><span class="en">Israel's Fair Rental Law, passed in July 2017, sets rights that a lease cannot take away.</span><span class="he">חוק שכירות הוגנת, שעבר ביולי 2017, קובע זכויות שחוזה שכירות לא יכול לבטל.</span></p>
 <div class="body en">
 <ol class="rules">
-<li><h3>Guarantees have a ceiling</h3><p>Guarantees that cost you money are capped at the lower of three months' rent or the rent for one third of the lease. Example: a 12-month lease at ₪6,500 a month. One third of the lease is ₪26,000 and three months is ₪19,500, so the ceiling is ₪19,500.</p></li>
-<li><h3>A contract can't raise the ceiling</h3><p>Landlord and tenant cannot agree in the lease on a higher amount than the law allows.</p></li>
-<li><h3>Short stays are different</h3><p>The cap applies to leases of more than three months, or with an option to extend beyond that. A lease of up to three months with no option to extend is not capped.</p></li>
-<li><h3>The bank guarantee comes back</h3><p>The law sets when a landlord may use a bank guarantee, and requires returning it within 60 days.</p></li>
-<li><h3>The apartment must be fit to live in</h3><p>The law lists minimum conditions. An apartment that lacks one of them is considered unfit for living and may not be rented out.</p></li>
-<li><h3>Repairs have a deadline</h3><p>The landlord must fix a defect you didn't cause within a reasonable time, and no later than 30 days after you report it. An urgent defect, one that stops you from living in the apartment normally, must be fixed within 3 days.</p></li>
+<li><h2 class="h3r">Guarantees have a ceiling</h2><p>Guarantees that cost you money are capped at the lower of three months' rent or the rent for one third of the lease. Example: a 12-month lease at ₪6,500 a month. One third of the lease is ₪26,000 and three months is ₪19,500, so the ceiling is ₪19,500.</p></li>
+<li><h2 class="h3r">A contract can't raise the ceiling</h2><p>Landlord and tenant cannot agree in the lease on a higher amount than the law allows.</p></li>
+<li><h2 class="h3r">Short stays are different</h2><p>The cap applies to leases of more than three months, or with an option to extend beyond that. A lease of up to three months with no option to extend is not capped.</p></li>
+<li><h2 class="h3r">The bank guarantee comes back</h2><p>The law sets when a landlord may use a bank guarantee, and requires returning it within 60 days.</p></li>
+<li><h2 class="h3r">The apartment must be fit to live in</h2><p>The law lists minimum conditions. An apartment that lacks one of them is considered unfit for living and may not be rented out.</p></li>
+<li><h2 class="h3r">Repairs have a deadline</h2><p>The landlord must fix a defect you didn't cause within a reasonable time, and no later than 30 days after you report it. An urgent defect, one that stops you from living in the apartment normally, must be fixed within 3 days.</p></li>
 </ol>
 </div>
 <div class="body he">
 <ol class="rules">
-<li><h3>לערבויות יש תקרה</h3><p>ערבויות שעולות לכם כסף מוגבלות לסכום הנמוך מבין שכר דירה של שלושה חודשים לבין שכר הדירה של שליש מתקופת החוזה. לדוגמה: חוזה ל-12 חודשים ב-6,500 ₪ לחודש. שליש מהתקופה הוא 26,000 ₪ ושלושה חודשים הם 19,500 ₪, ולכן התקרה היא 19,500 ₪.</p></li>
-<li><h3>חוזה לא יכול להעלות את התקרה</h3><p>המשכיר והשוכר לא יכולים להסכים בחוזה על סכום גבוה יותר ממה שהחוק מתיר.</p></li>
-<li><h3>שכירות קצרה היא מקרה אחר</h3><p>התקרה חלה על שכירות של יותר משלושה חודשים, או עם אופציה להאריך מעבר לזה. בשכירות של עד שלושה חודשים בלי אופציה, אין הגבלה.</p></li>
-<li><h3>הערבות הבנקאית חוזרת</h3><p>החוק קובע מתי מותר למשכיר לממש ערבות בנקאית, ומחייב להחזיר אותה בתוך 60 יום.</p></li>
-<li><h3>הדירה חייבת להיות ראויה למגורים</h3><p>החוק מפרט תנאי מינימום. דירה שחסר בה אחד מהם נחשבת לא ראויה למגורים, ואסור להשכיר אותה.</p></li>
-<li><h3>לתיקונים יש מועד</h3><p>המשכיר חייב לתקן ליקוי שלא אתם גרמתם בתוך זמן סביר, ולא יאוחר מ-30 יום מהיום שדיווחתם עליו. ליקוי דחוף, שמונע מכם לגור בדירה באופן סביר, צריך לתקן בתוך 3 ימים.</p></li>
+<li><h2 class="h3r">לערבויות יש תקרה</h2><p>ערבויות שעולות לכם כסף מוגבלות לסכום הנמוך מבין שכר דירה של שלושה חודשים לבין שכר הדירה של שליש מתקופת החוזה. לדוגמה: חוזה ל-12 חודשים ב-6,500 ₪ לחודש. שליש מהתקופה הוא 26,000 ₪ ושלושה חודשים הם 19,500 ₪, ולכן התקרה היא 19,500 ₪.</p></li>
+<li><h2 class="h3r">חוזה לא יכול להעלות את התקרה</h2><p>המשכיר והשוכר לא יכולים להסכים בחוזה על סכום גבוה יותר ממה שהחוק מתיר.</p></li>
+<li><h2 class="h3r">שכירות קצרה היא מקרה אחר</h2><p>התקרה חלה על שכירות של יותר משלושה חודשים, או עם אופציה להאריך מעבר לזה. בשכירות של עד שלושה חודשים בלי אופציה, אין הגבלה.</p></li>
+<li><h2 class="h3r">הערבות הבנקאית חוזרת</h2><p>החוק קובע מתי מותר למשכיר לממש ערבות בנקאית, ומחייב להחזיר אותה בתוך 60 יום.</p></li>
+<li><h2 class="h3r">הדירה חייבת להיות ראויה למגורים</h2><p>החוק מפרט תנאי מינימום. דירה שחסר בה אחד מהם נחשבת לא ראויה למגורים, ואסור להשכיר אותה.</p></li>
+<li><h2 class="h3r">לתיקונים יש מועד</h2><p>המשכיר חייב לתקן ליקוי שלא אתם גרמתם בתוך זמן סביר, ולא יאוחר מ-30 יום מהיום שדיווחתם עליו. ליקוי דחוף, שמונע מכם לגור בדירה באופן סביר, צריך לתקן בתוך 3 ימים.</p></li>
 </ol>
 </div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/הגבלת_סכום_הערובה_שמותר_לדרוש_משוכר_דירה">כל זכות: הגבלת סכום הערובה שמותר לדרוש משוכר</a></li>
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20036724">ביזפורטל: ערבות בנקאית לשכירות</a></li>
-<li><a href="https://www.globes.co.il/news/article.aspx?did=1001230624">גלובס: באילו מקרים החוק מגביל את גובה הערבות</a></li>
-<li><a href="https://www.hon.co.il/חוזה-שכירות/">הון: מגבלת ערבויות, דוגמה מחושבת</a></li>
-<li><a href="https://landager.com/he/property-compliance/israel/national/overview">חוק השכירות והשאילה, סעיפים 25ב ו-25ט</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הגבלת_סכום_הערובה_שמותר_לדרוש_משוכר_דירה" lang="he">כל זכות: הגבלת סכום הערובה שמותר לדרוש משוכר</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20036724" lang="he">ביזפורטל: ערבות בנקאית לשכירות</a></li>
+<li><a href="https://www.globes.co.il/news/article.aspx?did=1001230624" lang="he">גלובס: באילו מקרים החוק מגביל את גובה הערבות</a></li>
+<li><a href="https://www.hon.co.il/חוזה-שכירות/" lang="he">הון: מגבלת ערבויות, דוגמה מחושבת</a></li>
+<li><a href="https://landager.com/he/property-compliance/israel/national/overview" lang="he">חוק השכירות והשאילה, סעיפים 25ב ו-25ט</a></li>
 </ol>
 </article>
 <article class="post" id="guide-buying" data-cat="home" hidden>
@@ -1745,11 +1745,11 @@ body.an-open{overflow:hidden}
 </ul>
 </div>
 <ol class="srcs">
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20038031">ביזפורטל: העלויות הנלוות לקניית דירה</a></li>
-<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין">כל זכות: הזמנה בכתב לשירותי תיווך</a></li>
-<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/">מדלן: מס רכישה 2026, מועדי דיווח ותשלום</a></li>
-<li><a href="https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf">רשות המסים: הטבות לעולים חדשים 2026</a></li>
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20035184">ביזפורטל: מי נחשב רוכש דירה יחידה</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20038031" lang="he">ביזפורטל: העלויות הנלוות לקניית דירה</a></li>
+<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין" lang="he">כל זכות: הזמנה בכתב לשירותי תיווך</a></li>
+<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/" lang="he">מדלן: מס רכישה 2026, מועדי דיווח ותשלום</a></li>
+<li><a href="https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf" lang="he">רשות המסים: הטבות לעולים חדשים 2026</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20035184" lang="he">ביזפורטל: מי נחשב רוכש דירה יחידה</a></li>
 </ol>
 </article>
 <article class="post" id="guide-purchase-tax" data-cat="law" hidden>
@@ -1798,11 +1798,11 @@ body.an-open{overflow:hidden}
 <p>מדווחים על הרכישה בתוך 30 יום, ומשלמים את המס, ככלל, בתוך 60 יום מהעסקה.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://www.bizportal.co.il/guides/news/article/20045315">ביזפורטל: מדרגות מס רכישה 2026 והוראת השעה</a></li>
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20035184">ביזפורטל: המדרגות קפואות עד ינואר 2028</a></li>
-<li><a href="https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf">רשות המסים: הקלה במס רכישה לעולים</a></li>
-<li><a href="https://www.ynet.co.il/economy/article/sjwiqgbtc">ynet: עולים ישלמו 0.5% מס רכישה</a></li>
-<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/">מדלן: מועדי דיווח ותשלום</a></li>
+<li><a href="https://www.bizportal.co.il/guides/news/article/20045315" lang="he">ביזפורטל: מדרגות מס רכישה 2026 והוראת השעה</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20035184" lang="he">ביזפורטל: המדרגות קפואות עד ינואר 2028</a></li>
+<li><a href="https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf" lang="he">רשות המסים: הקלה במס רכישה לעולים</a></li>
+<li><a href="https://www.ynet.co.il/economy/article/sjwiqgbtc" lang="he">ynet: עולים ישלמו 0.5% מס רכישה</a></li>
+<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/" lang="he">מדלן: מועדי דיווח ותשלום</a></li>
 </ol>
 </article>
 <article class="post" id="guide-mortgage" data-cat="money" hidden>
@@ -1845,11 +1845,11 @@ body.an-open{overflow:hidden}
 </ul>
 </div>
 <ol class="srcs">
-<li><a href="https://boi.org.il/media/ez4npagt/329.pdf">בנק ישראל: הוראה 329, מגבלות על הלוואות לדיור</a></li>
-<li><a href="https://www.boi.org.il/media/emunmobp/202601.pdf">בנק ישראל: שאלות ותשובות, רכישה של תושב חוץ</a></li>
-<li><a href="https://www.bizportal.co.il/realestates/news/article/20038026">ביזפורטל: יחס החזר מהכנסה</a></li>
-<li><a href="https://boi.org.il/media/vkiblpy5/h2538.pdf">בנק ישראל: יועצי משכנתאות</a></li>
-<li><a href="https://www.bizportal.co.il/career/news/article/20039793">ביזפורטל: הצעת חוק ייעוץ משכנתאות</a></li>
+<li><a href="https://boi.org.il/media/ez4npagt/329.pdf" lang="he">בנק ישראל: הוראה 329, מגבלות על הלוואות לדיור</a></li>
+<li><a href="https://www.boi.org.il/media/emunmobp/202601.pdf" lang="he">בנק ישראל: שאלות ותשובות, רכישה של תושב חוץ</a></li>
+<li><a href="https://www.bizportal.co.il/realestates/news/article/20038026" lang="he">ביזפורטל: יחס החזר מהכנסה</a></li>
+<li><a href="https://boi.org.il/media/vkiblpy5/h2538.pdf" lang="he">בנק ישראל: יועצי משכנתאות</a></li>
+<li><a href="https://www.bizportal.co.il/career/news/article/20039793" lang="he">ביזפורטל: הצעת חוק ייעוץ משכנתאות</a></li>
 </ol>
 </article>
 <article class="post" id="guide-taxes-2026" data-cat="money" hidden>
@@ -1890,12 +1890,12 @@ body.an-open{overflow:hidden}
 <p>אזרחי ארה״ב שעוברים לישראל עדיין צריכים לדווח ולשלם מס לרשויות המס האמריקאיות.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://aaci.org.il/new-disclosure-rules-for-olim-and-returning-israelis-effective-1-1-2026/">AACI: New disclosure rules from 1/1/2026</a></li>
-<li><a href="https://www.jpost.com/business-and-innovation/banking-and-finance/article-915499">Jerusalem Post: The olim tax holiday and the new exemption</a></li>
-<li><a href="https://blogs.timesofisrael.com/the-aliyah-tax-window-closes-in-five-months/">Times of Israel blog: The aliyah tax window</a></li>
-<li><a href="https://www.calcalist.co.il/local_news/article/rykz3cbg9kwe">כלכליסט: פטור מלא ממס לעולים חדשים</a></li>
-<li><a href="https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_לעולים_חדשים_ולתושבים_חוזרים_ותיקים">כל זכות: פטור ממס הכנסה לעולים חדשים</a></li>
-<li><a href="https://www.bizportal.co.il/takdin/news/article/20030377">ביזפורטל: אזרחי ארה״ב שעוברים לישראל</a></li>
+<li><a href="https://aaci.org.il/new-disclosure-rules-for-olim-and-returning-israelis-effective-1-1-2026/" lang="en">AACI: New disclosure rules from 1/1/2026</a></li>
+<li><a href="https://www.jpost.com/business-and-innovation/banking-and-finance/article-915499" lang="en">Jerusalem Post: The olim tax holiday and the new exemption</a></li>
+<li><a href="https://blogs.timesofisrael.com/the-aliyah-tax-window-closes-in-five-months/" lang="en">Times of Israel blog: The aliyah tax window</a></li>
+<li><a href="https://www.calcalist.co.il/local_news/article/rykz3cbg9kwe" lang="he">כלכליסט: פטור מלא ממס לעולים חדשים</a></li>
+<li><a href="https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_לעולים_חדשים_ולתושבים_חוזרים_ותיקים" lang="he">כל זכות: פטור ממס הכנסה לעולים חדשים</a></li>
+<li><a href="https://www.bizportal.co.il/takdin/news/article/20030377" lang="he">ביזפורטל: אזרחי ארה״ב שעוברים לישראל</a></li>
 </ol>
 </article>
 <article class="post" id="guide-arnona" data-cat="money" hidden>
@@ -1940,8 +1940,8 @@ body.an-open{overflow:hidden}
 <p>אפשר להגיש השגה לעירייה בתוך 90 יום מקבלת החשבון.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/הנחה_בארנונה_לעולים_חדשים">כל זכות: הנחה בארנונה לעולים חדשים</a></li>
-<li><a href="https://archive.jewishagency.org/aliyah-benefits/program/8306">The Jewish Agency: Arnona</a></li>
+<li><a href="https://www.kolzchut.org.il/he/הנחה_בארנונה_לעולים_חדשים" lang="he">כל זכות: הנחה בארנונה לעולים חדשים</a></li>
+<li><a href="https://archive.jewishagency.org/aliyah-benefits/program/8306" lang="en">The Jewish Agency: Arnona</a></li>
 </ol>
 </article>
 <article class="post" id="guide-health" data-cat="arrive" hidden>
@@ -1976,10 +1976,10 @@ body.an-open{overflow:hidden}
 <p>כשלושה שבועות אחרי ההגעה אפשר להירשם באתר הביטוח הלאומי. מי שלא נרשם בתוך 90 יום יכול להירשם רק בסניף.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348769-navigating-healthcare-in-israel">Shivat Zion: Navigating healthcare in Israel</a></li>
-<li><a href="https://blogs.timesofisrael.com/bituach-leumi-the-bill-new-olim-dont-expect/">Times of Israel blog: Bituach Leumi, the bill new olim don't expect</a></li>
-<li><a href="https://archive.jewishagency.org/aliyah-benefits/program/36156">The Jewish Agency: National insurance and health tax</a></li>
-<li><a href="https://btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/olim.aspx">Bituach Leumi: New immigrants registration</a></li>
+<li><a href="https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348769-navigating-healthcare-in-israel" lang="en">Shivat Zion: Navigating healthcare in Israel</a></li>
+<li><a href="https://blogs.timesofisrael.com/bituach-leumi-the-bill-new-olim-dont-expect/" lang="en">Times of Israel blog: Bituach Leumi, the bill new olim don't expect</a></li>
+<li><a href="https://archive.jewishagency.org/aliyah-benefits/program/36156" lang="en">The Jewish Agency: National insurance and health tax</a></li>
+<li><a href="https://btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/olim.aspx" lang="en">Bituach Leumi: New immigrants registration</a></li>
 </ol>
 </article>
 <article class="post" id="guide-driving" data-cat="arrive" hidden>
@@ -2018,9 +2018,9 @@ body.an-open{overflow:hidden}
 <p>אחרי שהשנה עוברת והרישיון לא הומר, ייתכן שביטוח הרכב כבר לא מכסה אתכם. כדאי להתחיל מוקדם, כי בתהליך יש כמה שלבים.</p>
 </div>
 <ol class="srcs">
-<li><a href="https://www.kolzchut.org.il/he/המרת_רישיון_נהיגה_זר_לרישיון_נהיגה_ישראלי">כל זכות: המרת רישיון נהיגה זר לרישיון ישראלי</a></li>
-<li><a href="https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348815-conversion-of-a-foreign-driver-s-license">Shivat Zion: Conversion of a foreign driver's licence</a></li>
-<li><a href="https://www.mako.co.il/news-israel/local-q1_2016/Article-ebbb6dd60920351004.htm">mako: שנה עוברת והרישיון לא הומר</a></li>
+<li><a href="https://www.kolzchut.org.il/he/המרת_רישיון_נהיגה_זר_לרישיון_נהיגה_ישראלי" lang="he">כל זכות: המרת רישיון נהיגה זר לרישיון ישראלי</a></li>
+<li><a href="https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348815-conversion-of-a-foreign-driver-s-license" lang="en">Shivat Zion: Conversion of a foreign driver's licence</a></li>
+<li><a href="https://www.mako.co.il/news-israel/local-q1_2016/Article-ebbb6dd60920351004.htm" lang="he">mako: שנה עוברת והרישיון לא הומר</a></li>
 </ol>
 </article>
 <article class="post" id="guide-shipping" data-cat="arrive" hidden>
@@ -2060,7 +2060,7 @@ body.an-open{overflow:hidden}
 <article class="post" id="guide-aliyah-numbers" data-cat="data" hidden>
 <h1><span class="en">Aliyah in numbers: who is moving to Israel</span><span class="he">העלייה במספרים: מי עובר לישראל</span></h1>
 <p class="lede"><span class="en">Fewer olim overall, but more of them from the West, and more of them young.</span><span class="he">פחות עולים בסך הכול, אבל יותר מהמערב, ויותר צעירים.</span></p>
-<div class="figbars" id="aliyah-bars" aria-label="Olim per year 2015 to 2025"></div>
+<div class="figbars" id="aliyah-bars" role="img" aria-label="Olim per year, 2015 to 2025. 2015: 27,908; 2016: 25,977; 2017: 28,598; 2018: 30,300; 2019: 34,000; 2020: 19,713; 2021: 25,497; 2022: 74,807; 2023: 46,069; 2024: 31,068; 2025: 22,522" data-al-he="עולים בכל שנה, 2015 עד 2025. 2015: 27,908; 2016: 25,977; 2017: 28,598; 2018: 30,300; 2019: 34,000; 2020: 19,713; 2021: 25,497; 2022: 74,807; 2023: 46,069; 2024: 31,068; 2025: 22,522"></div>
 <p class="note"><span class="en">Olim per year, 2015 to 2025. Source: Jewish Virtual Library, based on the Central Bureau of Statistics.</span><span class="he">עולים בכל שנה, 2015 עד 2025. מקור: Jewish Virtual Library, לפי הלשכה המרכזית לסטטיסטיקה.</span></p>
 <div class="body en">
 <h2>2025 at a glance</h2>
@@ -2097,12 +2097,12 @@ body.an-open{overflow:hidden}
 </ul>
 </div>
 <ol class="srcs">
-<li><a href="https://www.makorrishon.co.il/news/local/article/345717">מקור ראשון: דו״ח משרד העלייה והקליטה 2025</a></li>
-<li><a href="https://www.ynetnews.com/jewish-world/article/r1us0qbiex">Ynetnews: Immigration to Israel continues to fall (CBS)</a></li>
-<li><a href="https://www.jewishvirtuallibrary.org/total-immigration-to-israel-by-year">Jewish Virtual Library: Total immigration by year</a></li>
-<li><a href="https://www.jpost.com/aliyah/article-881708">Jerusalem Post: Aliyah files opened in 2025</a></li>
-<li><a href="https://www.maariv.co.il/news/israel/article-1391014">מעריב: מאיפה מגיעים הכי הרבה עולים</a></li>
-<li><a href="https://www.maariv.co.il/news/world/article-1361938">מעריב: העיר שהפכה ליעד המוביל של עולי צפון אמריקה</a></li>
+<li><a href="https://www.makorrishon.co.il/news/local/article/345717" lang="he">מקור ראשון: דו״ח משרד העלייה והקליטה 2025</a></li>
+<li><a href="https://www.ynetnews.com/jewish-world/article/r1us0qbiex" lang="en">Ynetnews: Immigration to Israel continues to fall (CBS)</a></li>
+<li><a href="https://www.jewishvirtuallibrary.org/total-immigration-to-israel-by-year" lang="en">Jewish Virtual Library: Total immigration by year</a></li>
+<li><a href="https://www.jpost.com/aliyah/article-881708" lang="en">Jerusalem Post: Aliyah files opened in 2025</a></li>
+<li><a href="https://www.maariv.co.il/news/israel/article-1391014" lang="he">מעריב: מאיפה מגיעים הכי הרבה עולים</a></li>
+<li><a href="https://www.maariv.co.il/news/world/article-1361938" lang="he">מעריב: העיר שהפכה ליעד המוביל של עולי צפון אמריקה</a></li>
 </ol>
 </article>
 <article class="post" id="guide-hebrew" data-cat="data" hidden>
@@ -2162,50 +2162,50 @@ body.an-open{overflow:hidden}
 <p>המדריך הזה נכתב בשביל מי שמגיע בלי עברית. אפשר לשלוח אותו לבני משפחה או לחברים שעוברים יחד איתכם. העמודה השנייה היא איך אומרים את המילה.</p>
 <h2>כל יום</h2>
 <div class="tw"><table class="gl hw"><thead><tr><th>עברית</th><th>תעתיק</th><th>באנגלית</th></tr></thead><tbody>
-<tr><td>שלום</td><td>Shalom</td><td>Hello, goodbye</td></tr>
-<tr><td>תודה</td><td>Toda</td><td>Thank you</td></tr>
-<tr><td>בבקשה</td><td>Bevakasha</td><td>Please, you're welcome</td></tr>
-<tr><td>סליחה</td><td>Slicha</td><td>Excuse me, sorry</td></tr>
-<tr><td>כן / לא</td><td>Ken / Lo</td><td>Yes / No</td></tr>
-<tr><td>בסדר</td><td>Beseder</td><td>Okay</td></tr>
-<tr><td>אני לא מבין / מבינה</td><td>Ani lo mevin / mevina</td><td>I don't understand</td></tr>
-<tr><td>אפשר באנגלית?</td><td>Efshar be'anglit?</td><td>Can we speak English?</td></tr>
-<tr><td>כמה זה עולה?</td><td>Kama ze ole?</td><td>How much is it?</td></tr>
+<tr><td>שלום</td><td>Shalom</td><td lang="en">Hello, goodbye</td></tr>
+<tr><td>תודה</td><td>Toda</td><td lang="en">Thank you</td></tr>
+<tr><td>בבקשה</td><td>Bevakasha</td><td lang="en">Please, you're welcome</td></tr>
+<tr><td>סליחה</td><td>Slicha</td><td lang="en">Excuse me, sorry</td></tr>
+<tr><td>כן / לא</td><td>Ken / Lo</td><td lang="en">Yes / No</td></tr>
+<tr><td>בסדר</td><td>Beseder</td><td lang="en">Okay</td></tr>
+<tr><td>אני לא מבין / מבינה</td><td>Ani lo mevin / mevina</td><td lang="en">I don't understand</td></tr>
+<tr><td>אפשר באנגלית?</td><td>Efshar be'anglit?</td><td lang="en">Can we speak English?</td></tr>
+<tr><td>כמה זה עולה?</td><td>Kama ze ole?</td><td lang="en">How much is it?</td></tr>
 </tbody></table></div>
 <h2>בדרכים</h2>
 <div class="tw"><table class="gl hw"><thead><tr><th>עברית</th><th>תעתיק</th><th>באנגלית</th></tr></thead><tbody>
-<tr><td>איפה...?</td><td>Eifo...?</td><td>Where is...?</td></tr>
-<tr><td>תחנה</td><td>Tachana</td><td>Stop, station</td></tr>
-<tr><td>רכבת</td><td>Rakevet</td><td>Train</td></tr>
-<tr><td>אוטובוס</td><td>Otobus</td><td>Bus</td></tr>
-<tr><td>ימינה / שמאלה</td><td>Yemina / Smola</td><td>Right / left</td></tr>
-<tr><td>ישר</td><td>Yashar</td><td>Straight ahead</td></tr>
+<tr><td>איפה...?</td><td>Eifo...?</td><td lang="en">Where is...?</td></tr>
+<tr><td>תחנה</td><td>Tachana</td><td lang="en">Stop, station</td></tr>
+<tr><td>רכבת</td><td>Rakevet</td><td lang="en">Train</td></tr>
+<tr><td>אוטובוס</td><td>Otobus</td><td lang="en">Bus</td></tr>
+<tr><td>ימינה / שמאלה</td><td>Yemina / Smola</td><td lang="en">Right / left</td></tr>
+<tr><td>ישר</td><td>Yashar</td><td lang="en">Straight ahead</td></tr>
 </tbody></table></div>
 <h2>בנק ומשרדים</h2>
 <div class="tw"><table class="gl hw"><thead><tr><th>עברית</th><th>תעתיק</th><th>באנגלית</th></tr></thead><tbody>
-<tr><td>חשבון בנק</td><td>Cheshbon bank</td><td>Bank account</td></tr>
-<tr><td>תור</td><td>Tor</td><td>Appointment, queue</td></tr>
-<tr><td>טופס</td><td>Tofes</td><td>Form</td></tr>
-<tr><td>תעודת זהות</td><td>Teudat zehut</td><td>ID card</td></tr>
-<tr><td>חתימה</td><td>Chatima</td><td>Signature</td></tr>
+<tr><td>חשבון בנק</td><td>Cheshbon bank</td><td lang="en">Bank account</td></tr>
+<tr><td>תור</td><td>Tor</td><td lang="en">Appointment, queue</td></tr>
+<tr><td>טופס</td><td>Tofes</td><td lang="en">Form</td></tr>
+<tr><td>תעודת זהות</td><td>Teudat zehut</td><td lang="en">ID card</td></tr>
+<tr><td>חתימה</td><td>Chatima</td><td lang="en">Signature</td></tr>
 </tbody></table></div>
 <h2>במרפאה</h2>
 <div class="tw"><table class="gl hw"><thead><tr><th>עברית</th><th>תעתיק</th><th>באנגלית</th></tr></thead><tbody>
-<tr><td>רופא / רופאה</td><td>Rofe / Rof'a</td><td>Doctor</td></tr>
-<tr><td>מרשם</td><td>Mirsham</td><td>Prescription</td></tr>
-<tr><td>בית מרקחת</td><td>Beit merkachat</td><td>Pharmacy</td></tr>
-<tr><td>כואב לי</td><td>Ko'ev li</td><td>It hurts</td></tr>
+<tr><td>רופא / רופאה</td><td>Rofe / Rof'a</td><td lang="en">Doctor</td></tr>
+<tr><td>מרשם</td><td>Mirsham</td><td lang="en">Prescription</td></tr>
+<tr><td>בית מרקחת</td><td>Beit merkachat</td><td lang="en">Pharmacy</td></tr>
+<tr><td>כואב לי</td><td>Ko'ev li</td><td lang="en">It hurts</td></tr>
 </tbody></table></div>
 <h2>בבית</h2>
 <div class="tw"><table class="gl hw"><thead><tr><th>עברית</th><th>תעתיק</th><th>באנגלית</th></tr></thead><tbody>
-<tr><td>דירה</td><td>Dira</td><td>Apartment</td></tr>
-<tr><td>שכר דירה</td><td>Schar dira</td><td>Rent</td></tr>
-<tr><td>חוזה</td><td>Choze</td><td>Contract</td></tr>
-<tr><td>מפתח</td><td>Mafte'ach</td><td>Key</td></tr>
-<tr><td>חשמל</td><td>Chashmal</td><td>Electricity</td></tr>
-<tr><td>מזגן</td><td>Mazgan</td><td>Air conditioner</td></tr>
-<tr><td>הדוד</td><td>Ha'dud</td><td>Water heater</td></tr>
-<tr><td>ממ״ד</td><td>Mamad</td><td>Safe room</td></tr>
+<tr><td>דירה</td><td>Dira</td><td lang="en">Apartment</td></tr>
+<tr><td>שכר דירה</td><td>Schar dira</td><td lang="en">Rent</td></tr>
+<tr><td>חוזה</td><td>Choze</td><td lang="en">Contract</td></tr>
+<tr><td>מפתח</td><td>Mafte'ach</td><td lang="en">Key</td></tr>
+<tr><td>חשמל</td><td>Chashmal</td><td lang="en">Electricity</td></tr>
+<tr><td>מזגן</td><td>Mazgan</td><td lang="en">Air conditioner</td></tr>
+<tr><td>הדוד</td><td>Ha'dud</td><td lang="en">Water heater</td></tr>
+<tr><td>ממ״ד</td><td>Mamad</td><td lang="en">Safe room</td></tr>
 </tbody></table></div>
 </div>
 </article>
@@ -2217,8 +2217,8 @@ body.an-open{overflow:hidden}
 <tbody id="gloss"></tbody>
 </table></div>
 <ol class="srcs">
-<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/">מדלן: מס רכישה ומס שבח</a></li>
-<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין">כל זכות: הזמנת שירותי תיווך</a></li>
+<li><a href="https://www.madlan.co.il/blog/מס-רכישה-2026/" lang="he">מדלן: מס רכישה ומס שבח</a></li>
+<li><a href="https://www.kolzchut.org.il/he/זכותון_ללקוחות_של_מתווכים_במקרקעין" lang="he">כל זכות: הזמנת שירותי תיווך</a></li>
 </ol>
 </article>
 </div>
@@ -2227,21 +2227,21 @@ body.an-open{overflow:hidden}
 <div class="acts"><a class="btn" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a><button type="button" class="lnk" data-open-ask><span class="en">Ask a question</span><span class="he">שאלו אותנו</span><span class="ar" aria-hidden="true">→</span></button></div>
 </aside>
 <p class="disc"><span class="en">General information, updated December 2026. Rules change and every case is different, so check yours with a lawyer, an accountant or the relevant authority. This is not legal or tax advice.</span><span class="he">מידע כללי, מעודכן לדצמבר 2026. החוקים משתנים וכל מקרה שונה, ולכן כדאי לבדוק את המקרה שלכם עם עורך דין, רואה חשבון או הרשות המתאימה. זה לא ייעוץ משפטי או ייעוץ מס.</span></p>
-<nav class="pn" aria-label="More guides"><a id="prev" href="/guides/"></a><a id="next" href="/guides/"></a></nav>
+<nav class="pn" aria-label="More guides" data-al-he="מדריכים נוספים"><a id="prev" href="/guides/"></a><a id="next" href="/guides/"></a></nav>
 </div>
 </main>
 
 
-<section class="band" id="band" aria-label="Book a call">
+<section class="band" id="band" aria-label="Book a call" data-al-he="קביעת שיחה">
 <div class="in">
 <div class="g12 bcta">
 <h2 class="c7"><span class="en">Planning a move? We’re happy to talk it through.</span><span class="he">מתכננים מעבר? נשמח לדבר.</span></h2>
 <div class="c5"><div class="acts"><a class="btn" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a><button type="button" class="lnk" data-open-ask><span class="en">Ask a question</span><span class="he">שאלו אותנו</span><span class="ar" aria-hidden="true">→</span></button></div><p class="note"><span class="en">20 minutes, in English or Hebrew.</span><span class="he">20 דקות, באנגלית או בעברית.</span></p></div>
 </div>
 <footer class="foot">
-<a class="logo" href="#home" aria-label="NestIsrael, home"><span class="l1">NEST</span><span class="l2">ISRAEL</span></a>
+<a class="logo" href="#home" aria-label="NestIsrael, home" data-al-he="NestIsrael, דף הבית"><span class="l1">NEST</span><span class="l2">ISRAEL</span></a>
 <p><span class="en">Relocation concierge for olim, returning residents and people moving for work. Tel Aviv.</span><span class="he">קונסיירז׳ רילוקיישן לעולים, לתושבים חוזרים ולמי שעובר בשביל עבודה. תל אביב.</span><br><span class="en">Led by Asaf Mimon, licensed real-estate broker in Israel, with real-estate work in Israel, Greece and Ukraine.</span><span class="he">בהובלת אסף מימון, מתווך נדל״ן מורשה בישראל, שעוסק בנדל״ן בישראל, ביוון ובאוקראינה.</span></p>
-<nav aria-label="Footer"><a href="/packages/"><span class="en">Packages</span><span class="he">חבילות</span></a><a href="/your-home/"><span class="en">Your home</span><span class="he">הבית</span></a><a href="/tax-benefits/"><span class="en">Tax benefits</span><span class="he">הטבות מס</span></a><a href="/how-it-works/"><span class="en">How it works</span><span class="he">איך זה עובד</span></a><a href="/returning-residents/"><span class="en">Coming home</span><span class="he">חוזרים הביתה</span></a><a href="/guides/"><span class="en">Guides</span><span class="he">מדריכים</span></a><a href="/about/"><span class="en">About</span><span class="he">עלינו</span></a><a href="#contact"><span class="en">Contact</span><span class="he">צור קשר</span></a><a href="/privacy.html"><span class="en">Privacy</span><span class="he">פרטיות</span></a></nav>
+<nav aria-label="Footer" data-al-he="תחתית העמוד"><a href="/packages/"><span class="en">Packages</span><span class="he">חבילות</span></a><a href="/your-home/"><span class="en">Your home</span><span class="he">הבית</span></a><a href="/tax-benefits/"><span class="en">Tax benefits</span><span class="he">הטבות מס</span></a><a href="/how-it-works/"><span class="en">How it works</span><span class="he">איך זה עובד</span></a><a href="/returning-residents/"><span class="en">Coming home</span><span class="he">חוזרים הביתה</span></a><a href="/guides/"><span class="en">Guides</span><span class="he">מדריכים</span></a><a href="/about/"><span class="en">About</span><span class="he">עלינו</span></a><a href="#contact"><span class="en">Contact</span><span class="he">צור קשר</span></a><a href="/privacy.html"><span class="en">Privacy</span><span class="he">פרטיות</span></a><a href="/accessibility.html"><span class="en">Accessibility</span><span class="he">נגישות</span></a></nav>
 <p class="foot-guide"><button type="button" class="lnk" data-lead><span class="en">Free PDF: the new oleh’s guide to Israel</span><span class="he">PDF חינם: המדריך לעולה החדש</span></button></p>
 <small dir="ltr">NestIsrael.com, © 2026</small>
 </footer>
@@ -2250,18 +2250,18 @@ body.an-open{overflow:hidden}
 
 <div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-h" hidden>
 <div class="lead-card">
-<button type="button" class="lead-x" id="lead-x" aria-label="Close"><span aria-hidden="true">✕</span></button>
+<button type="button" class="lead-x" id="lead-x" aria-label="Close" data-al-he="סגירה"><span aria-hidden="true">✕</span></button>
 <div class="lead-grid"><img class="lead-cov lead-cov-en" src="img/guide-en.jpg" alt="" loading="lazy" width="496" height="702"><img class="lead-cov lead-cov-he" src="img/guide-he.jpg" alt="" loading="lazy" width="496" height="702">
 <div class="lead-body" id="lead-step1">
 <p class="lead-tag"><span class="en">Free guide</span><span class="he">מדריך חינם</span></p>
 <h2 id="lead-h"><span class="en">The dates and bills new olim miss</span><span class="he">התאריכים והחשבונות שעולים חדשים מפספסים</span></h2>
 <p class="lead-p"><span class="en">Our free guide for new olim: every deadline, the bill most people don’t expect, the tax benefits with real examples, renting and buying. Plus short tips for your move by email.</span><span class="he">המדריך החינמי שלנו לעולים חדשים: כל המועדים, החשבון שרוב האנשים לא מצפים לו, הטבות המס עם דוגמאות, שכירות וקנייה. ובנוסף טיפים קצרים למעבר במייל.</span></p>
 <form id="lead-form" novalidate>
-<label class="lead-f"><span><span class="en">First name</span><span class="he">שם פרטי</span></span><input type="text" id="lead-name" autocomplete="given-name" maxlength="60"></label>
+<label class="lead-f"><span><span class="en">First name</span><span class="he">שם פרטי</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></span><input type="text" id="lead-name" autocomplete="given-name" maxlength="60"></label>
 <label class="lead-f"><span><span class="en">Email</span><span class="he">אימייל</span></span><input type="email" id="lead-email" autocomplete="email" maxlength="120" required inputmode="email" dir="ltr"></label>
-<p class="lead-err" id="lead-email-err" hidden><span class="en">Please enter a valid email.</span><span class="he">נא להזין כתובת אימייל תקינה.</span></p>
+<p class="lead-err" id="lead-email-err" role="alert" hidden><span class="en">Please enter a valid email.</span><span class="he">נא להזין כתובת אימייל תקינה.</span></p>
 <label class="lead-c"><input type="checkbox" id="lead-ok"><span><span class="en">Yes, send me the guide and the NestIsrael newsletter with tips for moving to Israel. I can unsubscribe at any time.</span><span class="he">כן, שלחו לי את המדריך ואת הניוזלטר של NestIsrael עם טיפים למעבר לישראל. אפשר להסיר את עצמי בכל עת.</span></span></label>
-<p class="lead-err" id="lead-ok-err" hidden><span class="en">Tick the box so we can send you the guide.</span><span class="he">סמנו את התיבה כדי שנוכל לשלוח לכם את המדריך.</span></p>
+<p class="lead-err" id="lead-ok-err" role="alert" hidden><span class="en">Tick the box so we can send you the guide.</span><span class="he">סמנו את התיבה כדי שנוכל לשלוח לכם את המדריך.</span></p>
 <p class="lead-err" id="lead-fail" role="alert" hidden><span class="en">We couldn’t save your details. Check your email address and try again.</span><span class="he">לא הצלחנו לשמור את הפרטים. בדקו את כתובת האימייל ונסו שוב.</span></p>
 <button type="submit" class="btn lead-go" id="lead-go"><span class="en">Get the free guide</span><span class="he">לקבלת המדריך בחינם</span></button>
 <p class="lead-fine"><span class="en">We don’t share your details. No spam.</span><span class="he">אנחנו לא מעבירים את הפרטים שלכם הלאה. בלי ספאם.</span></p>
@@ -2278,10 +2278,10 @@ body.an-open{overflow:hidden}
 
 <button type="button" class="an-launch away" id="an-launch" aria-expanded="false" aria-controls="an-panel"><svg aria-hidden="true"><use href="#door"/></svg><span class="en">Ask a question</span><span class="he">שאלו אותנו</span></button>
 <section class="an-panel" id="an-panel" role="dialog" aria-labelledby="an-title" hidden>
-<header class="an-h" role="none"><div class="t"><p class="an-t" id="an-title">Ask Nest</p><p class="an-s"><span class="en">AI assistant, in English or Hebrew</span><span class="he">עוזר AI, בעברית או באנגלית</span></p></div><button type="button" class="an-x" id="an-new"><span class="en">New chat</span><span class="he">שיחה חדשה</span></button><button type="button" class="an-x" id="an-close" aria-label="Close"><span aria-hidden="true">✕</span></button></header>
+<header class="an-h" role="none"><div class="t"><p class="an-t" id="an-title">Ask Nest</p><p class="an-s"><span class="en">AI assistant, in English or Hebrew</span><span class="he">עוזר AI, בעברית או באנגלית</span></p></div><button type="button" class="an-x" id="an-new"><span class="en">New chat</span><span class="he">שיחה חדשה</span></button><button type="button" class="an-x" id="an-close" aria-label="Close" data-al-he="סגירה"><span aria-hidden="true">✕</span></button></header>
 <div class="an-log" id="an-log" role="log" aria-live="polite" aria-relevant="additions"></div>
 <div class="an-chips" id="an-chips"></div>
-<form class="an-form" id="an-form"><label for="an-input" class="vh">Message</label><textarea id="an-input" rows="1" maxlength="500" data-en="Ask anything about your move" data-he="שאלו כל דבר על המעבר" placeholder="Ask anything about your move"></textarea><button type="submit" class="an-send" id="an-send" aria-label="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+<form class="an-form" id="an-form"><label for="an-input" class="vh"><span class="en">Message</span><span class="he">הודעה</span></label><textarea id="an-input" rows="1" maxlength="500" data-en="Ask anything about your move" data-he="שאלו כל דבר על המעבר" placeholder="Ask anything about your move"></textarea><button type="submit" class="an-send" id="an-send" aria-label="Send" data-al-he="שליחה"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
 <p class="an-priv"><span class="en">Ask Nest is an AI and can make mistakes. It gives general information, not legal or tax advice. Please don't share ID, passport or bank details.</span><span class="he">Ask Nest הוא עוזר AI ויכול לטעות. הוא נותן מידע כללי, לא ייעוץ משפטי או ייעוץ מס. אל תשתפו מספרי זהות, דרכון או חשבון בנק.</span></p>
 </section>
 
@@ -2299,6 +2299,8 @@ const setLang=l=>{
   H.lang=l;H.dir=l==='he'?'rtl':'ltr';
   langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
   document.querySelectorAll('[data-en]').forEach(e=>{const t=e.dataset[l];if(e.tagName==='OPTION')e.textContent=t;else e.placeholder=t;});
+  document.querySelectorAll('[data-al-he]').forEach(e=>{if(e.dataset.alEn===undefined)e.dataset.alEn=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',l==='he'?e.dataset.alHe:e.dataset.alEn);});
+  document.querySelectorAll('[data-alt-he]').forEach(e=>{if(e.dataset.altEn===undefined)e.dataset.altEn=e.getAttribute('alt')||'';e.setAttribute('alt',l==='he'?e.dataset.altHe:e.dataset.altEn);});
   try{localStorage.setItem('kg-lang',l);}catch(err){}
   document.dispatchEvent(new CustomEvent('nest:lang'));
 };
@@ -2372,13 +2374,15 @@ const focusTo=el=>{if(!el||firstRoute)return;const pan=document.getElementById('
   if(pan&&!pan.hidden){const a=document.activeElement;if(!a||a===document.body){const t=panelFocus&&document.contains(panelFocus)?panelFocus:document.getElementById('an-input');if(t)t.focus({preventScroll:true});}return;}
   if(el.tagName==='DETAILS'){const s=el.querySelector('summary');if(s){s.focus({preventScroll:true});return;}}
   if(!el.matches('a[href],button,input,select,textarea,summary,[tabindex]'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});};
+const setTitle=()=>{const he=H.lang==='he';if(curView==='post'){const a=posts.find(p=>!p.hidden);const t=a&&a.querySelector('h1 .'+(he?'he':'en'));document.title=(t?t.textContent:'Guide')+' | NestIsrael';return;}const v=VIEWS.find(x=>x.dataset.view===curView);const t=v&&(he&&v.dataset.titleHe||v.dataset.title);document.title=t?t+' | NestIsrael':T0;};
+document.addEventListener('nest:lang',setTitle);
 const T0=document.title,MD=document.querySelector('meta[name=description]'),D0=MD?MD.content:'';const setDesc=s=>{if(MD)MD.content=s;};
 const showView=(v,target)=>{
   VIEWS.forEach(x=>{x.hidden=x!==v;});pv.hidden=true;
   curView=v.dataset.view;markNav(curView);
   document.body.classList.toggle('on-contact',curView==='contact');
   if(curView==='contact'&&window.Nest&&!document.querySelector('#form input[name=sit]:checked')){let raw=null;try{raw=localStorage.getItem('nest-plan');}catch(err){}if(raw){try{const pl=JSON.parse(raw);Nest.prefill({sit:pl.path,who:pl.kids==='yes'?'family':''});}catch(err){}}}
-  document.title=v.dataset.title?v.dataset.title+' | NestIsrael':T0;setDesc(v.dataset.desc||D0);
+  setTitle();setDesc(v.dataset.desc||D0);
   closeMenu();
   const ry=restoreY;restoreY=null;
   if(target){if(target.tagName==='DETAILS')target.open=true;requestAnimationFrame(()=>{if(ry!==null)window.scrollTo(0,ry);else target.scrollIntoView({block:'start'});});focusTo(target);}
@@ -2390,7 +2394,7 @@ const openPost=a=>{
   document.body.classList.remove('on-contact');closeMenu();
   posts.forEach(p=>{p.hidden=p!==a;});
   const i=posts.indexOf(a);plink(prevA,posts[i-1],['Previous guide','המדריך הקודם']);plink(nextA,posts[i+1],['Next guide','המדריך הבא']);
-  const t=a.querySelector('h1 .en');document.title=(t?t.textContent:'Guide')+' | NestIsrael';{const l=a.querySelector('.lede .en');setDesc(l?l.textContent:D0);}
+  setTitle();{const l=a.querySelector('.lede .en');setDesc(l?l.textContent:D0);}
   const ry=restoreY;restoreY=null;window.scrollTo(0,ry!==null?ry:0);focusTo(a.querySelector('h1'));
   updLaunch();onRead();
 };
@@ -2445,8 +2449,10 @@ const setDoors=one=>{
   doorsEl.querySelectorAll('.door').forEach(d=>{const r=d.getBoundingClientRect();d.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');d.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px');});
   doorsEl.classList.toggle('one',one);doorsB.setAttribute('aria-pressed',one?'true':'false');
   doorsB.querySelector('.d1').hidden=one;doorsB.querySelector('.d2').hidden=!one;
-  doorsLive.textContent=one?(H.lang==='he'?'עשר הדלתות התאחדו לדלת אחת: מנהל התיק שלכם.':'The ten doors are now one door: your case manager.'):(H.lang==='he'?'עשר דלתות.':'Ten doors.');
+  doorsLive.textContent=doorsMsg(one);
 };
+const doorsMsg=one=>one?(H.lang==='he'?'עשר הדלתות התאחדו לדלת אחת: מנהל התיק שלכם.':'The ten doors are now one door: your case manager.'):(H.lang==='he'?'עשר דלתות.':'Ten doors.');
+document.addEventListener('nest:lang',()=>{if(doorsLive.textContent)doorsLive.textContent=doorsMsg(doorsEl.classList.contains('one'));});
 doorsB.addEventListener('click',()=>setDoors(!doorsEl.classList.contains('one')));
 
 /* ---------- guide search ---------- */
@@ -2457,6 +2463,7 @@ const applyGuides=()=>{
   let shown=0;
   cardsEl.querySelectorAll('.it').forEach(k=>{const t=k.textContent.toLowerCase();const ok=(c==='all'||k.dataset.cat===c)&&words.every(w=>t.includes(w));k.hidden=!ok;if(ok)shown++;});
   gempty.hidden=shown>0;
+  const gc=document.getElementById('gcount');if(gc){gc.textContent=(c==='all'&&!words.length)?'':(H.lang==='he'?(shown===1?'מדריך אחד':shown+' מדריכים'):(shown===1?'1 guide':shown+' guides'));}
 };
 gq.addEventListener('input',applyGuides);
 document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',applyGuides));
@@ -2601,7 +2608,7 @@ let render=()=>{
   if(tr&&!tr.m.includes(st.m))st.m=null;
   lens.innerHTML=tr?tr.m.map(m=>'<button type="button" class="lchip" data-m="'+m+'" aria-pressed="'+(st.m===m)+'"><span class="lm">'+esc(mlab(m))+'</span><span class="lp"><bdi dir="ltr">'+usd(tr.p[m])+'</bdi></span></button>').join(''):'';
   hint.hidden=!!tr;document.getElementById('pk-len').classList.toggle('collapsed',!tr);document.getElementById('pk-setfee').hidden=!tr;
-  lens.querySelectorAll('.lchip').forEach(b=>b.addEventListener('click',()=>{st.m=+b.dataset.m;save();render();}));
+  lens.querySelectorAll('.lchip').forEach(b=>b.addEventListener('click',()=>{st.m=+b.dataset.m;save();render();const n=lens.querySelector('.lchip[data-m="'+st.m+'"]');if(n)n.focus();}));
   document.querySelectorAll('.hchip').forEach(b=>b.setAttribute('aria-pressed',st.svc.includes(b.dataset.svc)));
   document.querySelectorAll('.hfield').forEach(l=>{const k=l.dataset.for;l.hidden=!(st.svc.includes(k));const i=l.querySelector('input');if(document.activeElement!==i)i.value=st.amt[k]?Number(st.amt[k]).toLocaleString('en-US'):'';});
   if(w)showTab(w);
@@ -2694,7 +2701,7 @@ fm.addEventListener('submit',e=>{
   else if(wa){window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank','noopener');doneEl.textContent=H.lang==='he'?'וואטסאפ נפתח עם הפרטים שלכם. שלחו את ההודעה שם.':'WhatsApp opened with your details. Send the message there.';}
   else if(CONTACT.email){location.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent(isC?'Consultation':'Free intro call')+'&body='+encodeURIComponent(msg);doneEl.textContent=H.lang==='he'?'האימייל נפתח עם הפרטים שלכם. שלחו אותו משם.':'Your email app opened with your details. Send it from there.';}
   else{const n=nm.value.trim();doneEl.textContent=H.lang==='he'?'תודה, '+n+'. התצוגה הזאת עדיין לא מחוברת, ולכן שום דבר לא נשלח.':'Thank you, '+n+'. This preview isn’t connected yet, so nothing was sent.';}
-  doneEl.hidden=false;
+  {const t=doneEl.textContent;doneEl.textContent='';doneEl.hidden=false;setTimeout(()=>{doneEl.textContent=t;},80);}
 });
 document.addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(!a)return;const r=document.querySelector('#form input[name="book"][value="'+a.dataset.book+'"]');if(r)r.checked=true;});
 window.Nest={go,route:()=>routeAll(),prefill,setWho,view:()=>curView,setLang};
@@ -2716,10 +2723,10 @@ const AN=(()=>{
   const scrollEnd=()=>{log.scrollTop=log.scrollHeight;};
   const clean=t=>String(t||'').replace(/\*\*|__|`|^#+\s*/gm,'');
   const splitChips=(t,partial)=>{let text=String(t||''),chips=[];const m=text.match(/\n?[ \t]*CHIPS:[ \t]*([^\n]*)[ \t]*$/);if(m){chips=m[1].split('|').map(s=>s.trim()).filter(s=>s&&s.length<=60).slice(0,3);text=text.slice(0,m.index);}else if(partial){text=text.replace(/\n[ \t]*C(H(I(P(S(:[^\n]*)?)?)?)?)?$/,'');}return {text:clean(text).trim(),chips};};
-  const paras=(el,text)=>{el.textContent='';String(text).split(/\n{2,}/).forEach(p=>{if(!p.trim())return;const e=document.createElement('p');e.textContent=p.trim();el.appendChild(e);});};
+  const paras=(el,text)=>{el.textContent='';{const lg=/[\u0590-\u05FF]/.test(text)?'he':(/[A-Za-z]/.test(text)?'en':'');if(lg&&lg!==H.lang)el.setAttribute('lang',lg);else el.removeAttribute('lang');}String(text).split(/\n{2,}/).forEach(p=>{if(!p.trim())return;const e=document.createElement('p');e.textContent=p.trim();el.appendChild(e);});};
   const bubble=(who,text)=>{const d=document.createElement('div');d.className='an-m an-'+who;d.setAttribute('dir','auto');const b=document.createElement('div');b.className='an-b';paras(b,text);d.appendChild(b);log.appendChild(d);scrollEnd();return b;};
-  const typing=on=>{let t=$('an-typing');if(on&&!t){t=document.createElement('div');t.id='an-typing';t.className='an-m an-bot';t.innerHTML='<div class="an-b an-dots" role="img" aria-label="Typing"><i></i><i></i><i></i></div>';log.appendChild(t);scrollEnd();}if(!on&&t)t.remove();};
-  const setChips=list=>{chipsEl.textContent='';(list||[]).forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='an-chip';b.textContent=label;b.addEventListener('click',()=>fn(label));chipsEl.appendChild(b);});requestAnimationFrame(scrollEnd);};
+  const typing=on=>{let t=$('an-typing');if(on&&!t){t=document.createElement('div');t.id='an-typing';t.className='an-m an-bot';t.innerHTML='<div class="an-b an-dots" role="img" aria-label="'+L('Typing','מקליד')+'"><i></i><i></i><i></i></div>';log.appendChild(t);scrollEnd();}if(!on&&t)t.remove();};
+  const setChips=list=>{chipsEl.textContent='';(list||[]).forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='an-chip';b.textContent=label;{const lg=/[\u0590-\u05FF]/.test(label)?'he':'en';if(lg!==H.lang)b.lang=lg;}b.addEventListener('click',()=>fn(label));chipsEl.appendChild(b);});requestAnimationFrame(scrollEnd);};
   const actionRow=(label,hash)=>{const d=document.createElement('div');d.className='an-act';const s=document.createElement('span');s.textContent='✓ '+label;const a=document.createElement('a');a.href=hash;a.textContent=L('Show','להצגה');a.addEventListener('click',e=>{e.preventDefault();if(small())toggle(false);Nest.go(hash);});d.appendChild(s);d.appendChild(a);log.appendChild(d);scrollEnd();};
   const setStop=on=>{sendB.classList.toggle('stop',on);sendB.setAttribute('aria-label',on?L('Stop','עצירה'):L('Send','שליחה'));log.setAttribute('aria-busy',on?'true':'false');};
   const bookChip=()=>[L('Book a free intro call','לקבוע שיחת היכרות חינם'),()=>book()];
@@ -2936,7 +2943,9 @@ const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 form.addEventListener('submit',async e=>{e.preventDefault();
   const v=em.value.trim(),eOk=valid(v),cOk=ok.checked;
   document.getElementById('lead-email-err').hidden=eOk;document.getElementById('lead-ok-err').hidden=cOk;
-  em.setAttribute('aria-invalid',eOk?'false':'true');
+  em.setAttribute('aria-invalid',eOk?'false':'true');ok.setAttribute('aria-invalid',cOk?'false':'true');
+  if(eOk)em.removeAttribute('aria-describedby');else em.setAttribute('aria-describedby','lead-email-err');
+  if(cOk)ok.removeAttribute('aria-describedby');else ok.setAttribute('aria-describedby','lead-ok-err');
   if(!eOk){em.focus();return;}if(!cOk){ok.focus();return;}
   const go=document.getElementById('lead-go');go.disabled=true;
   const fail=document.getElementById('lead-fail');fail.hidden=true;let sent=null;

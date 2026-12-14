@@ -34,15 +34,21 @@ strong{color:var(--ink);font-weight:600}
 a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
 footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px}
+.skip{position:absolute;inset-inline-start:16px;top:-100px;z-index:10;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px}
+[tabindex="-1"]:focus{outline:none}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<a class="skip" href="#content"><span data-skip>Skip to content</span></a>
 <header>
-  <a class="logo" href="/" aria-label="NestIsrael, home"><b>NEST</b><span>ISRAEL</span></a>
-  <div role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="he" lang="he" aria-pressed="false" aria-label="עברית">עב</button></div>
+  <a class="logo" href="/" aria-label="NestIsrael, home" data-al-he="NestIsrael, דף הבית"><b>NEST</b><span>ISRAEL</span></a>
+  <div role="group" aria-label="Language" data-al-he="שפה"><button type="button" data-l="en" lang="en" aria-pressed="true">EN<span class="vh"> English</span></button><button type="button" data-l="he" lang="he" aria-pressed="false">עב<span class="vh"> עברית</span></button></div>
 </header>
-<main>
+<main id="content" tabindex="-1">
 <article lang="en" dir="ltr">
   <h1>Privacy policy</h1>
   <p>Last updated December 14, 2026</p>
@@ -145,7 +151,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px}
   <p>אם נשנה את המדיניות, נעדכן את העמוד הזה ואת התאריך שבראשו.</p></section>
 </article>
 </main>
-<footer><a href="/"><span data-back>Back to NestIsrael</span></a></footer>
+<footer><a href="/"><span data-back>Back to NestIsrael</span></a><a href="/accessibility.html"><span data-acc>Accessibility statement</span></a></footer>
 <script>
 // Shares the language choice with the main site.
 const show = l => {
@@ -154,8 +160,11 @@ const show = l => {
   document.querySelectorAll('article').forEach(a => { a.hidden = a.lang !== l; });
   document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   document.querySelector('[data-back]').textContent = l === 'he' ? 'חזרה ל-NestIsrael' : 'Back to NestIsrael';
+  document.querySelector('[data-acc]').textContent = l === 'he' ? 'הצהרת נגישות' : 'Accessibility statement';
+  document.querySelector('[data-skip]').textContent = l === 'he' ? 'דלגו לתוכן' : 'Skip to content';
+  document.querySelectorAll('[data-al-he]').forEach(e => { if (e.dataset.alEn === undefined) e.dataset.alEn = e.getAttribute('aria-label'); e.setAttribute('aria-label', l === 'he' ? e.dataset.alHe : e.dataset.alEn); });
 };
-let saved; try { saved = localStorage.getItem('kg-lang'); } catch {}
+let saved = new URLSearchParams(location.search).get('lang'); if (saved !== 'he' && saved !== 'en') { try { saved = localStorage.getItem('kg-lang'); } catch {} }
 show(saved === 'he' ? 'he' : 'en');
 document.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { show(b.dataset.l); try { localStorage.setItem('kg-lang', b.dataset.l); } catch {} }; });
 </script>

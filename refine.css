@@ -361,3 +361,22 @@ html[lang=he] .incn{font-weight:500;letter-spacing:-.01em}
 ::selection{background:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
 input,textarea{caret-color:var(--accent-hi)}
 html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+/* accessibility pass, Dec 2026 (IS 5568 / WCAG 2.1 AA) */
+/* text fields: a visible edge (3:1) where the filled field was the only cue */
+.f input:not(:focus):not([aria-invalid=true]),.cform textarea:not(:focus),.hfield .cur:not(:focus-within){box-shadow:inset 0 -1.5px 0 var(--soft)}
+.gsearch input:not(:focus){box-shadow:inset 0 0 0 1px var(--soft)}
+.an-form{border-top-color:var(--soft)}
+.lead-f input{border-color:var(--soft)}
+.lead-f input:focus-visible{outline-color:var(--ink)}
+.lead-tag{color:light-dark(#9A6A12,var(--accent))}
+/* selected states that relied on a white-on-tint pill */
+.itab[aria-selected=true],.lang button[aria-pressed=true]{box-shadow:0 1px 3px rgb(11 50 84/.15),inset 0 0 0 1px var(--soft)}
+.rq-b button[aria-pressed=true][data-a=n]{border-color:var(--ink)}
+/* guide sections promoted from h3 to h2 keep the h3 look */
+.post .body h2.h3r{font-size:clamp(20px,1.7vw,24px);line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:0}
+.post .rules h2.h3r{font-size:21px;margin-bottom:8px}
+html[lang=he] .post .body h2.h3r{line-height:1.3;letter-spacing:-.01em}
+/* reflow at 320px and 200% zoom: long button labels wrap instead of overflowing */
+@media(max-width:480px){.btn{white-space:normal;text-align:center;max-width:100%}}
+/* guide filters wrap instead of scrolling out of view */
+.filters{flex-wrap:wrap;overflow-x:visible}

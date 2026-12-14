@@ -172,6 +172,17 @@ def strip_lang(root, lang):
         del el["data-en"]
         if el.has_attr("data-he"):
             del el["data-he"]
+    # aria-labels and alt text kept in data-al-he / data-alt-he (the English is in the attribute)
+    for el in root.select("[data-al-he]"):
+        if lang == "he":
+            el["aria-label"] = el["data-al-he"]
+        del el["data-al-he"]
+    for el in root.select("[data-alt-he]"):
+        if lang == "he":
+            el["alt"] = el["data-alt-he"]
+        del el["data-alt-he"]
+    for el in root.select("[data-title-he]"):
+        del el["data-title-he"]
 
 
 def git_date():
@@ -301,6 +312,8 @@ def map_href(href, lang, cur_key):
 def fix_links(root, lang, cur_key):
     for a in root.find_all("a", href=True):
         a["href"] = map_href(a["href"], lang, cur_key)
+        if lang == "he" and a["href"] in ("/accessibility.html", "/privacy.html"):
+            a["href"] += "?lang=he"
     for el in root.find_all(["img", "source"], src=True):
         if not re.match(r"^(https?:|data:|/)", el["src"]):
             el["src"] = "/" + el["src"]
@@ -407,7 +420,7 @@ def view_main(key, lang):
     else:
         root = copy_el(VIEWS[key])
     main = root.find("main")
-    for attr in ("hidden", "data-title", "data-desc", "data-view"):
+    for attr in ("hidden", "data-title", "data-title-he", "data-desc", "data-view"):
         if main.has_attr(attr):
             del main[attr]
     main["id"] = main.get("id") or key
@@ -487,7 +500,8 @@ def post_main(gid, lang):
     pv.select_one("#posts").append(a)
     ids = list(POSTS)
     i = ids.index(gid)
-    nav = BeautifulSoup('<nav class="pn" aria-label="More guides"></nav>', "html.parser")
+    nav = BeautifulSoup('<nav class="pn" aria-label="%s"></nav>' % ("More guides" if lang == "en" else "מדריכים נוספים"),
+                        "html.parser")
     for el_id, other, lbl in (("prev", ids[i - 1] if i > 0 else None, ("Previous guide", "המדריך הקודם")),
                               ("next", ids[i + 1] if i + 1 < len(ids) else None, ("Next guide", "המדריך הבא"))):
         if other:
@@ -625,12 +639,12 @@ def chrome(lang, key):
         a = hdr.new_tag("a", href=p_for(key, l) if key else ("/" if l == "en" else p_for("guides", "he")))
         a["lang"] = l
         a["hreflang"] = l
-        a["aria-label"] = b["aria-label"]
         a["data-l"] = l
         a["class"] = ["lsw"]
         if l == lang:
             a["aria-current"] = "true"
-        a.string = b.get_text()
+        for c in list(b.contents):
+            a.append(c.extract())
         b.replace_with(a)
     # mark the current section in the nav
     navkey = "guides" if key in GUIDES else key
@@ -641,9 +655,10 @@ def chrome(lang, key):
     return hdr, ms, band, bbar
 
 
-STATIC_CSS = (".lang a.lsw{color:inherit;text-decoration:none;padding:4px 2px;min-width:32px;min-height:44px;display:inline-flex;"
-              "align-items:center;justify-content:center;opacity:.6}.lang a.lsw[aria-current]{opacity:1;text-decoration:underline;"
-              "text-underline-offset:6px}.pk-static{margin-bottom:64px}.pk-static .hsvc{margin-top:40px}"
+STATIC_CSS = (".lang a.lsw{color:var(--mute);text-decoration:none;padding:0 4px;min-width:40px;min-height:36px;border-radius:999px;"
+              "font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}"
+              ".lang a.lsw[aria-current]{background:var(--raise);color:var(--ink);box-shadow:0 1px 3px rgb(11 50 84/.15),inset 0 0 0 1px var(--soft)}"
+              ".pk-static{margin-bottom:64px}.pk-static .hsvc{margin-top:40px}"
               ".pk-static .tcard{text-decoration:none;color:inherit}"
               # same look as the <h3> these were promoted from
               ".post .body h2.h3r{font-size:clamp(20px,1.7vw,24px);line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:0}"
@@ -654,7 +669,10 @@ STATIC_JS = ("(function(){var d=document,l=d.documentElement.lang;try{localStora
              "var b=d.getElementById('menu-b'),m=d.getElementById('msheet'),x=d.getElementById('menu-x');"
              "function t(o){if(!m)return;m.hidden=!o;d.body.classList.toggle('menu-open',o);if(b)b.setAttribute('aria-expanded',o?'true':'false');if(o&&x)x.focus();else if(b)b.focus()}"
              "if(b)b.addEventListener('click',function(){t(true)});if(x)x.addEventListener('click',function(){t(false)});"
-             "d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m&&!m.hidden)t(false)});"
+             "d.addEventListener('keydown',function(e){if(!m||m.hidden)return;if(e.key==='Escape'){t(false);return}"
+             "if(e.key==='Tab'){var f=[].filter.call(m.querySelectorAll('a[href],button'),function(x){return x.offsetParent});if(!f.length)return;"
+             "var a=f[0],z=f[f.length-1],c=d.activeElement;if(e.shiftKey&&(c===a||!m.contains(c))){e.preventDefault();z.focus()}"
+             "else if(!e.shiftKey&&(c===z||!m.contains(c))){e.preventDefault();a.focus()}}});"
              "d.querySelectorAll('a.lsw').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kg-lang',a.dataset.l)}catch(e){}})})})();")
 
 
@@ -700,6 +718,7 @@ def page_html(lang, key, main, title, desc, ld, og_type="website", canonical=Tru
     fix_links(main, lang, key)
     # skip link targets the page's <main>
     main["id"] = main.get("id") or "main"
+    main["tabindex"] = "-1"  # so the skip link moves focus, not only the scroll position
     skip = '<a class="skip" href="#%s">%s</a>' % (main["id"], "Skip to content" if lang == "en" else "דלגו לתוכן")
     sprite = str(SPRITE)
     if key:
@@ -815,6 +834,10 @@ def build():
     priv = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "privacy.html"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip() or LASTMOD
     sm.append("<url><loc>%s/privacy.html</loc><lastmod>%s</lastmod></url>" % (SITE, priv))
+    if os.path.exists(os.path.join(ROOT, "accessibility.html")):
+        acc = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "accessibility.html"], cwd=ROOT,
+                             capture_output=True, text=True).stdout.strip() or LASTMOD
+        sm.append("<url><loc>%s/accessibility.html</loc><lastmod>%s</lastmod></url>" % (SITE, acc))
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
 
@@ -851,7 +874,8 @@ def build():
               "Every page above also exists in Hebrew under %s/he/ (for example %s%s)." % (SITE, SITE, p_for("guides", "he")),
               "", "## Optional", "",
               "- [Full text of all pages](%s/llms-full.txt)" % SITE,
-              "- [Privacy policy](%s/privacy.html)" % SITE]
+              "- [Privacy policy](%s/privacy.html)" % SITE,
+              "- [Accessibility statement](%s/accessibility.html)" % SITE]
     write("llms.txt", "\n".join(lines) + "\n")
     write("llms-full.txt", "# NestIsrael: full text of the website (English)\n\n> "
           + ORG_LD["description"] + "\n" + "".join(full_txt) + "\n")
