@@ -2256,6 +2256,7 @@ body.an-open{overflow:hidden}
 <p class="lead-err" id="lead-email-err" hidden><span class="en">Please enter a valid email.</span><span class="he">נא להזין כתובת אימייל תקינה.</span></p>
 <label class="lead-c"><input type="checkbox" id="lead-ok"><span><span class="en">Yes, send me the guide and the NestIsrael newsletter with tips for moving to Israel. I can unsubscribe at any time.</span><span class="he">כן, שלחו לי את המדריך ואת הניוזלטר של NestIsrael עם טיפים למעבר לישראל. אפשר להסיר את עצמי בכל עת.</span></span></label>
 <p class="lead-err" id="lead-ok-err" hidden><span class="en">Tick the box so we can send you the guide.</span><span class="he">סמנו את התיבה כדי שנוכל לשלוח לכם את המדריך.</span></p>
+<p class="lead-err" id="lead-fail" role="alert" hidden><span class="en">We couldn’t save your details. Check your email address and try again.</span><span class="he">לא הצלחנו לשמור את הפרטים. בדקו את כתובת האימייל ונסו שוב.</span></p>
 <button type="submit" class="btn lead-go" id="lead-go"><span class="en">Get the free guide</span><span class="he">לקבלת המדריך בחינם</span></button>
 <p class="lead-fine"><span class="en">We don’t share your details. No spam.</span><span class="he">אנחנו לא מעבירים את הפרטים שלכם הלאה. בלי ספאם.</span></p>
 </form></div>
@@ -2895,7 +2896,7 @@ addEventListener('hashchange',()=>{if(document.getElementById('home').hidden)doc
 
 /* ---------- free guide popup (lead capture) ---------- */
 (function(){
-const LEAD={endpoint:'',delayMs:35000,scrollShare:.55,quietDays:14};/* endpoint: the Brevo form action URL, https://XXXX.sibforms.com/serve/XXXX (Brevo > Contacts > Forms > your form > Share > HTML code, the <form action> value) */
+const LEAD={endpoint:'https://book.nestisrael.com/api/subscribe',delayMs:35000,scrollShare:.55,quietDays:14};/* endpoint: the booking system keeps the list; book.nestisrael.com/admin shows and downloads it */
 const pop=document.getElementById('lead-pop');if(!pop)return;
 const form=document.getElementById('lead-form'),em=document.getElementById('lead-email'),nmI=document.getElementById('lead-name'),ok=document.getElementById('lead-ok');
 const s1=document.getElementById('lead-step1'),s2=document.getElementById('lead-step2');
@@ -2926,9 +2927,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   em.setAttribute('aria-invalid',eOk?'false':'true');
   if(!eOk){em.focus();return;}if(!cOk){ok.focus();return;}
   const go=document.getElementById('lead-go');go.disabled=true;
-  const data={email:v,name:nmI.value.trim(),lang:document.documentElement.lang,consent:'newsletter',page:location.pathname+location.hash,ts:new Date().toISOString()};
-  if(LEAD.endpoint){const b=new URLSearchParams();b.set('EMAIL',data.email);if(data.name)b.set('FIRSTNAME',data.name);b.set('OPT_IN','1');b.set('email_address_check','');b.set('locale',data.lang==='he'?'he':'en');b.set('html_type','simple');
-  try{await fetch(LEAD.endpoint,{method:'POST',body:b,mode:'no-cors'});}catch(err){}}
+  const fail=document.getElementById('lead-fail');fail.hidden=true;let sent=null;
+  try{sent=await fetch(LEAD.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nmI.value.trim(),lang:document.documentElement.lang,consent:true})});}catch(err){}
+  if(!sent||!sent.ok){go.disabled=false;fail.hidden=false;return;}
   set('nest-lead','in');go.disabled=false;
   s1.hidden=true;s2.hidden=false;setLinks();document.getElementById('lead-done-h').focus();});
 /* when to offer it on its own: once, after a while or after reading, never on the booking form */
