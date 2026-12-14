@@ -703,6 +703,7 @@ def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", r
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={cv}">
 <style>{scss}</style>
+<script src="/assets/pixel.js" defer></script>
 {ld}</head>""".format(
         t=html.escape(full_title, quote=True), d=html.escape(desc, quote=True), robots=robots,
         canon=('<link rel="canonical" href="%s">\n' % canonical) if canonical else "",

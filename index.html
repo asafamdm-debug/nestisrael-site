@@ -808,6 +808,7 @@ body.an-open{overflow:hidden}
  .vrows li{gap:6px;padding:18px 0}
 }
 </style>
+<script src="/assets/pixel.js" defer></script>
 </head>
 <body class="intro">
 <a class="skip" href="#home" data-skip><span class="en">Skip to content</span><span class="he">דלגו לתוכן</span></a>
@@ -2925,7 +2926,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const fail=document.getElementById('lead-fail');fail.hidden=true;let sent=null;
   try{sent=await fetch(LEAD.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nmI.value.trim(),lang:document.documentElement.lang,consent:true})});}catch(err){}
   if(!sent||!sent.ok){go.disabled=false;fail.hidden=false;return;}
-  set('nest-lead','in');go.disabled=false;
+  set('nest-lead','in');go.disabled=false;window.NestPixel&&NestPixel.track('Lead',{content_name:'Olim guide PDF'},'lead-'+Date.now());
   s1.hidden=true;s2.hidden=false;setLinks();document.getElementById('lead-done-h').focus();});
 /* when to offer it on its own: once, after a while or after reading, never on the booking form */
 const quiet=()=>{if(get('nest-lead')==='in')return true;const t=+get('nest-lead-seen')||0;return Date.now()-t<LEAD.quietDays*864e5;};
