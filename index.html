@@ -153,15 +153,19 @@ body.menu-open{overflow:hidden}
 @media(max-width:900px){.h-title,.h-copy,.h-list{grid-column:1/-1}.h-copy{grid-row:2}.h-tall{grid-column:1/8;grid-row:3}.h-small{grid-column:8/13;grid-row:3}.h-list{grid-row:4}}
 @media(max-width:560px){.h-copy .btn{width:100%}}
 
-/* home: who you deal with, and one case manager */
-.coord{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin:8px 0 0;align-items:stretch}
-.coord-h{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:.02em}
-.coord-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-.coord-list li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
-.coord-r{border-inline-start:1px solid var(--ink);padding-inline-start:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
-.coord-t{margin:0;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;color:var(--ink);font-weight:600}
-.coord-s{margin:8px 0 0;color:var(--mute)}
-@media(max-width:900px){.coord{grid-template-columns:minmax(0,1fr)}.coord-r{border-inline-start:0;border-top:1px solid var(--ink);padding:22px 0 0}}
+/* home: ten doors, one door */
+.doors{position:relative;margin:8px 0 0;min-height:260px;display:flex;align-items:center}
+.doors .dgrid{width:100%}
+.dgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.door{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;font-weight:500;color:var(--mute);line-height:1.25;transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .45s ease;transition-delay:calc(var(--i,0) * 40ms)}
+.door svg{width:min(52px,100%);aspect-ratio:40/52;height:auto;color:var(--ink)}
+.onedoor{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s ease .35s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
+.onedoor svg{width:112px;height:146px;color:var(--ink)}
+.onedoor .od-t{margin:10px 0 0;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;color:var(--ink)}
+.onedoor .od-s{margin:0;color:var(--mute);font-size:16px}
+.doors.one .door{transform:translate(var(--dx,0),var(--dy,0)) scale(.3);opacity:0}
+.doors.one .onedoor{opacity:1;transform:none}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:22px}.door{font-size:13px}}
 .steps4{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .steps4 li{border-top:1px solid var(--ink);padding-top:22px}
 .steps4 .n{display:block;color:var(--mute);font-weight:500;font-size:15px;margin-bottom:18px;font-variant-numeric:tabular-nums}
@@ -1085,7 +1089,22 @@ body.an-open{overflow:hidden}
 <section class="sec" id="home-how">
 <div class="in">
 <div class="g12 shead"><h2 class="c7"><span class="en">A move to Israel usually means ten different doors. With us, there is one person to go to.</span><span class="he">מעבר לישראל הוא בדרך כלל עשר דלתות שונות. אצלנו יש אדם אחד לפנות אליו.</span></h2><p class="c5 mute"><span class="en">We coordinate. Licensed professionals advise, and you hire them directly.</span><span class="he">אנחנו מתאמים. אנשי מקצוע מוסמכים מייעצים, ואתם שוכרים אותם ישירות.</span></p></div>
-<div class="coord" id="doors"><div class="coord-l"><p class="coord-h"><span class="en">Who you deal with in a move</span><span class="he">עם מי מתנהלים במעבר</span></p><ul class="coord-list" role="list" aria-label="Ten doors" data-al-he="עשר דלתות"><li><span class="en">Broker</span><span class="he">מתווך</span></li><li><span class="en">Lawyer</span><span class="he">עורך דין</span></li><li><span class="en">Bank</span><span class="he">בנק</span></li><li><span class="en">Mortgage advisor</span><span class="he">יועץ משכנתאות</span></li><li><span class="en">Accountant</span><span class="he">רואה חשבון</span></li><li><span class="en">Movers</span><span class="he">הובלה</span></li><li><span class="en">Health fund</span><span class="he">קופת חולים</span></li><li><span class="en">Government offices</span><span class="he">משרדי ממשלה</span></li><li><span class="en">Ulpan</span><span class="he">אולפן</span></li><li><span class="en">Schools</span><span class="he">בתי ספר</span></li></ul></div><div class="coord-r"><p class="coord-h"><span class="en">With NestIsrael</span><span class="he">עם NestIsrael</span></p><p class="coord-t"><span class="en">Your case manager</span><span class="he">מנהל התיק שלכם</span></p><p class="coord-s"><span class="en">One person who coordinates all of them with you.</span><span class="he">אדם אחד שמתאם איתכם את כולם.</span></p></div></div>
+<div class="doors" id="doors">
+<ul class="dgrid" role="list" aria-label="Ten doors" data-al-he="עשר דלתות">
+<li class="door" style="--i:0"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Broker</span><span class="he">מתווך</span></span></li>
+<li class="door" style="--i:1"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Lawyer</span><span class="he">עורך דין</span></span></li>
+<li class="door" style="--i:2"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Bank</span><span class="he">בנק</span></span></li>
+<li class="door" style="--i:3"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Mortgage advisor</span><span class="he">יועץ משכנתאות</span></span></li>
+<li class="door" style="--i:4"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Accountant</span><span class="he">רואה חשבון</span></span></li>
+<li class="door" style="--i:5"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Movers</span><span class="he">הובלה</span></span></li>
+<li class="door" style="--i:6"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Health fund</span><span class="he">קופת חולים</span></span></li>
+<li class="door" style="--i:7"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Government offices</span><span class="he">משרדי ממשלה</span></span></li>
+<li class="door" style="--i:8"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Ulpan</span><span class="he">אולפן</span></span></li>
+<li class="door" style="--i:9"><svg aria-hidden="true"><use href="#doorl"/></svg><span><span class="en">Schools</span><span class="he">בתי ספר</span></span></li>
+</ul>
+<div class="onedoor"><svg><use href="#doorbig"/></svg><p class="od-t"><span class="en">Your case manager</span><span class="he">מנהל התיק שלכם</span></p><p class="od-s"><span class="en">One person who opens every door with you</span><span class="he">אדם אחד שפותח איתכם כל דלת</span></p></div>
+</div>
+
 <ol class="steps4">
 <li><span class="n">1</span><h3><span class="en">Free intro call</span><span class="he">שיחת היכרות חינם</span></h3><p><span class="en">20 minutes on where you are, what you need and when you plan to arrive.</span><span class="he">20 דקות על איפה אתם, מה אתם צריכים ומתי אתם מתכננים להגיע.</span></p></li>
 <li><span class="n">2</span><h3><span class="en">A written plan</span><span class="he">תוכנית בכתב</span></h3><p><span class="en">Tasks, dates and price, agreed before we start.</span><span class="he">משימות, תאריכים ומחיר, מוסכמים לפני שמתחילים.</span></p></li>
@@ -2404,6 +2423,9 @@ if('IntersectionObserver' in window){
   new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;updLaunch();},{threshold:.15}).observe(document.querySelector('.hero'));
   new IntersectionObserver(es=>{bandVis=es[0].isIntersecting;updLaunch();},{threshold:.05}).observe(document.getElementById('band'));
 }else{heroVis=false;}
+
+/* ---------- ten doors become one door, on their own ---------- */
+(function(){var D=document.getElementById('doors');if(!D||!('IntersectionObserver' in window))return;function go(){var b=D.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;D.querySelectorAll('.door').forEach(function(d){var r=d.getBoundingClientRect();d.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');d.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});D.classList.add('one')}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(go,2400)}},{threshold:.6});io.observe(D)})();
 
 /* ---------- intro moment ---------- */
 setTimeout(()=>document.body.classList.remove('intro'),1800);

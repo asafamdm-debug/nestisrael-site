@@ -92,6 +92,14 @@ html[lang=he] .display,html[lang=he] .title,html[lang=he] h2,html[lang=he] h3,ht
 /* ---------- alternate sections become rounded tiles ---------- */
 .sec.alt{margin-inline:var(--gut);border-radius:var(--r-xl);background:var(--tint)}
 .sec.alt .arch,.sec.alt .pic{background:var(--raise)}
+/* ten doors: each door is a small white tile */
+.doors{min-height:250px}
+.dctl{margin-top:20px}
+.dgrid{gap:10px}
+.door{background:var(--raise);border-radius:18px;padding:20px 6px 16px;box-shadow:var(--sh1);color:var(--ink);font-size:13.5px}
+.door svg{width:min(40px,100%)}
+.onedoor svg{filter:drop-shadow(0 18px 24px rgb(11 50 84/.22))}
+.onedoor .od-t{font-weight:600}
 
 /* steps as cards on the tile */
 .steps4{gap:16px}

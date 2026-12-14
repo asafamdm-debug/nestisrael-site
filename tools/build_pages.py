@@ -673,7 +673,8 @@ STATIC_JS = ("(function(){var d=document,l=d.documentElement.lang;try{localStora
              "if(e.key==='Tab'){var f=[].filter.call(m.querySelectorAll('a[href],button'),function(x){return x.offsetParent});if(!f.length)return;"
              "var a=f[0],z=f[f.length-1],c=d.activeElement;if(e.shiftKey&&(c===a||!m.contains(c))){e.preventDefault();z.focus()}"
              "else if(!e.shiftKey&&(c===z||!m.contains(c))){e.preventDefault();a.focus()}}});"
-             "d.querySelectorAll('a.lsw').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kg-lang',a.dataset.l)}catch(e){}})})})();")
+             "d.querySelectorAll('a.lsw').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kg-lang',a.dataset.l)}catch(e){}})})})();"
+             "(function(){var D=document.getElementById('doors');if(!D||!('IntersectionObserver' in window))return;function go(){var b=D.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;D.querySelectorAll('.door').forEach(function(d){var r=d.getBoundingClientRect();d.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');d.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});D.classList.add('one')}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(go,2400)}},{threshold:.6});io.observe(D)})();")
 
 
 def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", robots="index,follow,max-image-preview:large"):
