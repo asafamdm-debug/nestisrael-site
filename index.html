@@ -2634,7 +2634,7 @@ const ybtn=[...document.querySelectorAll('.yseg button')],ypanes=[...document.qu
 ybtn.forEach(b=>b.addEventListener('click',()=>{ybtn.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ypanes.forEach(p=>p.classList.toggle('act',p.dataset.y===b.dataset.y));}));
 
 /* ---------- booking form ---------- */
-const CONTACT={whatsapp:'+972545881225',email:'',booking:''}; /* booking: address of the scheduling system; empty = the form goes to WhatsApp */
+const CONTACT={whatsapp:'+972545881225',email:'',booking:'https://book.nestisrael.com'}; /* booking: address of the scheduling system; empty = the form goes to WhatsApp */
 /* every "Book a free intro call" button opens the page where the visitor chooses the free call or the paid consultation */
 
 const fm=document.getElementById('form'),nm=document.getElementById('nm'),em=document.getElementById('em'),ms=document.getElementById('ms'),notes=document.getElementById('notes');
