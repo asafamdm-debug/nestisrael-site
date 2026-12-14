@@ -469,7 +469,7 @@ def view_main(key, lang):
         a["class"] = ["btn"]
         a["href"] = "#contact"  # -> /#contact (the booking form on the homepage)
         note = copy_el(BAND.select_one("p.note"))
-        box = BeautifulSoup('<div class="c7 cform"><div class="acts"></div></div>', "html.parser")
+        box = BeautifulSoup('<div class="cform"><div class="acts"></div></div>', "html.parser")
         box.select_one(".acts").append(a)
         box.div.append(note)
         form.replace_with(box)
