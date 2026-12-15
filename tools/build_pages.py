@@ -62,18 +62,18 @@ PAGES = {
     "guides": ("/guides/",
                "Guides for moving to Israel: renting, buying, taxes, first week", None),
     "contact": ("/contact/",
-                "Book a free 20-minute intro call", None),
+                "Contact NestIsrael: arrange a first conversation", None),
 }
 # Hebrew <title> for the view pages (guides use their Hebrew H1)
 HE_TITLES = {
-    "packages": "חבילות ליווי למעבר לישראל: מסלול סולו ומסלול משפחות",
+    "packages": "חבילות ליווי למעבר לישראל: Nest Solo ו-Nest Family",
     "yourhome": "שכירות וקניית דירה בישראל עם מתווך נדל״ן מורשה",
     "taxes": "הטבות מס לעולים חדשים ולתושבים חוזרים ב-2026",
     "how": "איך עובד שירות הקונסיירז׳ למעבר לישראל",
     "about": "על NestIsrael ועל המייסד אסף מימון, מתווך נדל״ן מורשה",
     "returning": "חוזרים לישראל אחרי שנים בחו״ל: ליווי לתושבים חוזרים",
     "guides": "מדריכים למעבר לישראל: שכירות, קנייה, מסים והשבוע הראשון",
-    "contact": "קבעו שיחת היכרות חינם של 20 דקות",
+    "contact": "צרו קשר עם NestIsrael: לתיאום שיחה ראשונה",
 }
 # guide id -> (slug, English <title> or None = the guide's H1)
 GUIDES = {
@@ -245,7 +245,6 @@ SPRITE = soup.body.find("svg")
 HEADER = soup.select_one("header.top")
 MSHEET = soup.select_one("#msheet")
 BAND = soup.select_one("#band")
-BBAR = soup.select_one("#bbar")
 
 ORG_LD = None
 for s in soup.find_all("script", type="application/ld+json"):
@@ -341,11 +340,11 @@ def guide_meta_p(post, lang):
     if lang == "en":
         b.string = c[0]
         p.append(b)
-        p.append("Updated December 2026, %d-minute read" % m)
+        p.append("Updated December 2026")
     else:
         b.string = c[1]
         p.append(b)
-        p.append("עודכן בדצמבר 2026, %d דקות קריאה" % m)
+        p.append("עודכן בדצמבר 2026")
     return p
 
 
@@ -364,7 +363,7 @@ def guide_lede_html(gid, lang):
 def guide_row(gid, lang):
     c = CATS[POSTS[gid]["data-cat"]]
     m = minutes(POSTS[gid])
-    meta = ("<b>%s</b>, %d-minute read" % (c[0], m)) if lang == "en" else ("<b>%s</b>, %d דקות קריאה" % (c[1], m))
+    meta = "<b>%s</b>" % (c[0] if lang == "en" else c[1])
     return ('<li><a href="%s"><span class="m">%s</span><h3>%s</h3><p>%s</p></a></li>'
             % (p_for(gid, lang), meta, guide_h1_html(gid, lang), guide_lede_html(gid, lang)))
 
@@ -372,7 +371,7 @@ def guide_row(gid, lang):
 def guide_card(gid, lang):
     c = CATS[POSTS[gid]["data-cat"]]
     m = minutes(POSTS[gid])
-    meta = ("<b>%s</b>, %d-minute read" % (c[0], m)) if lang == "en" else ("<b>%s</b>, %d דקות קריאה" % (c[1], m))
+    meta = "<b>%s</b>" % (c[0] if lang == "en" else c[1])
     return ('<a class="it" href="%s" data-cat="%s"><h3>%s</h3><p>%s</p><span class="m">%s</span></a>'
             % (p_for(gid, lang), POSTS[gid]["data-cat"], guide_h1_html(gid, lang),
                guide_lede_html(gid, lang), meta))
@@ -431,28 +430,14 @@ def view_main(key, lang):
         for el in main.select(".dctl"):
             el.decompose()
     if key == "packages":
-        # interactive price builder -> the static price cards from the homepage
-        pkb = main.select_one("#pk-builder")
-        home_pk = copy_el(VIEWS["home"].select_one("#home-pk"))
-        tr2 = home_pk.select_one(".tr2")
-        hs = home_pk.select(".hsvc")
-        box = BeautifulSoup('<div class="pk-static"></div>', "html.parser")
-        h2 = home_pk.select_one(".shead h2")  # "Packages", for the outline only
-        h2["class"] = ["vh"]
-        box.div.append(h2)
-        box.div.append(tr2)
-        for h in hs:
-            box.div.append(h)
-        pkb.replace_with(box)
-        for el in main.select(".itabs, .fitmark"):
+        # the what's-included tabs become two plain sections, one after the other
+        for el in main.select(".itabs"):
             el.decompose()
         for p in main.select(".incp"):
             for a in ("role", "aria-labelledby", "hidden"):
                 if p.has_attr(a):
                     del p[a]
             p["style"] = "margin-bottom:48px"
-        for sec in main.select("section.incl"):
-            sec["style"] = "margin-top:64px"
     if key == "returning":
         for el in main.select(".yseg"):
             el.decompose()
@@ -464,7 +449,7 @@ def view_main(key, lang):
             el.decompose()
     if key == "contact":
         form = main.select_one("form#form")
-        cta = copy_el(HEADER.select_one("a.btn.cta"))
+        cta = copy_el(BAND.select_one("a.btn[href='#contact']"))
         a = cta.a
         a["class"] = ["btn"]
         a["href"] = "#contact"  # -> /#contact (the booking form on the homepage)
@@ -473,11 +458,6 @@ def view_main(key, lang):
         box.select_one(".acts").append(a)
         box.div.append(note)
         form.replace_with(box)
-    for b in main.select("button.wcard, button.lchip"):
-        b.name = "div"
-        for a in ("type", "aria-pressed"):
-            if b.has_attr(a):
-                del b[a]
     fill_generated(main, lang)
     return main
 
@@ -623,12 +603,11 @@ def jsonld(key, lang, title, desc, h1, main):
 
 # ------------------------------------------------------------------- chrome --
 def chrome(lang, key):
-    """Header, menu, band+footer and bottom bar for a static page."""
+    """Header, menu and band+footer for a static page."""
     hdr = copy_el(HEADER)
     ms = copy_el(MSHEET)
     band = copy_el(BAND)
-    bbar = copy_el(BBAR)
-    for part in (hdr, ms, band, bbar):
+    for part in (hdr, ms, band):
         strip_lang(part, lang)
         drop_interactive(part)
         fix_links(part, lang, key)
@@ -652,14 +631,13 @@ def chrome(lang, key):
         if a["data-nav"] == navkey:
             a["class"] = (a.get("class") or []) + ["on"]
             a["aria-current"] = "page"
-    return hdr, ms, band, bbar
+    return hdr, ms, band
 
 
 STATIC_CSS = (".lang a.lsw{color:var(--mute);text-decoration:none;padding:0 4px;min-width:40px;min-height:36px;border-radius:999px;"
               "font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}"
-              ".lang a.lsw[aria-current]{background:var(--raise);color:var(--ink);box-shadow:0 1px 3px rgb(11 50 84/.15),inset 0 0 0 1px var(--soft)}"
-              ".pk-static{margin-bottom:64px}.pk-static .hsvc{margin-top:40px}"
-              ".pk-static .tcard{text-decoration:none;color:inherit}"
+              ".lang a.lsw[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:7px}"
+              "#packages .incn{display:block;margin:0 0 10px}"
               # same look as the <h3> these were promoted from
               ".post .body h2.h3r{font-size:clamp(20px,1.7vw,24px);line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:0}"
               ".post .rules h2.h3r{font-size:21px;margin-bottom:8px}"
@@ -714,7 +692,7 @@ def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", r
 
 
 def page_html(lang, key, main, title, desc, ld, og_type="website", canonical=True, robots=None):
-    hdr, ms, band, bbar = chrome(lang, key)
+    hdr, ms, band = chrome(lang, key)
     strip_lang(main, lang)
     drop_interactive(main)
     fix_links(main, lang, key)
@@ -732,10 +710,10 @@ def page_html(lang, key, main, title, desc, ld, og_type="website", canonical=Tru
     head = head_html(lang, title, desc, canon if canonical else None, alternates if canonical else [], ld, og_type,
                      robots or "index,follow,max-image-preview:large")
     return ("<!DOCTYPE html>\n<!-- Generated by tools/build_pages.py from index.html. Do not edit by hand. -->\n"
-            '<html lang="{l}" dir="{d}">\n{head}\n<body>\n{skip}\n{sprite}\n{hdr}\n{ms}\n{main}\n{band}\n{bbar}\n'
+            '<html lang="{l}" dir="{d}">\n{head}\n<body>\n{skip}\n{sprite}\n{hdr}\n{ms}\n{main}\n{band}\n'
             "<script>{js}</script>\n</body>\n</html>\n").format(
         l=lang, d="rtl" if lang == "he" else "ltr", head=head, skip=skip, sprite=sprite, hdr=hdr, ms=ms,
-        main=main, band=band, bbar=bbar, js=STATIC_JS)
+        main=main, band=band, js=STATIC_JS)
 
 
 # ------------------------------------------------------------- llms (text) --
@@ -820,7 +798,7 @@ def build():
     for href, lbl in [("/", BRAND), (p_for("guides", "en"), lang_text(VIEWS["guides"].h1, "en")),
                       (p_for("guides", "he"), lang_text(VIEWS["guides"].h1, "he")),
                       (p_for("packages", "en"), lang_text(VIEWS["packages"].h1, "en")),
-                      ("/#contact", lang_text(HEADER.select_one("a.btn.cta"), "en"))]:
+                      ("/#contact", lang_text(HEADER.select_one("a.cta-l"), "en"))]:
         links.append(BeautifulSoup('<li><a href="%s">%s</a></li>' % (href, html.escape(lbl)), "html.parser"))
     write("404.html", page_html("en", None, nf.main, "Page not found", "Page not found.", None,
                                 canonical=False, robots="noindex"))
@@ -858,7 +836,7 @@ def build():
     lines = ["# NestIsrael", "",
              "> " + ORG_LD["description"], "",
              lang_text(foot, "en"), "",
-             "Website: %s/ (English and Hebrew). Free 20-minute intro call: %s/#contact. WhatsApp: %s." % (SITE, SITE, PHONE),
+             "Website: %s/ (English and Hebrew). A first conversation (20 minutes, at no cost): %s/#contact. WhatsApp: %s." % (SITE, SITE, PHONE),
              "Address: %s, %s, Israel." % (ORG_LD["address"]["streetAddress"], ORG_LD["address"]["addressLocality"]),
              "",
              "## Key facts", ""]
@@ -891,23 +869,24 @@ def ORG_SUMMARY_EL():
 
 
 def KEY_FACTS():
-    """Facts quoted from the site (homepage package cards, home services, FAQ)."""
+    """Facts quoted from the site (the packages page, home services, FAQ)."""
     facts = []
-    pk = VIEWS["home"].select_one("#home-pk")
-    for c in pk.select(".tcard"):
-        facts.append("%s (%s): %s. %s." % (lang_text(c.h3, "en"), lang_text(c.select_one("p.mute"), "en"),
-                                          lang_text(c.select_one(".tprice"), "en"),
-                                          lang_text(c.select_one("p.small"), "en")))
-    for r in pk.select(".hrow"):
+    pk = VIEWS["packages"]
+    for c in pk.select(".trk2"):
+        rows = "; ".join("%s: %s" % (lang_text(d.dt, "en"), lang_text(d.dd, "en")) for d in c.select(".trk2-l > div"))
+        facts.append("%s (%s): %s, %s. %s. %s" % (lang_text(c.select_one(".trk2-n"), "en"), lang_text(c.select_one(".trk2-w"), "en").rstrip("."),
+                                                lang_text(c.select_one(".trk2-p .from"), "en"), lang_text(c.select_one(".trk2-p .vat"), "en"),
+                                                rows, lang_text(c.select_one(".trk2-f"), "en")))
+    for r in pk.select("#pk-home .hrow"):
         s = r.find_all("span", recursive=False)
         facts.append("%s: %s." % (lang_text(s[0], "en"), lang_text(s[1], "en")))
-    for d in VIEWS["packages"].select(".faq details")[:5]:
+    for d in pk.select(".faq details")[:5]:
         c = copy_el(d.find("p"))
         for a in c.find_all("a"):
             a.decompose()
         facts.append("%s %s" % (lang_text(d.summary, "en"), lang_text(c, "en")))
     facts.append(lang_text(VIEWS["how"].select_one("#how-we-work .lines p"), "en"))
-    facts.append(lang_text(pk.select_one(".pfoot p"), "en"))
+    facts.append(lang_text(pk.select_one(".incfoot p"), "en"))
     return [re.sub(r"\s+([,.])", r"\1", f) for f in facts]
 
 
