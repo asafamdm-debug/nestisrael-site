@@ -1423,9 +1423,6 @@ html[lang=he] .ct-k{font-size:15px;letter-spacing:.02em;text-transform:none}
 html[lang=he] .ct-v{font-weight:400}
 .ct-a .ar{color:var(--accent-ink)}
 @media(max-width:560px){.cbook{border-radius:var(--r-m)}}
-.cta1{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.cta1 .note{margin:0}
-.acts-cta{align-items:flex-start}
 
 
 /* design pass Dec 2026: phone fixes */
