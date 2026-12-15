@@ -1,4 +1,5 @@
 /* Meta Pixel for NestIsrael, loaded only after the visitor agrees.
+   The consent card: small and light, bottom-start corner, two buttons of equal weight.
    Dataset: NestIsrael website (2568569257001206), in the NestIsrael business portfolio. */
 (function(){
   var ID='2568569257001206', KEY='nest-ads-consent';
@@ -22,12 +23,13 @@
     var he=document.documentElement.lang==='he';
     var d=document.createElement('div');
     d.setAttribute('role','region');d.setAttribute('aria-label',he?'הסכמה לעוגיות':'Cookie choice');
-    d.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:560px;margin-inline:auto;background:#0B3254;color:#FBFAF7;border-radius:18px;padding:16px 18px;font:15px/1.45 "Instrument Sans",Heebo,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
-    var t=document.createElement('p');t.style.cssText='margin:0;flex:1 1 260px';
-    t.innerHTML=he?'נשמח להשתמש בעוגייה של Meta כדי למדוד את המודעות שלנו. <a href="/privacy.html" style="color:#E3AA3E">פרטיות</a>'
-                  :'May we use a Meta cookie to measure our ads? <a href="/privacy.html" style="color:#E3AA3E">Privacy</a>';
+    d.className='nest-consent';
+    d.style.cssText='position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(340px,calc(100vw - 32px));background:var(--raise,#FFFFFF);color:var(--ink,#0B3254);border-radius:3px;padding:16px 18px 18px;font:14.5px/1.5 "Instrument Sans",Heebo,system-ui,sans-serif;border:1px solid var(--line,#E0DACF);box-shadow:0 18px 40px -24px rgba(11,50,84,.35);display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center';
+    var t=document.createElement('p');t.style.cssText='margin:0;flex:1 1 100%';
+    t.innerHTML=he?'נשמח להשתמש בעוגייה של Meta כדי למדוד את המודעות שלנו. <a href="/privacy.html" style="color:inherit;text-underline-offset:3px">פרטיות</a>'
+                  :'May we use a Meta cookie to measure our ads? <a href="/privacy.html" style="color:inherit;text-underline-offset:3px">Privacy</a>';
     function btn(label,yes){var b=document.createElement('button');b.type='button';b.textContent=label;
-      b.style.cssText='min-height:44px;padding:0 18px;border-radius:999px;font:600 15px inherit;font-family:inherit;cursor:pointer;'+(yes?'background:#E3AA3E;color:#0B3254;border:0':'background:transparent;color:#FBFAF7;border:1.5px solid #B9C6D2');
+      b.style.cssText='flex:1 1 0;min-height:44px;padding:0 14px;border-radius:2px;font-family:inherit;font-size:14.5px;font-weight:500;line-height:1.2;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor';
       b.addEventListener('click',function(){set(yes?'yes':'no');d.remove();if(yes)load();});return b;}
     d.appendChild(t);d.appendChild(btn(he?'לא, תודה':'No thanks',false));d.appendChild(btn(he?'מאשר/ת':'Allow',true));
     document.body.appendChild(d);
