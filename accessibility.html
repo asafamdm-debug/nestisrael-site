@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230B3254%27/%3E%3Cpath d=%27M9 27V14a7 7 0 0 1 14 0v13%27 fill=%27none%27 stroke=%27%23E3AA3E%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Heebo:wght@300;400;500;600&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Heebo:wght@400;500;600&family=Marcellus&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FAF9F6,#0A141E);--ink:light-dark(#0B3254,#EEF1F4);--mute:light-dark(#4A5E72,#A8B3BF);--line:light-dark(#DCE3EB,#22384D);--soft:light-dark(#5E6F82,#8D9BAA)}
 *{box-sizing:border-box}
@@ -23,9 +23,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding-blo
 button{border:0;background:none;color:var(--mute);font:inherit;font-size:15px;min-width:44px;min-height:44px;cursor:pointer}
 button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 main{padding-block:40px 64px}
-h1{margin:0 0 12px;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:clamp(38px,6vw,54px);font-weight:500;line-height:1.08;letter-spacing:-.005em}
+h1{margin:0 0 12px;font-size:clamp(34px,6vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.03em}
 h2{margin:0 0 8px;font-size:21px;font-weight:600;line-height:1.35}
-html[lang=he] h1{font-family:"Frank Ruhl Libre","Times New Roman",serif;font-weight:300;letter-spacing:0;line-height:1.2}
+html[lang=he] h1{letter-spacing:-.01em}
 section{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
 p,ul{margin:0 0 12px;color:var(--mute)}
 li{margin-bottom:6px}
@@ -37,7 +37,7 @@ dt{color:var(--ink);font-weight:600}
 dd{margin:0}
 @media(max-width:420px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
-.skip{position:absolute;inset-inline-start:16px;top:-100px;z-index:10;padding:10px 18px;border-radius:2px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+.skip{position:absolute;inset-inline-start:16px;top:-100px;z-index:10;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
 .skip:focus{top:12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px}
@@ -59,17 +59,17 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;d
 
   <section><h2>רמת הנגישות</h2>
   <p>האתר הותאם לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, תקנה 35, ולפי התקן הישראלי ת״י 5568, שמבוסס על הנחיות הנגישות לתוכן אינטרנט <span lang="en" dir="ltr">WCAG 2.0</span> ברמה <span lang="en">AA</span>. במקומות שבהם זה היה אפשרי, יישמנו גם את הדרישות של <span lang="en" dir="ltr">WCAG 2.1</span> ברמה <span lang="en">AA</span>.</p>
-  <p>ההצהרה חלה על כל עמודי האתר בעברית ובאנגלית, כולל המדריכים, עמוד החבילות, כלי התכנון, הבדיקה העצמית וטופס קביעת השיחה.</p></section>
+  <p>ההצהרה חלה על כל עמודי האתר בעברית ובאנגלית, כולל המדריכים, כלי התכנון, בונה החבילות, הבדיקה העצמית וטופס קביעת השיחה.</p></section>
 
   <section><h2>מה הותאם באתר</h2>
   <ul>
-    <li><strong>הפעלה במקלדת:</strong> אפשר להשתמש בכל האתר במקלדת בלבד, כולל התפריט, חלונות הקופצים, העוזר Ask Nest, הלשוניות בעמוד החבילות, כלי התכנון, הבדיקה העצמית, החיפוש והסינון במדריכים וטופס קביעת השיחה. לרכיב שנמצא בפוקוס יש מסגרת בולטת.</li>
+    <li><strong>הפעלה במקלדת:</strong> אפשר להשתמש בכל האתר במקלדת בלבד, כולל התפריט, חלונות הקופצים, העוזר Ask Nest, בונה החבילות, כלי התכנון, הבדיקה העצמית, החיפוש והסינון במדריכים וטופס קביעת השיחה. לרכיב שנמצא בפוקוס יש מסגרת בולטת.</li>
     <li><strong>דילוג לתוכן ומבנה ברור:</strong> בראש כל עמוד יש קישור ״דלגו לתוכן״. לעמודים יש אזורים מסומנים (כותרת, ניווט, תוכן ראשי, תחתית) וכותרות בסדר היררכי.</li>
     <li><strong>חלונות קופצים:</strong> כשנפתח חלון, הפוקוס עובר אליו. בחלון שמכסה את העמוד, כמו התפריט בטלפון וחלון המדריך החינמי, הפוקוס נשאר בתוך החלון עד שסוגרים אותו. מקש <span lang="en">Esc</span> סוגר את החלון, והפוקוס חוזר למקום שממנו נפתח.</li>
     <li><strong>שפה וכיוון:</strong> כל עמוד מצהיר על השפה והכיוון שלו (עברית מימין לשמאל, אנגלית משמאל לימין). מעבר שפה מעדכן גם את שפת העמוד, את הכותרת שלו ואת התוויות שקוראי מסך מקריאים. קטעים בשפה אחרת, כמו שמות של מקורות, מסומנים בשפה שלהם.</li>
     <li><strong>חלופות טקסט:</strong> לתמונות יש תיאור טקסטואלי בעברית ובאנגלית, תמונות קישוטיות מוסתרות מקוראי מסך, ולתרשים העלייה יש חלופה טקסטואלית עם הנתונים.</li>
     <li><strong>טפסים:</strong> לכל שדה יש תווית, שדות שאינם חובה מסומנים ״לא חובה״, והודעות שגיאה מוצגות בטקסט, מקושרות לשדה ומוקראות בשפה של העמוד.</li>
-    <li><strong>הודעות מצב:</strong> מספר המדריכים שנמצאו בחיפוש, אישור שליחת הטופס וההתקדמות בתוכנית מוקראים בקוראי מסך.</li>
+    <li><strong>הודעות מצב:</strong> מספר המדריכים שנמצאו בחיפוש, אישור שליחת הטופס, ההתקדמות בתוכנית והסיכום בבונה החבילות מוקראים בקוראי מסך.</li>
     <li><strong>ניגודיות צבעים:</strong> ניגודיות של 4.5:1 לפחות לטקסט, ו-3:1 לפחות לטקסט גדול, לשדות ולמצבים של כפתורים, במצב בהיר ובמצב כהה.</li>
     <li><strong>הגדלה ומסכים קטנים:</strong> אפשר להגדיל את התצוגה עד 200%, והאתר מוצג ברוחב של 320 פיקסלים בלי גלילה לרוחב ובלי לאבד תוכן. טבלאות נתונים רחבות נגללות בתוך המסגרת שלהן.</li>
     <li><strong>תנועה:</strong> כשמוגדרת במכשיר העדפה להפחתת תנועה, האנימציות והמעברים באתר כבויים.</li>
@@ -103,17 +103,17 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;d
 
   <section><h2>Accessibility level</h2>
   <p>The website was adjusted under the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, regulation 35, and Israeli Standard IS 5568, which is based on the Web Content Accessibility Guidelines (WCAG) 2.0 at level AA. Where it was possible, we also applied the WCAG 2.1 level AA requirements.</p>
-  <p>This statement covers every page of the website in English and Hebrew, including the guides, the packages page, the planning tool, the readiness check and the booking form.</p></section>
+  <p>This statement covers every page of the website in English and Hebrew, including the guides, the planning tool, the package builder, the readiness check and the booking form.</p></section>
 
   <section><h2>What was adjusted</h2>
   <ul>
-    <li><strong>Keyboard:</strong> the whole website works with a keyboard alone, including the menu, pop-up windows, the Ask Nest assistant, the tabs on the packages page, the planning tool, the readiness check, guide search and filters, and the booking form. The element in focus has a clear outline.</li>
+    <li><strong>Keyboard:</strong> the whole website works with a keyboard alone, including the menu, pop-up windows, the Ask Nest assistant, the package builder, the planning tool, the readiness check, guide search and filters, and the booking form. The element in focus has a clear outline.</li>
     <li><strong>Skip link and structure:</strong> every page starts with a “Skip to content” link. Pages have marked regions (header, navigation, main content, footer) and headings in order.</li>
     <li><strong>Pop-up windows:</strong> when a window opens, focus moves into it. In windows that cover the page, such as the phone menu and the free guide window, focus stays inside until the window is closed. Esc closes it, and focus returns to where it was opened from.</li>
     <li><strong>Language and direction:</strong> every page declares its language and direction (Hebrew right to left, English left to right). Switching language also updates the page language, its title and the labels that screen readers read. Passages in the other language, such as source titles, are marked with their language.</li>
     <li><strong>Text alternatives:</strong> images have text descriptions in English and Hebrew, decorative images are hidden from screen readers, and the aliyah chart has a text alternative with its data.</li>
     <li><strong>Forms:</strong> every field has a label, fields that are not required are marked “optional”, and error messages are shown as text, linked to their field and announced in the language of the page.</li>
-    <li><strong>Status messages:</strong> the number of guides found by a search, the booking form confirmation and plan progress are announced by screen readers.</li>
+    <li><strong>Status messages:</strong> the number of guides found by a search, the booking form confirmation, plan progress and the package builder summary are announced by screen readers.</li>
     <li><strong>Colour contrast:</strong> at least 4.5:1 for text, and at least 3:1 for large text, form fields and button states, in light and dark mode.</li>
     <li><strong>Zoom and small screens:</strong> you can zoom to 200%, and the website works at a width of 320 pixels without scrolling sideways or losing content. Wide data tables scroll inside their own frame.</li>
     <li><strong>Motion:</strong> when your device is set to reduce motion, the website’s animations and transitions are off.</li>
