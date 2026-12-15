@@ -1230,7 +1230,7 @@ html[dir=rtl] .ct-opts label{padding:16px 46px 16px 18px}
 }
 @media(max-width:430px){.ct-opts{grid-template-columns:minmax(0,1fr)}.ct-opts label{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px}}
 @media(prefers-contrast:more){.ct-opts label{box-shadow:inset 0 0 0 1px var(--ink)}.cbook{box-shadow:0 0 0 1.5px var(--ink)}}
-.foot p a{color:inherit;text-underline-offset:3px;white-space:nowrap}
+.foot .foot-wa a{color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 
 /* design pass Dec 2026: phone fixes */
