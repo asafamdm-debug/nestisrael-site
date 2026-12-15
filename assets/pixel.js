@@ -22,12 +22,12 @@
     var he=document.documentElement.lang==='he';
     var d=document.createElement('div');
     d.setAttribute('role','region');d.setAttribute('aria-label',he?'הסכמה לעוגיות':'Cookie choice');
-    d.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:560px;margin-inline:auto;background:#0B3254;color:#FBFAF7;border-radius:18px;padding:16px 18px;font:15px/1.45 "Instrument Sans",Heebo,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
-    var t=document.createElement('p');t.style.cssText='margin:0;flex:1 1 260px';
+    d.style.cssText='position:fixed;inset-inline-start:16px;inset-inline-end:16px;bottom:16px;z-index:9999;max-width:380px;background:#0B3254;color:#FBFAF7;border-radius:14px;padding:14px 16px;font:14px/1.45 "Instrument Sans",Heebo,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
+    var t=document.createElement('p');t.style.cssText='margin:0;flex:1 1 100%';
     t.innerHTML=he?'נשמח להשתמש בעוגייה של Meta כדי למדוד את המודעות שלנו. <a href="/privacy.html" style="color:#E3AA3E">פרטיות</a>'
                   :'May we use a Meta cookie to measure our ads? <a href="/privacy.html" style="color:#E3AA3E">Privacy</a>';
     function btn(label,yes){var b=document.createElement('button');b.type='button';b.textContent=label;
-      b.style.cssText='min-height:44px;padding:0 18px;border-radius:999px;font:600 15px inherit;font-family:inherit;cursor:pointer;'+(yes?'background:#E3AA3E;color:#0B3254;border:0':'background:transparent;color:#FBFAF7;border:1.5px solid #B9C6D2');
+      b.style.cssText='min-height:40px;padding:0 16px;border-radius:999px;font:600 14px inherit;font-family:inherit;cursor:pointer;'+'background:transparent;color:#FBFAF7;border:1.5px solid #B9C6D2';
       b.addEventListener('click',function(){set(yes?'yes':'no');d.remove();if(yes)load();});return b;}
     d.appendChild(t);d.appendChild(btn(he?'לא, תודה':'No thanks',false));d.appendChild(btn(he?'מאשר/ת':'Allow',true));
     document.body.appendChild(d);
