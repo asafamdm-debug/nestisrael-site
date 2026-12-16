@@ -27,6 +27,8 @@ Then commit everything it changed. The script (needs `beautifulsoup4`):
   en/he/x-default, Open Graph, JSON-LD) with the text in the HTML, styled like
   the homepage; English pages keep only the English text, Hebrew pages
   (`lang="he" dir="rtl"`) only the Hebrew text
+- copies the free guide popup (`#lead-pop` and its script) from `index.html`
+  into every page, so the PDF guide can be requested there too
 - writes `assets/site.css` (the homepage CSS + `refine.css`), `sitemap.xml`,
   `robots.txt`, `llms.txt`, `llms-full.txt` and `404.html`
 - updates two things in `index.html`: links to views and guides point to the
