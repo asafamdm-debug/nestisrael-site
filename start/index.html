@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <script src="/assets/pixel.js" defer></script>
+<script src="/assets/source.js" defer></script>
 <script>function track(ev,params,id){if(window.NestPixel)NestPixel.track(ev,params,id);}</script>
 <style>
 :root{--bg:#FBFAF7;--raise:#FFFFFF;--ink:#0B3254;--mute:#4A5E72;--line:#D9E0E8;--tint:#EDF2F7;--accent:#E3AA3E;--accent-hi:#D49A2E;--band:#0B3254;--bandtx:#FBFAF7;--bandmute:#B9C6D2;--pad:clamp(20px,5vw,64px);--sec:clamp(64px,8vw,104px)}
@@ -200,7 +201,7 @@ form.addEventListener('submit',async e=>{
   if(!valid){em.focus();return;} if(!ok.checked){ok.focus();return;}
   const go=document.getElementById('lead-go');go.disabled=true;
   let res=null;
-  try{res=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nm.value.trim(),lang:'en',consent:true,source:'start'})});}catch(err){}
+  try{res=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nm.value.trim(),lang:'en',consent:true,source:'start',touch:window.NestSource?NestSource.get():undefined})});}catch(err){}
   go.disabled=false;
   if(!res||!res.ok){show('lead-fail',true);return;}
   track('Lead',{content_name:'Olim guide PDF'},'lead-'+Date.now());

@@ -809,6 +809,7 @@ body.an-open{overflow:hidden}
 }
 </style>
 <script src="/assets/pixel.js" defer></script>
+<script src="/assets/source.js" defer></script>
 </head>
 <body class="intro">
 <a class="skip" href="#home" data-skip><span class="en">Skip to content</span><span class="he">דלגו לתוכן</span></a>
@@ -1289,6 +1290,7 @@ body.an-open{overflow:hidden}
 <div class="f"><label for="nm"><span class="en">Your name</span><span class="he">השם שלכם</span></label><input id="nm" name="nm" autocomplete="name" required aria-required="true"><p class="ferr" id="nm-err" role="alert" hidden><span class="en">Add your name.</span><span class="he">הוסיפו את השם שלכם.</span></p></div>
 <div class="f"><label for="em"><span class="en">WhatsApp number or email</span><span class="he">וואטסאפ או אימייל</span></label><input id="em" name="em" autocomplete="on" required aria-required="true"><p class="ferr" id="em-err" role="alert" hidden><span class="en">Add a WhatsApp number or an email, so we can reach you.</span><span class="he">הוסיפו מספר וואטסאפ או אימייל, כדי שנוכל לחזור אליכם.</span></p></div>
 </div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="hp-web">Leave this empty</label><input id="hp-web" name="website" tabindex="-1" autocomplete="off"></div>
 <details class="more" id="more-q"><summary><span class="en">Tell us a little more (optional)</span><span class="he">ספרו לנו עוד קצת (לא חובה)</span></summary><fieldset><legend class="label"><span class="en">Where are you in your move?</span><span class="he">איפה אתם במעבר?</span> <span class="opt"><span class="en">(optional)</span><span class="he">(לא חובה)</span></span></legend>
 <div class="rch">
 <label><input type="radio" name="sit" value="oleh"><span class="en">Planning aliyah</span><span class="he">מתכננים עלייה</span></label>
@@ -2597,7 +2599,7 @@ const ybtn=[...document.querySelectorAll('.yseg button')],ypanes=[...document.qu
 ybtn.forEach(b=>b.addEventListener('click',()=>{ybtn.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ypanes.forEach(p=>p.classList.toggle('act',p.dataset.y===b.dataset.y));}));
 
 /* ---------- booking form ---------- */
-const CONTACT={whatsapp:'+972545881225',email:'',booking:'https://book.nestisrael.com'}; /* booking: address of the scheduling system; empty = the form goes to WhatsApp */
+const CONTACT={whatsapp:'+972545881225',email:'',booking:'https://book.nestisrael.com',crm:'https://book.nestisrael.com/api/leads'}; /* booking: address of the scheduling system; empty = the form goes to WhatsApp. crm: where each request is kept */
 /* every "Book a free intro call" button opens the page where the visitor chooses the free call or the paid consultation */
 
 const fm=document.getElementById('form'),nm=document.getElementById('nm'),em=document.getElementById('em'),ms=document.getElementById('ms'),notes=document.getElementById('notes');
@@ -2622,7 +2624,8 @@ const val=n=>{const r=fm.querySelector('input[name="'+n+'"]:checked');if(!r)retu
 const answers=()=>[['Situation',val('sit')],['Who is moving',val('who')],['When',val('when')],['Home in Israel',val('home')],['Interested in',interest&&INT[interest][0]],['Note',ms.value.trim()]].filter(x=>x[1]).map(x=>x.join(': '));
 /* runs after the button's own click handler, so a package, plan or note it fills in goes along */
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn[href="#contact"]:not([data-book]),#lead-call');if(!a||!CONTACT.booking)return;e.preventDefault();
-  const about=answers().join('\n');window.open(CONTACT.booking+'/'+(about?'#'+new URLSearchParams({notes:about}):''),'_blank','noopener');});
+  const about=answers().join('\n'),p={};if(about)p.notes=about;if(window.NestSource)p.touch=JSON.stringify(NestSource.get());
+  window.open(CONTACT.booking+'/'+(Object.keys(p).length?'#'+new URLSearchParams(p):''),'_blank','noopener');});
 let tried=false;
 const fOk=inp=>inp===nm?nm.value.trim().length>1:em.value.trim().length>4;
 const checkF=inp=>{const ok=fOk(inp),er=document.getElementById(inp.id+'-err');er.hidden=ok;
@@ -2637,9 +2640,13 @@ fm.addEventListener('submit',e=>{
   const msg=lines.join('\n');
   const wa=CONTACT.whatsapp.replace(/\D/g,'');
   doneEl.textContent='';
+  /* the CRM keeps the request right away, so nobody is lost if no time is picked */
+  const src=window.NestSource?NestSource.get():null,ref=window.NestSource?NestSource.ref():'';
+  const pick=n=>(fm.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+  if(CONTACT.crm)try{fetch(CONTACT.crm,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,name:nm.value.trim(),contact:em.value.trim(),lang:H.lang,book:isC?'consult':'intro',sit:pick('sit'),who:pick('who'),home:pick('home'),when:pick('when'),interest,note:ms.value.trim().slice(0,600),touch:src,website:(document.getElementById('hp-web')||{}).value||''})}).catch(()=>{});}catch(err){}
   if(CONTACT.booking){const c=em.value.trim(),mail=c.includes('@');
-    const about=lines.slice(mail?3:2).join('\n');
-    window.open(CONTACT.booking+(isC?'/consult':'/intro')+'#'+new URLSearchParams({name:nm.value.trim(),email:mail?c:'',notes:about}),'_blank','noopener');
+    const about=lines.slice(mail?3:2).join('\n'),hp={name:nm.value.trim(),email:mail?c:'',notes:about};if(src){hp.ref=ref;hp.touch=JSON.stringify(src);}
+    window.open(CONTACT.booking+(isC?'/consult':'/intro')+'#'+new URLSearchParams(hp),'_blank','noopener');
     doneEl.textContent=H.lang==='he'?'היומן נפתח עם הפרטים שלכם. בחרו שם שעה.':'The calendar opened with your details. Pick a time there.';}
   else if(wa){window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank','noopener');doneEl.textContent=H.lang==='he'?'וואטסאפ נפתח עם הפרטים שלכם. שלחו את ההודעה שם.':'WhatsApp opened with your details. Send the message there.';}
   else if(CONTACT.email){location.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent(isC?'Consultation':'Free intro call')+'&body='+encodeURIComponent(msg);doneEl.textContent=H.lang==='he'?'האימייל נפתח עם הפרטים שלכם. שלחו אותו משם.':'Your email app opened with your details. Send it from there.';}
@@ -2892,7 +2899,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   if(!eOk){em.focus();return;}if(!cOk){ok.focus();return;}
   const go=document.getElementById('lead-go');go.disabled=true;
   const fail=document.getElementById('lead-fail');fail.hidden=true;let sent=null;
-  try{sent=await fetch(LEAD.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nmI.value.trim(),lang:document.documentElement.lang,consent:true})});}catch(err){}
+  try{sent=await fetch(LEAD.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,name:nmI.value.trim(),lang:document.documentElement.lang,consent:true,touch:window.NestSource?NestSource.get():undefined})});}catch(err){}
   if(!sent||!sent.ok){go.disabled=false;fail.hidden=false;return;}
   set('nest-lead','in');go.disabled=false;window.NestPixel&&NestPixel.track('Lead',{content_name:'Olim guide PDF'},'lead-'+Date.now());
   s1.hidden=true;s2.hidden=false;setLinks();document.getElementById('lead-done-h').focus();});
