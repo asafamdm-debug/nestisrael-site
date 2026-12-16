@@ -498,9 +498,6 @@ def post_main(gid, lang):
                 h.name = "h2"
                 h["class"] = (h.get("class") or []) + ["h3r"]
     pv.select_one("#posts").append(a)
-    disc = soup.select_one("#postview p.disc")          # the legal/tax disclaimer shown under every guide
-    if disc is not None:
-        pv.select_one(".pv").append(copy_el(disc))
     ids = list(POSTS)
     i = ids.index(gid)
     nav = BeautifulSoup('<nav class="pn" aria-label="%s"></nav>' % ("More guides" if lang == "en" else "מדריכים נוספים"),
@@ -512,6 +509,9 @@ def post_main(gid, lang):
                                          % (el_id, other, lbl[0] if lang == "en" else lbl[1],
                                             guide_h1_html(other, lang)), "html.parser"))
     pv.select_one(".pv").append(nav)
+    disc = soup.select_one("#postview p.disc")          # the legal/tax footnote, last on every guide
+    if disc is not None:
+        pv.select_one(".pv").append(copy_el(disc))
     fill_generated(pv, lang)
     return pv.main
 
