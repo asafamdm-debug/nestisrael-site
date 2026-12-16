@@ -448,9 +448,7 @@ Say you still hold shares abroad that pay you ₪100,000 a year in dividends. In
 
 Up to ₪1 million a year exempt
 
-For olim and veteran returning residents who became residents between 5 November 2025 and 10 February 2027. Yearly caps: 2026 ₪600,000 (pro rata), 2027 and 2028 ₪1,000,000, 2029 ₪350,000, 2030 ₪150,000. You need a certificate from the Ministry of Aliyah.
-
-Say you find a job in Tel Aviv paying ₪30,000 a month. Normally about ₪6,000 of it would go to income tax each month. In 2027 it stays with you, about ₪72,000 over the year.
+For olim and veteran returning residents who became residents between 5 November 2025 and 10 February 2027. Yearly caps: 2026 ₪600,000 (pro rata), 2027 and 2028 ₪1,000,000, 2029 ₪350,000, 2030 ₪150,000. You need to be recognised by the Ministry of Aliyah.
 
 -
 
@@ -507,8 +505,6 @@ You lived abroad for 6 to 10 years.
 
 Pension, rent, interest and dividends from assets you bought while abroad are exempt for five years. Capital gains on those assets are exempt for ten years.
 
-Say you kept your apartment abroad and rent it out for ₪100,000 a year. For five years you pay no Israeli tax on that rent, about ₪25,000 a year, about ₪125,000 in all.
-
 -
 
 #### Customs
@@ -544,8 +540,6 @@ Say after your years abroad you have investments paying ₪100,000 a year in div
 Up to ₪1 million a year exempt
 
 If you became a resident between 5 November 2025 and 10 February 2027, salary and business income earned in Israel is exempt up to the yearly cap, as for olim.
-
-Say you come back to a job paying ₪30,000 a month. Normally about ₪6,000 of it would go to income tax each month. In 2027 it stays with you, about ₪72,000 over the year.
 
 -
 
@@ -792,8 +786,6 @@ Coming home has its own offices, deadlines and benefits, and they change with th
 
 Returning resident
 
-- Ministry of Aliyah support for 24 months from your return
-
 - Household goods without tax, in up to two shipments within nine months
 
 - Possible Ministry support for up to three months in your first year
@@ -895,9 +887,9 @@ ArrivingUpdated December 2026, 2-minute read
 
 ### At the airport
 
-- You receive a temporary Teudat Zehut (Israeli ID) with a sefach (addendum) that lists your address in Israel and your immediate family's ID numbers. Keep it with you: almost every office asks for it.
+- You receive a Teudat Oleh, and a temporary Teudat Zehut (Israeli ID) or a population registry form. Keep them with you: almost every office asks for them.
 
-- Olim get free transportation from Ben Gurion to their first address in Israel. The ride may be shared with other olim.
+- Olim get a free ride with their luggage from Ben Gurion to their first address in Israel.
 
 - You choose one of the four health funds: Clalit, Maccabi, Meuhedet or Leumit.
 
@@ -907,13 +899,13 @@ ArrivingUpdated December 2026, 2-minute read
 
 - Get an Israeli phone number. Banks, health funds and government sites send codes by SMS.
 
-- Book your Misrad Haklita appointment. The Ministry of Aliyah and Integration opens your file. Sal klita is paid over your first six months, between the 1st and the 15th of each month.
+- Book your Misrad Haklita appointment. The Ministry of Aliyah and Integration opens your file. Sal klita covers your first six months: a first payment at the airport, and the rest into your bank account.
 
 ### The first weeks
 
 - Register with Bituach Leumi. About three weeks after you land, your details reach the National Insurance Institute and you can register on its website. After 90 days, registration is only possible at a branch.
 
-- Sign up for ulpan. A free full-time Hebrew ulpan is available in many places around Israel.
+- Sign up for ulpan. A free Hebrew ulpan is available in many places around Israel.
 
 - Put arnona in your name and ask for the olim discount. See our [arnona guide](https://nestisrael.com/guides/arnona-discount-olim/).
 
@@ -942,7 +934,7 @@ ArrivingUpdated December 2026, 2-minute read
 
 ### How it works
 
-Almost all children study in the public system, which your city's Education Department (Machleket HaChinuch) runs under the Ministry of Education. Your address sets your zone, and the zone usually decides the kindergarten or school. You can ask for a different school, but it isn't guaranteed, and the city doesn't pay for travel to a school outside your zone.
+Almost all children study in the public system, which your city's Education Department (Machleket HaChinuch) runs under the Ministry of Education. Your address sets your zone, and the zone usually decides the kindergarten or school. You can ask for a different school, but it isn't guaranteed. In Tel Aviv, for example, the city doesn't pay for travel to a school outside your zone.
 
 ### Kindergarten from age 3
 
@@ -1005,7 +997,7 @@ ArrivingUpdated December 2026, 2-minute read
 
 - The minimum age is 17, or 18 for customs matters.
 
-- Two groups are left out: people who already received returning-resident support in the past, and people who were abroad on an official mission (shlichut).
+- People who were abroad on an official mission (shlichut) are left out, unless five years have passed since it ended.
 
 - Each office runs its own test. Bituach Leumi looks at where your life is centred, the Tax Authority counts your years as a foreign resident, and customs has a definition of its own.
 
@@ -1024,8 +1016,6 @@ ArrivingUpdated December 2026, 2-minute read
 ### After you land
 
 - Visit the Ministry of Aliyah office near your new home, ideally with an appointment. Your status is set there, and you receive a returning-resident certificate.
-
-- For Ministry support, the status lasts 24 months from the day you return.
 
 - Settle your residency with Bituach Leumi. After five years or more abroad, there is a shortened route through the Ministry of Aliyah.
 
@@ -1106,7 +1096,7 @@ Money and taxUpdated December 2026, 2-minute read
 
 - Arriving between 1 January and 10 February 2027 means the exemption starts in 2027.
 
-- You need a certificate from the Ministry of Aliyah.
+- You need to be recognised as an oleh or a returning resident by the Ministry of Aliyah.
 
 - The date that counts is the day your life actually moves to Israel, not only the date on the certificate. Keep proof such as a lease or school registration.
 
@@ -1161,7 +1151,7 @@ Most rentals in Israel are unprotected leases (sechirut bilti mugenet): a contra
 
 - Broker fee: usually one month's rent plus VAT.
 
-- Guarantees: guarantees that cost you money, such as a bank guarantee or a cash deposit, are capped at the lower of three months' rent or the rent for one third of the lease.
+- Guarantees: guarantees that cost you money, such as a bank guarantee or a cash deposit, are capped at the lower of three months' rent or the rent for one third of the lease, when the rent is up to ₪20,000 a month.
 
 - Running costs: on top of the rent, the tenant pays arnona, water, electricity and gas.
 
@@ -1198,7 +1188,7 @@ LawsUpdated December 2026, 2-minute read
 
 ### Guarantees have a ceiling
 
-Guarantees that cost you money are capped at the lower of three months' rent or the rent for one third of the lease. Example: a 12-month lease at ₪6,500 a month. One third of the lease is ₪26,000 and three months is ₪19,500, so the ceiling is ₪19,500.
+Guarantees that cost you money are capped at the lower of three months' rent or the rent for one third of the lease. Example: a 12-month lease at ₪6,500 a month. One third of the lease is ₪26,000 and three months is ₪19,500, so the ceiling is ₪19,500. The cap applies when the rent is up to ₪20,000 a month.
 
 -
 
@@ -1383,13 +1373,13 @@ The terms "single home" and "replacement home" are defined only for purchases by
 
 ### How much you can repay
 
-A bank may not approve a mortgage whose monthly payment is more than 50% of your disposable income. From 40% the bank must hold more capital against the loan, so most banks stop at around 40%.
+A bank may not approve a mortgage whose monthly payment is more than 50% of your disposable income. From 40% the bank must hold more capital against the loan.
 
 ### Benefits and advisors
 
 - Olim may be entitled to a mortgage benefit for a first home, up to 15 years after aliyah. It requires a Teudat Zakaut (certificate of eligibility).
 
-- In Israel today a mortgage advisor needs no licence and is not supervised. A bill to regulate the profession has passed its first reading. Agree the advisor's fee in writing.
+- Agree the mortgage advisor's fee in writing.
 
 - Get an approval in principle (ishur ekroni) before you sign a purchase contract.
 
@@ -1398,10 +1388,6 @@ A bank may not approve a mortgage whose monthly payment is more than 50% of your
 - [בנק ישראל: שאלות ותשובות, רכישה של תושב חוץ](https://www.boi.org.il/media/emunmobp/202601.pdf)
 
 - [ביזפורטל: יחס החזר מהכנסה](https://www.bizportal.co.il/realestates/news/article/20038026)
-
-- [בנק ישראל: יועצי משכנתאות](https://boi.org.il/media/vkiblpy5/h2538.pdf)
-
-- [ביזפורטל: הצעת חוק ייעוץ משכנתאות](https://www.bizportal.co.il/career/news/article/20039793)
 
 ---
 
@@ -1479,8 +1465,6 @@ Every city and town in Israel charges arnona, a municipal property tax, whether 
 
 - The rate can differ by city, which is why it is "up to" 90%.
 
-- Katinim chozrim (returning minors) are not included.
-
 ### How to get it
 
 - Put the arnona account in your name as soon as you have a lease.
@@ -1518,13 +1502,11 @@ Every resident is covered under the National Health Insurance Law through one of
 
 - Health tax: olim without income are exempt for the first six months after aliyah.
 
-- National insurance: olim who are not working are exempt for up to a year.
-
-- The exemption ends in the month you start working, not at a fixed date.
+- National insurance: olim without income are exempt for the first 12 months after aliyah.
 
 ### The bill olim don't expect
 
-About six months after aliyah, many olim without a job receive a letter from Bituach Leumi asking for the health part. It is usually not a mistake: the health exemption is shorter than the national insurance one.
+The health insurance exemption is shorter than the national insurance one. So if you have no income, Bituach Leumi may ask you to start paying the health part after six months. In some cases the health exemption can be extended.
 
 ### Registering with Bituach Leumi
 
@@ -1561,11 +1543,9 @@ ArrivingUpdated December 2026, 2-minute read
 
 - If you held a permanent foreign licence for at least five years, you can convert a private car (B) or motorcycle licence without a practical test.
 
-- The five years are counted back from your aliyah date, and driving after aliyah doesn't count.
+- The five years are counted up to the day you entered Israel.
 
 - With less than five years you need a practical driving test. With less than two years you are treated as a new driver.
-
-- The licence must have been issued before you became an oleh and before you entered Israel.
 
 ### Don't let the year run out
 
@@ -1619,55 +1599,9 @@ Fewer olim overall, but more of them from the West, and more of them young.
 
 Numbers and wordsUpdated December 2026, 2-minute read
 
-28K
-
-'15
-
-26K
-
-'16
-
-29K
-
-'17
-
-30K
-
-'18
-
-34K
-
-'19
-
-20K
-
-'20
-
-25K
-
-'21
-
-75K
-
-'22
-
-46K
-
-'23
-
-31K
-
-'24
-
-23K
-
-'25
-
-Olim per year, 2015 to 2025. Source: Jewish Virtual Library, based on the Central Bureau of Statistics.
-
 ### 2025 at a glance
 
-- 22,522 olim arrived in 2025, about 8,500 fewer than in 2024.
+- 22,522 olim arrived in 2025, about 10,000 fewer than in 2024.
 
 - 8,499 came from the United States, France, the United Kingdom and Canada, 25% more than the year before.
 
@@ -1675,29 +1609,9 @@ Olim per year, 2015 to 2025. Source: Jewish Virtual Library, based on the Centra
 
 - 34% of all olim were aged 18 to 35, and 40% among Western olim.
 
-### The long view
-
-In the decade before 2022, Israel received about 24,460 olim a year on average. The war between Russia and Ukraine pushed 2022 to a peak of 74,807, followed by 46,069 in 2023 and 31,068 in 2024.
-
-### 2026 so far
-
-- About 30,000 aliyah files were opened around the world in 2025, with the UK up 70%.
-
-- So far in 2026, 1,013 olim came from the UK, 33% more than in the same period of 2025.
-
-- More than 2,700 Jews from North America made aliyah in 2026. Jerusalem took the most, with 640.
-
 - [מקור ראשון: דו״ח משרד העלייה והקליטה 2025](https://www.makorrishon.co.il/news/local/article/345717)
 
-- [Ynetnews: Immigration to Israel continues to fall (CBS)](https://www.ynetnews.com/jewish-world/article/r1us0qbiex)
-
-- [Jewish Virtual Library: Total immigration by year](https://www.jewishvirtuallibrary.org/total-immigration-to-israel-by-year)
-
-- [Jerusalem Post: Aliyah files opened in 2025](https://www.jpost.com/aliyah/article-881708)
-
-- [מעריב: מאיפה מגיעים הכי הרבה עולים](https://www.maariv.co.il/news/israel/article-1391014)
-
-- [מעריב: העיר שהפכה ליעד המוביל של עולי צפון אמריקה](https://www.maariv.co.il/news/world/article-1361938)
+- [Ynetnews: Aliyah from Western countries surges as overall immigration falls](https://www.ynetnews.com/jewish-world/article/syrcnnczmg)
 
 ---
 
