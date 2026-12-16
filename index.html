@@ -692,6 +692,18 @@ body.lead-open{overflow:hidden}
 .vk-l{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;gap:6px;width:fit-content}
 .vk-l:hover{color:var(--ink)}
 html[lang=he] .vk-l .ar{transform:scaleX(-1)}
+
+/* packages page: one main action at a time */
+#pk-builder:not(.ready) #pk-book,#pk-builder:not(.ready) .bnote,#pk-builder:not(.ready) #pk-reset{display:none}
+#pk-len.collapsed{display:none}
+.hchips{gap:8px}
+#pk-home .hchip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px 10px 14px;border-radius:12px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+#pk-home .hchip::before{content:"\2713";flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--soft);background:var(--raise);color:transparent;font-size:13px;line-height:17px;text-align:center;font-weight:600}
+#pk-home .hchip:hover{box-shadow:inset 0 0 0 1.5px var(--soft)}
+#pk-home .hchip[aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#pk-home .hchip[aria-pressed=true]::before{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#pk-home .hchip[aria-pressed=true] .hn::before{content:none}
+@media(max-width:560px){#pk-home .hchip{flex:1 1 100%}}
 </style>
 <style>
 .pv{max-width:860px;margin:0 auto;padding:clamp(28px,4vw,56px) var(--pad) var(--sec)}
@@ -977,7 +989,7 @@ body.an-open{overflow:hidden}
 <section class="consult" id="consult" aria-labelledby="cs-h">
 <h2 class="h3s" id="cs-h"><span class="en">Consultation</span><span class="he">פגישת ייעוץ</span></h2>
 <p class="mute cs-lead"><span class="en">Not ready to choose a package? Start with a 1½-hour consultation: we go through your questions and your options, in depth.</span><span class="he">עוד לא מוכנים לבחור חבילה? מתחילים בפגישת ייעוץ של שעה וחצי: עוברים לעומק על השאלות שלכם ועל האפשרויות.</span></p>
-<div class="cs-row"><p class="cs-price"><bdi dir="ltr">$149</bdi><span class="small mute"><span class="en">VAT included</span><span class="he">כולל מע״מ</span></span></p><p class="cs-credit"><span class="en">Take Nest Family or Nest Solo afterwards, and the full $149 is credited.</span><span class="he">לוקחים אחר כך את מסלול משפחות או מסלול סולו? כל ה־$149 מזוכים.</span></p><a class="btn" href="#contact" data-book="consult"><span class="en">Book a consultation</span><span class="he">לקביעת פגישת ייעוץ</span></a></div>
+<div class="cs-row"><p class="cs-price"><bdi dir="ltr">$149</bdi><span class="small mute"><span class="en">VAT included</span><span class="he">כולל מע״מ</span></span></p><p class="cs-credit"><span class="en">Take Nest Family or Nest Solo afterwards, and the full $149 is credited.</span><span class="he">לוקחים אחר כך את מסלול משפחות או מסלול סולו? כל ה־$149 מזוכים.</span></p><a class="btn ghost" href="#contact" data-book="consult"><span class="en">Book a consultation</span><span class="he">לקביעת פגישת ייעוץ</span></a></div>
 <p class="small mute"><span class="en">Prefer to start smaller? The 20-minute intro call is free.</span><span class="he">מעדיפים להתחיל בקטן? שיחת ההיכרות של 20 דקות היא בחינם.</span></p>
 </section>
 <section class="mistakes" aria-labelledby="mk-h"><h2 class="h3s" id="mk-h"><span class="en">What small mistakes can cost</span><span class="he">כמה יכולות לעלות טעויות קטנות</span></h2><p class="mute mk-lead"><span class="en">A few examples, with numbers from our guides.</span><span class="he">כמה דוגמאות, עם מספרים מהמדריכים שלנו.</span></p><ul class="mks"><li><p class="mk-t"><span class="en">Starting the arnona discount at the wrong home</span><span class="he">הנחת הארנונה מתחילה בדירה הלא נכונה</span></p><p class="mk-c"><span class="en">About ₪6,300 in our example, when arnona is ₪7,000 a year.</span><span class="he">כ-6,300 ₪ בדוגמה שלנו, כשהארנונה היא 7,000 ₪ בשנה.</span></p></li><li><p class="mk-t"><span class="en">Buying outside the purchase-tax window</span><span class="he">קנייה מחוץ לחלון של מס הרכישה</span></p><p class="mk-c"><span class="en">About ₪62,900 on a ₪3,500,000 single home.</span><span class="he">כ-62,900 ₪ על דירה יחידה ב-3,500,000 ₪.</span></p></li><li><p class="mk-t"><span class="en">Giving guarantees above the legal cap</span><span class="he">ערבויות מעל התקרה החוקית</span></p><p class="mk-c"><span class="en">On a ₪6,500 rent, the cap is ₪19,500: the lower of three months’ rent or a third of the lease.</span><span class="he">בשכירות של 6,500 ₪ התקרה היא 19,500 ₪: הנמוך מבין שלושה חודשי שכירות לבין שליש מתקופת החוזה.</span></p></li><li><p class="mk-t"><span class="en">A container that lands before your lease</span><span class="he">מכולה שמגיעה לפני החוזה</span></p><p class="mk-c"><span class="en">Storage fees until you have somewhere to put it.</span><span class="he">דמי אחסון עד שיש לכם לאן להכניס אותה.</span></p></li><li><p class="mk-t"><span class="en">Driving on your foreign licence after the first year</span><span class="he">נהיגה ברישיון הזר אחרי השנה הראשונה</span></p><p class="mk-c"><span class="en">Your car insurance may not cover you.</span><span class="he">ביטוח הרכב עלול לא לכסות אתכם.</span></p></li></ul><p class="small mute"><span class="en">Examples, not promises. Your figures depend on your case.</span><span class="he">דוגמאות, לא הבטחות. המספרים שלכם תלויים במקרה שלכם.</span></p></section>
@@ -999,7 +1011,6 @@ body.an-open{overflow:hidden}
 <details><summary><span class="en">Do you give legal or tax advice?</span><span class="he">אתם נותנים ייעוץ משפטי או מס?</span></summary><p><span class="en">No. Licensed lawyers and accountants do. We introduce them without a fee, and you hire and pay them directly.</span><span class="he">לא. עורכי דין ורואי חשבון מורשים נותנים אותו. אנחנו מכירים לכם אותם בלי עמלה, ואתם שוכרים ומשלמים להם ישירות.</span></p></details>
 <details><summary><span class="en">How does a track run, step by step?</span><span class="he">איך מסלול עובד, שלב אחרי שלב?</span></summary><p><span class="en">Before you land, your first week, your first months. </span><span class="he">לפני הנחיתה, השבוע הראשון, החודשים הראשונים. </span><a href="#timeline"><span class="en">See the three stages</span><span class="he">לשלושת השלבים</span></a></p></details>
 </div>
-<div class="faq-cta"><div class="acts sec-cta"><a class="btn" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a></div><p class="small mute sec-note"><span class="en">20 minutes, in English or Hebrew.</span><span class="he">20 דקות, באנגלית או בעברית.</span></p></div>
 </div></section>
 
 </main>
@@ -2554,6 +2565,7 @@ let render=()=>{
   if(tr&&!tr.m.includes(st.m))st.m=null;
   lens.innerHTML=tr?tr.m.map(m=>'<button type="button" class="lchip" data-m="'+m+'" aria-pressed="'+(st.m===m)+'"><span class="lm">'+esc(mlab(m))+'</span><span class="lp"><bdi dir="ltr">'+usd(tr.p[m])+'</bdi></span></button>').join(''):'';
   hint.hidden=!!tr;document.getElementById('pk-len').classList.toggle('collapsed',!tr);document.getElementById('pk-setfee').hidden=!tr;
+  document.querySelector('#pk-home .sn').textContent=tr?'3':'2';
   lens.querySelectorAll('.lchip').forEach(b=>b.addEventListener('click',()=>{st.m=+b.dataset.m;save();render();const n=lens.querySelector('.lchip[data-m="'+st.m+'"]');if(n)n.focus();}));
   document.querySelectorAll('.hchip').forEach(b=>b.setAttribute('aria-pressed',st.svc.includes(b.dataset.svc)));
   document.querySelectorAll('.hfield').forEach(l=>{const k=l.dataset.for;l.hidden=!(st.svc.includes(k));const i=l.querySelector('input');if(document.activeElement!==i)i.value=st.amt[k]?Number(st.amt[k]).toLocaleString('en-US'):'';});
@@ -2859,10 +2871,12 @@ addEventListener('hashchange',routeAll);
 routeAll();
 }
 
-/* phone: hide the sticky booking bar while the hero's own booking button is on screen */
-(function(){const c=document.querySelector('#home .hero .acts .btn');if(!c||!('IntersectionObserver' in window))return;
-new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('hero-cta-in',e.isIntersecting&&!document.getElementById('home').hidden))).observe(c);
-addEventListener('hashchange',()=>{if(document.getElementById('home').hidden)document.body.classList.remove('hero-cta-in');});})();
+/* phone: hide the sticky booking bar while another booking button is already on screen */
+(function(){if(!('IntersectionObserver' in window))return;
+const seen=new Set(),upd=()=>document.body.classList.toggle('hero-cta-in',[...seen].some(b=>b.offsetParent!==null));
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd();});
+document.querySelectorAll('main.view .btn:not(.ghost),.band .btn:not(.ghost)').forEach(b=>io.observe(b));
+addEventListener('hashchange',()=>setTimeout(upd,60));})();
 
 /* ---------- free guide popup (lead capture) ---------- */
 (function(){
