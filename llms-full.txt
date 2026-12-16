@@ -111,9 +111,9 @@ A personal AI assistant, 24/7
 Ask it anything, any time of day or night, in English or Hebrew: a form, a document, what comes next.
 
 -
-A human assistant during office hours
+Your own personal assistant, by phone or WhatsApp
 
-When you need a person, someone from our team is there for you during office hours.
+When you need a person, your assistant is there for you during office hours.
 
 -
 A family move plan and a task board
@@ -151,7 +151,7 @@ Shipping your belongings and storage, coordinated with the movers and suppliers.
 
 ##### The first week
 
-From the airport to your door
+A private transfer picks you up at the airport and takes you to your door
 
 -
 Bank, phone and health fund
@@ -206,9 +206,9 @@ A personal AI assistant, 24/7
 Ask it anything, any time of day or night, in English or Hebrew: a form, a document, what comes next.
 
 -
-A human assistant during office hours
+Your own personal assistant, by phone or WhatsApp
 
-When you need a person, someone from our team is there for you during office hours.
+When you need a person, your assistant is there for you during office hours.
 
 -
 Meetings in person
@@ -292,8 +292,6 @@ URL: https://nestisrael.com/your-home/
 ## Your home in Israel
 
 Our specialty: renting, buying or both, at the pace that suits you.
-
-Led by Asaf Mimon, licensed real-estate broker in Israel, with real-estate work in Israel, Greece and Ukraine.
 
 Been away for years? Prices and neighbourhoods have changed. We’ll show you where they stand today.
 
