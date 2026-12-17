@@ -708,8 +708,10 @@ html[lang=he] .vk-l .ar{transform:scaleX(-1)}
  .incp .phases > .ph:first-child .inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
 }
 /* packages page order: choice, what's included, your home, mistakes, questions, consultation */
-#packages:not([data-kind="back"]) li[data-k="back"],#packages[data-kind="back"] li[data-k="aliyah"]{display:none}
+#packages:not([data-kind="back"]) li[data-k="back"],#packages[data-kind="back"] li[data-k="aliyah"],#packages:not([data-kind="back"]) .kind-note[data-for="back"],#packages[data-kind="back"] .kind-note[data-for="aliyah"]{display:none}
+.kind-note{margin:14px 0 0}
 .kchip{min-height:52px}
+.pk-kind{font-weight:400;color:var(--mute)}
 .pains{padding-top:0}
 .pains h2{margin:0 0 20px}
 .pains .pn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -998,6 +1000,7 @@ body.an-open{overflow:hidden}
 <fieldset class="pstep" id="pk-kind">
 <legend><span class="sn">1</span><span class="en">What kind of move?</span><span class="he">איזה מעבר?</span></legend>
 <div class="lens" id="pk-kinds"><button type="button" class="lchip kchip" data-kind="aliyah" aria-pressed="true"><span class="lm"><span class="en">Aliyah</span><span class="he">עלייה</span></span></button><button type="button" class="lchip kchip" data-kind="back" aria-pressed="false"><span class="lm"><span class="en">Coming home</span><span class="he">חזרה הביתה</span></span></button></div>
+<p class="small mute kind-note" data-for="aliyah"><span class="en">Support built for new olim, from the Ministry of Aliyah to your first weeks here.</span><span class="he">ליווי שבנוי לעולים חדשים, ממשרד העלייה ועד השבועות הראשונים כאן.</span></p><p class="small mute kind-note" data-for="back"><span class="en">Support built for coming home after years abroad, including your returning-resident status and your health insurance.</span><span class="he">ליווי שבנוי לחזרה הביתה אחרי שנים בחו״ל, כולל המעמד שלכם כתושבים חוזרים וביטוח הבריאות.</span></p>
 </fieldset>
 <fieldset class="who pstep" aria-describedby="who-hint">
 <legend><span class="sn">2</span><span class="en">Who is moving?</span><span class="he">מי עובר?</span></legend>
@@ -2627,7 +2630,7 @@ let render=()=>{
   let h='';
   if(!tr)h='<p class="pk-empty">'+esc(T('Answer a few questions, and you’ll see here what your support looks like.','ענו על כמה שאלות, ותראו כאן איך ייראה הליווי שלכם.'))+'</p>';
   if(tr){
-    h+='<div class="pk-line"><p class="pk-n">'+esc(T(tr.n[0],tr.n[1]))+'</p><p class="small mute">'+esc(st.m?T(mlab(st.m)+' of support','ליווי של '+mlab(st.m)):T('Choose how long you’d like support','בחרו כמה זמן ליווי תרצו'))+' · '+esc(T(tr.meet[0],tr.meet[1]))+'</p>'
+    h+='<div class="pk-line"><p class="pk-n">'+esc(T(tr.n[0],tr.n[1]))+'<span class="pk-kind"> · '+esc(st.kind==='back'?T('Coming home','חזרה הביתה'):T('Aliyah','עלייה'))+'</span></p><p class="small mute">'+esc(st.m?T(mlab(st.m)+' of support','ליווי של '+mlab(st.m)):T('Choose how long you’d like support','בחרו כמה זמן ליווי תרצו'))+' · '+esc(T(tr.meet[0],tr.meet[1]))+'</p>'
       +'<ul class="pk-top">'+(st.kind==='back'&&tr.back?tr.back:tr.top).map(x=>'<li>'+esc(T(x[0],x[1]))+'</li>').join('')+'</ul>'
       +'<a class="pk-more" href="#track-'+w+'">'+esc(T('Everything that’s included, explained','כל מה שכלול, בפירוט'))+'</a></div>';
     if(st.m)h+='<p class="small mute pk-why">'+esc(T('The fee is for one person’s time and judgment, through your first months.','התשלום הוא על הזמן ושיקול הדעת של אדם אחד, לאורך החודשים הראשונים.'))+'</p><p class="pk-fee">'+esc(T('Fee: ','עלות: '))+'<bdi dir="ltr">'+usd(tr.p[st.m])+'</bdi>'+esc(T(', VAT included',', כולל מע״מ'))+'</p><p class="small mute pk-cap">'+esc(T('A set fee for the whole period, in writing before we start. It covers all the ongoing work of your move, up to '+tr.h[st.m]+' hours of your case manager’s time. Anything beyond is agreed with you in advance, in writing.','מחיר קבוע לכל התקופה, בכתב לפני שמתחילים. הוא מכסה את כל העבודה השוטפת של המעבר, עד '+tr.h[st.m]+' שעות של מנהל התיק. כל מה שמעבר לזה מוסכם איתכם מראש ובכתב.'))+'</p>';
