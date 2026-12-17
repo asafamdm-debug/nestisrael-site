@@ -455,6 +455,9 @@ def view_main(key, lang):
         # the home services are already in the static cards above
         for el in main.select("#pk-homesec"):
             el.decompose()
+        # with that section gone, its links go to the home services page
+        for el in main.select('a[href="#pk-homesec"]'):
+            el["href"] = "/your-home/"
         for el in main.select(".itabs, .fitmark"):
             el.decompose()
         for p in main.select(".incp"):
