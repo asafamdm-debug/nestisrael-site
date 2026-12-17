@@ -673,6 +673,13 @@ html[lang=he] .vk-l .ar{transform:scaleX(-1)}
  .incp .phases > .ph:first-child .inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
 }
 /* packages page order: choice, what's included, your home, mistakes, questions, consultation */
+.pains{padding-top:0}
+.pains h2{margin:0 0 20px}
+.pains .pn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pains .pn li{border-top:2px solid var(--ink);padding-top:16px}
+.pains .pn h3{font-size:20px;margin:0 0 8px}
+.pains .pn p{margin:0}
+@media(max-width:900px){.pains .pn{grid-template-columns:minmax(0,1fr);gap:22px}}
 #packages .incl{margin:0 0 24px}
 .homesvc{margin:72px 0 0;max-width:1000px}
 .homesvc>h2{margin:0 0 20px}
