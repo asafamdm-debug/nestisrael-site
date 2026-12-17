@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://nestisrael.com/img/telaviv.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <script src="/assets/pixel.js" defer></script>
 <script src="/assets/source.js" defer></script>
 <script>function track(ev,params,id){if(window.NestPixel)NestPixel.track(ev,params,id);}</script>
@@ -37,8 +37,9 @@ a{color:inherit}
 .btn.ghost:hover{background:rgba(11,50,84,.06)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 .label{margin:0;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-h1,h2{font-weight:500;letter-spacing:-.025em;margin:0}
-h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
+/* same display serif as the rest of the site (refine.css) */
+h1,h2{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.005em;margin:0}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08}
 .hero{padding:var(--sec) 0}
 .hero .in{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,72px);align-items:center}
