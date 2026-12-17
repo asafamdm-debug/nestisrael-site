@@ -444,6 +444,9 @@ def view_main(key, lang):
         for h in hs:
             box.div.append(h)
         pkb.replace_with(box)
+        # the home services are already in the static cards above
+        for el in main.select("#pk-homesec"):
+            el.decompose()
         for el in main.select(".itabs, .fitmark"):
             el.decompose()
         for p in main.select(".incp"):

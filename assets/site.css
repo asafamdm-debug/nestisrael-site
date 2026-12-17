@@ -672,6 +672,16 @@ html[lang=he] .vk-l .ar{transform:scaleX(-1)}
  .incp .phases > .ph:first-child{grid-column:1/-1}
  .incp .phases > .ph:first-child .inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
 }
+/* packages page order: choice, what's included, your home, mistakes, questions, consultation */
+#packages .incl{margin:0 0 24px}
+.homesvc{margin:72px 0 0;max-width:1000px}
+.homesvc>h2{margin:0 0 20px}
+.homesvc .pstep{border:0;margin:0;padding:0}
+.homesvc legend{font-weight:600;margin:0 0 12px}
+#pk-home-out .pk-sub{margin-top:20px}
+#pk-home-out:empty{display:none}
+#packages .consult{margin:88px 0 0}
+.incl:has(> .itabs) .incn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* packages page: one main action at a time */
 #pk-builder:not(.ready) #pk-book,#pk-builder:not(.ready) .bnote,#pk-builder:not(.ready) #pk-reset{display:none}
 #pk-len.collapsed{display:none}
