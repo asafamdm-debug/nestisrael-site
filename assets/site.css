@@ -923,6 +923,24 @@ html[lang=he] .display,html[lang=he] .title,html[lang=he] h2,html[lang=he] h3,ht
 .nx .hb-ck{background:none;box-shadow:inset 0 0 0 2px var(--accent)}
 .hb-when{margin-inline-start:auto;padding:2px 8px;border-radius:8px;background:var(--accent-soft);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:900px){.hero .h-tall{grid-column:1/10}.hero .h-small{grid-column:3/13;grid-row:5;margin-top:-104px}.hboard{outline-width:4px}}
+/* the board plays as a process once it is in view: each task is ticked in turn, the bar fills, then the next step lights up.
+   Without the script, or with reduced motion, it shows the finished state. */
+.hb-top{position:relative}
+.hb-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(.8);transform-origin:left}
+html[lang=he] .hb-top::after{transform-origin:right}
+.hb-anim .hb-top::after{animation:hb-bar 2.3s .5s linear both}
+.hb-anim li:not(.nx){animation:hb-txt .4s calc(.5s + var(--i) * .6s) var(--ease) both}
+.hb-anim li:not(.nx) .hb-ck{animation:hb-ck .45s calc(.5s + var(--i) * .6s) var(--ease) both}
+.hb-anim li:not(.nx) .hb-ck svg{stroke-dasharray:14;animation:hb-tick .35s calc(.62s + var(--i) * .6s) ease-out both}
+.hb-anim .nx{animation:hb-nx .5s 2.9s var(--ease) both}
+.hb-anim .hb-when{animation:hb-when .4s 3.1s var(--ease) both}
+.hb-anim:not(.is-in) *,.hb-anim:not(.is-in) .hb-top::after{animation-play-state:paused!important}
+@keyframes hb-bar{from{transform:scaleX(0)}}
+@keyframes hb-txt{from{color:var(--mute)}}
+@keyframes hb-ck{from{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}50%{transform:scale(1.18)}}
+@keyframes hb-tick{from{stroke-dashoffset:14}}
+@keyframes hb-nx{from{opacity:.4}}
+@keyframes hb-when{from{opacity:0;transform:translateY(3px)}}
 
 
 /* ---------- alternate sections become rounded tiles ---------- */
