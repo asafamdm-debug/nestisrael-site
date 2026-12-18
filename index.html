@@ -2299,11 +2299,11 @@ body.an-open{overflow:hidden}
 
 <button type="button" class="an-launch away" id="an-launch" aria-expanded="false" aria-controls="an-panel"><svg aria-hidden="true"><use href="#door"/></svg><span class="en">Ask a question</span><span class="he">שאלו אותנו</span></button>
 <section class="an-panel" id="an-panel" role="dialog" aria-labelledby="an-title" hidden>
-<header class="an-h" role="none"><div class="t"><p class="an-t" id="an-title">Ask Nest</p><p class="an-s"><span class="en">AI assistant, in English or Hebrew</span><span class="he">עוזר AI, בעברית או באנגלית</span></p></div><button type="button" class="an-x" id="an-new"><span class="en">New chat</span><span class="he">שיחה חדשה</span></button><button type="button" class="an-x" id="an-close" aria-label="Close" data-al-he="סגירה"><span aria-hidden="true">✕</span></button></header>
+<header class="an-h" role="none"><div class="t"><p class="an-t" id="an-title"><span class="en">Nest</span><span class="he">נסט</span></p><p class="an-s"><span class="en">AI assistant, in English or Hebrew</span><span class="he">עוזר AI, בעברית או באנגלית</span></p></div><button type="button" class="an-x" id="an-new"><span class="en">New chat</span><span class="he">שיחה חדשה</span></button><button type="button" class="an-x" id="an-close" aria-label="Close" data-al-he="סגירה"><span aria-hidden="true">✕</span></button></header>
 <div class="an-log" id="an-log" role="log" aria-live="polite" aria-relevant="additions"></div>
 <div class="an-chips" id="an-chips"></div>
 <form class="an-form" id="an-form"><label for="an-input" class="vh"><span class="en">Message</span><span class="he">הודעה</span></label><textarea id="an-input" rows="1" maxlength="500" data-en="Ask anything about your move" data-he="שאלו כל דבר על המעבר" placeholder="Ask anything about your move"></textarea><button type="submit" class="an-send" id="an-send" aria-label="Send" data-al-he="שליחה"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
-<p class="an-priv"><span class="en">Ask Nest is an AI and can make mistakes. It gives general information, not legal or tax advice. Please don't share ID, passport or bank details.</span><span class="he">Ask Nest הוא עוזר AI ועלול לטעות. הוא נותן מידע כללי, לא ייעוץ משפטי או ייעוץ מס. אל תכתבו כאן מספר זהות, דרכון או פרטי חשבון בנק.</span></p>
+<p class="an-priv"><span class="en">Nest is an AI and can make mistakes. It gives general information, not legal or tax advice. Please don't share ID, passport or bank details.</span><span class="he">נסט הוא עוזר AI ועלול לטעות. הוא נותן מידע כללי, לא ייעוץ משפטי או ייעוץ מס. אל תכתבו כאן מספר זהות, דרכון או פרטי חשבון בנק.</span></p>
 </section>
 
 
@@ -2755,7 +2755,7 @@ const AN=(()=>{
   const setStop=on=>{sendB.classList.toggle('stop',on);sendB.setAttribute('aria-label',on?L('Stop','עצירה'):L('Send','שליחה'));log.setAttribute('aria-busy',on?'true':'false');};
   const bookChip=()=>[L('Book a free intro call','לקבוע שיחת היכרות חינם'),()=>book()];
   const book=()=>{Nest.prefill({sit:flow.path,who:flow.who,when:flow.when,interest:flow.track,note:summary()});toggle(false);Nest.go('#contact');setTimeout(()=>{const n=document.getElementById('nm');if(n&&!n.value)n.focus({preventScroll:true});},120);};
-  const summary=()=>{const u=msgs.filter(m=>m.role==='user').map(m=>m.content);const PN={oleh:'planning aliyah',back:'returning resident',here:'already in Israel',work:'moving for work',abroad:'buying from abroad'};const f=[PN[flow.path]||flow.path,flow.years&&flow.years+'+ years abroad',flow.who,flow.home,flow.when].filter(Boolean).join(', ');return (L('From Ask Nest','מ-Ask Nest')+(f?': '+f:'')+(u.length?'\n'+u.join(' / '):'')).slice(0,600);};
+  const summary=()=>{const u=msgs.filter(m=>m.role==='user').map(m=>m.content);const PN={oleh:'planning aliyah',back:'returning resident',here:'already in Israel',work:'moving for work',abroad:'buying from abroad'};const f=[PN[flow.path]||flow.path,flow.years&&flow.years+'+ years abroad',flow.who,flow.home,flow.when].filter(Boolean).join(', ');return (L('From Nest, our AI assistant','מנסט, עוזר ה-AI שלנו')+(f?': '+f:'')+(u.length?'\n'+u.join(' / '):'')).slice(0,600);};
 
   /* page tools for Claude */
   const IDS=[...document.querySelectorAll('#posts .post')].map(a=>a.id);
@@ -2796,7 +2796,7 @@ const AN=(()=>{
   ];
 
   /* prompt */
-  const RULES=`You are Ask Nest, the AI assistant on the NestIsrael website: a Tel Aviv relocation concierge for olim, returning Israelis and people moving to Israel for work. You are an AI, not a person; say so if asked.
+  const RULES=`You are Nest (in Hebrew: נסט), the AI assistant on the NestIsrael website: a Tel Aviv relocation concierge for olim, returning Israelis and people moving to Israel for work. You are an AI, not a person; say so if asked.
 
 Goal: understand the visitor's move, answer their question briefly, point them to the right package, plan and guide, and offer the free 20-minute intro call with a person.
 
@@ -2845,7 +2845,7 @@ Format: plain text, 2 to 4 short, warm sentences. No markdown, lists, tables, li
       else{
         const code=e&&e.code;msgs.pop();
         if(code==='not_granted'){ai='off';bubble('bot',L('The AI assistant isn’t available here, but a few quick questions can still point you to a package.','עוזר ה-AI לא זמין כאן, אבל אפשר לענות על כמה שאלות קצרות, ונכוון אתכם לחבילה מתאימה.'));startFlow();}
-        else if(code==='rate_limited'){bubble('bot',L('Ask Nest is busy right now. Please try again in a minute.','Ask Nest עמוס כרגע. נסו שוב בעוד דקה.'));setChips([[L('Quick questions instead','לעבור לשאלות מהירות'),()=>startFlow()],bookChip()]);}
+        else if(code==='rate_limited'){bubble('bot',L('Nest is busy right now. Please try again in a minute.','נסט עמוס כרגע. נסו שוב בעוד דקה.'));setChips([[L('Quick questions instead','לעבור לשאלות מהירות'),()=>startFlow()],bookChip()]);}
         else{fails++;if(fails>=2){ai='off';bubble('bot',L('I can’t reach the AI right now. Let’s use a few quick questions instead.','אין לי כרגע חיבור ל-AI. בואו נמשיך עם כמה שאלות מהירות.'));startFlow();}
           else{bubble('bot',L('Something went wrong on my side. Try again?','משהו השתבש אצלי. לנסות שוב?'));setChips([[L('Try again','לנסות שוב'),()=>{msgs.push({role:'user',content:text});ask(text,true);}],bookChip()]);}}
       }
@@ -2897,7 +2897,7 @@ Format: plain text, 2 to 4 short, warm sentences. No markdown, lists, tables, li
   const greet=()=>{
     const v=Nest.view();let extra='';
     if(v==='post'){const a=document.querySelector('#posts .post:not([hidden])');if(a)extra='\n\n'+L('Questions about ','שאלות על ')+titleOf(a.id)+'?';}
-    opener=(ai==='off'?L('Hi, I’m Ask Nest. Answer a few quick questions and I’ll suggest a package and put together your plan.','היי, אני Ask Nest. ענו על כמה שאלות קצרות, ואני אציע חבילה מתאימה ואכין לכם תוכנית.'):L('Hi, I’m Ask Nest, NestIsrael’s AI assistant. Tell me a little about your move and I’ll suggest a package, help with your home in Israel and point you to the relevant guides.','היי, אני Ask Nest, עוזר ה-AI של NestIsrael. ספרו לי קצת על המעבר, ואני אציע חבילה מתאימה, אעזור בכל מה שקשור לבית בישראל ואפנה אתכם למדריכים הרלוונטיים.'))+extra;
+    opener=(ai==='off'?L('Hi, I’m Nest. Answer a few quick questions and I’ll suggest a package and put together your plan.','היי, אני נסט. ענו על כמה שאלות קצרות, ואני אציע חבילה מתאימה ואכין לכם תוכנית.'):L('Hi, I’m Nest, NestIsrael’s AI assistant. Tell me a little about your move and I’ll suggest a package, help with your home in Israel and point you to the relevant guides.','היי, אני נסט, עוזר ה-AI של NestIsrael. ספרו לי קצת על המעבר, ואני אציע חבילה מתאימה, אעזור בכל מה שקשור לבית בישראל ואפנה אתכם למדריכים הרלוונטיים.'))+extra;
     bubble('bot',opener);
     setChips([
       pick(L('Planning aliyah','מתכננים עלייה'),()=>{flow.path='oleh';who();}),
