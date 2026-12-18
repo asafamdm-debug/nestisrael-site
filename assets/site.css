@@ -538,6 +538,8 @@ html[lang=he] .incn{font-weight:300;letter-spacing:0}
 .lchip .lp{font-size:15px;font-weight:400;opacity:.8;font-variant-numeric:tabular-nums}
 .pk-setfee{margin:12px 0 0}
 .pk-why{margin:12px 0 6px}
+.pk-cm{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:500}
+.pk-cm img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .pk-fee{margin:0;font-weight:500}
 .pk-cap{margin:4px 0 16px}
 
