@@ -262,6 +262,26 @@ body.on-contact .band{padding-top:0}
 .phase .small{margin:0 0 18px}
 @media(max-width:1000px){.phases{grid-template-columns:minmax(0,1fr)}}
 .tl{align-items:start;row-gap:40px}
+/* how it works: what's waiting, and what we do */
+.ph2-lead{margin:14px 0 0;max-width:62ch}
+.wk-not{margin:36px 0 0;font-size:16px}
+.wk-not+.motto-s{margin-top:6px}
+.ph2{margin:40px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.ph2 h3{margin:0}
+.ph2-s{margin:4px 0 0}
+.ph2-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin:20px 0 0}
+.ph2-l{font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 12px;color:var(--soft)}
+.ph2-we .ph2-l{color:var(--ink)}
+.todo,.done{list-style:none;margin:0;padding:0}
+.todo li{position:relative;padding-inline-start:26px;margin:0 0 9px;font-size:15px;line-height:1.45;color:var(--mute)}
+.todo li::before{content:"";position:absolute;inset-inline-start:0;top:.28em;width:13px;height:13px;border:1.5px solid var(--soft);border-radius:3px}
+.ph2-we{background:var(--accent-soft);border-radius:14px;padding:18px 20px}
+.done li{position:relative;padding-inline-start:30px;margin:0 0 11px;font-weight:500;line-height:1.45}
+.done li:last-child{margin-bottom:0}
+.done li::before{content:"✓";position:absolute;inset-inline-start:0;top:.1em;width:19px;height:19px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;display:grid;place-items:center}
+.done .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--raise);color:var(--ink);margin-inline-start:4px;vertical-align:1px;white-space:nowrap}
+.ph2-end{margin:40px 0 0;font-family:var(--disp,inherit);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--ink)}
+@media(max-width:700px){.ph2-cols{grid-template-columns:minmax(0,1fr);gap:18px}}
 .tl .arch{position:sticky;top:calc(var(--hdr) + 24px)}
 @media(max-width:900px){.tl .arch{position:static;max-width:340px}}
 .netg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
