@@ -566,8 +566,6 @@ html[lang=he] .incn{font-weight:300;letter-spacing:0}
 .lchip .lp{font-size:15px;font-weight:400;opacity:.8;font-variant-numeric:tabular-nums}
 .pk-setfee{margin:12px 0 0}
 .pk-why{margin:12px 0 6px}
-.pk-cm{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:500}
-.pk-cm img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .pk-fee{margin:0;font-weight:500}
 .pk-cap{margin:4px 0 16px}
 
@@ -2652,7 +2650,6 @@ let render=()=>{
   if(!tr)h='<p class="pk-empty">'+esc(T('Answer a few questions, and you’ll see here what your support looks like.','ענו על כמה שאלות, ותראו כאן איך ייראה הליווי שלכם.'))+'</p>';
   if(tr){
     h+='<div class="pk-line"><p class="pk-n">'+esc(T(tr.n[0],tr.n[1]))+'<span class="pk-kind"> · '+esc(st.kind==='back'?T('Coming home','חזרה הביתה'):T('Aliyah','עלייה'))+'</span></p><p class="small mute">'+esc(st.m?T(mlab(st.m)+' of support','ליווי של '+mlab(st.m)):T('Choose how long you’d like support','בחרו את משך הליווי'))+' · '+esc(T(tr.meet[0],tr.meet[1]))+'</p>'
-      +'<p class="pk-cm"><img src="img/team-asaf.jpg" alt="" width="40" height="40"><span>'+esc(T('Your case manager: Asaf Mimon','מנהל התיק שלכם: אסף מימון'))+'</span></p>'
       +'<ul class="pk-top">'+(st.kind==='back'&&tr.back?tr.back:tr.top).map(x=>'<li>'+esc(T(x[0],x[1]))+'</li>').join('')+'</ul>'
       +'<a class="pk-more" href="#track-'+w+'">'+esc(T('Everything that’s included, explained','כל מה שכלול, בפירוט'))+'</a></div>';
     if(st.m)h+='<p class="small mute pk-why">'+esc(w==='solo'?T('The fee is for one person’s time and judgment, through your first weeks.','אתם משלמים על הזמן ושיקול הדעת של אדם אחד, שמלווה אתכם בשבועות הראשונים.'):T('The fee is for one person’s time and judgment, through your first months.','אתם משלמים על הזמן ושיקול הדעת של אדם אחד, שמלווה אתכם בחודשים הראשונים.'))+'</p><p class="pk-fee">'+esc(T('Fee: ','עלות: '))+'<bdi dir="ltr">'+usd(tr.p[st.m])+'</bdi>'+esc(T(', VAT included',', כולל מע״מ'))+'</p><p class="small mute pk-cap">'+esc(T('A set fee for the whole period, in writing before we start. It covers all the ongoing work of your move, up to '+tr.h[st.m]+' hours of your case manager’s time. Anything beyond is agreed with you in advance, in writing.','מחיר קבוע לכל התקופה, ואתם מקבלים אותו בכתב לפני שמתחילים. הוא מכסה את כל העבודה השוטפת על המעבר, עד '+tr.h[st.m]+' שעות של מנהל התיק. אם יהיה צורך ביותר, נסכם איתכם מראש ובכתב.'))+'</p>';
