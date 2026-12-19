@@ -13,7 +13,7 @@ as its own static page, generated from `index.html`:
 | Content | English | Hebrew |
 |---|---|---|
 | Views | `/packages/`, `/your-home/`, `/tax-benefits/`, `/how-it-works/`, `/about/`, `/returning-residents/`, `/guides/`, `/contact/` | same under `/he/` |
-| Guides | `/guides/<slug>/` (17 guides) | `/he/guides/<slug>/` |
+| Guides | `/guides/<slug>/` (37 guides) | `/he/guides/<slug>/` |
 
 ## After editing index.html
 
