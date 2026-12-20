@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NestIsrael – Before your intro call</title>
+<meta name="claude:search" content="Short questionnaire for NestIsrael clients before a free 20-minute intro call, in English or Hebrew: the basics of the move, decision stage, main needs, budget fit and the question they want answered. Sends the answers by email with an action list and lead rating for the office.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Heebo:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, premium, reassuring – the NestIsrael concierge preparing a file
+   IDEA an intake file handed to each professional: one section per advisor
+   PICTURE the step rail – the sections as doors you walk through, with progress
+   COLOUR paper white, navy ink, Jerusalem gold for the one action
+   TYPE Instrument Sans / Heebo, Marcellus for the logo */
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF7,#0D1823);--raise:light-dark(#fff,#132232);--ink:light-dark(#0B3254,#EEF1F4);--mute:light-dark(#4A5E72,#A8B3BF);--line:light-dark(#D9E0E8,#24384B);--tint:light-dark(#EDF2F7,#1B2E42);--acc:#E3AA3E;--acc2:#D49A2E;--navy:#0B3254;--warn:light-dark(#FBEFD6,#3A3220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",Heebo,system-ui,sans-serif;overflow-x:clip}
+html[lang=he] body{font-family:Heebo,"Instrument Sans",sans-serif}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;line-height:1.15}
+.in{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--navy);font-family:inherit;font-weight:500;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:inline-flex;flex-direction:column;align-items:center;font-family:Marcellus,serif;line-height:1;color:var(--ink);text-decoration:none;direction:ltr}
+.logo .a{font-size:25px;letter-spacing:.12em}.logo .b{font-size:11px;letter-spacing:.52em;margin-top:5px}
+.lang{display:flex;gap:2px}.lang button{min-height:44px;min-width:44px;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.hd{padding:clamp(16px,3vw,40px) 0 28px}
+.hd h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em;max-width:20ch}
+.hd p{color:var(--mute);max-width:62ch;margin:14px 0 0}
+</style>
+<div class="in">
+<header class="top"><span class="logo"><span class="a">NEST</span><span class="b">ISRAEL</span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="he" aria-pressed="false">עב</button></div></header>
+<section class="hd">
+<h1 id="h1"></h1>
+<p id="intro"></p>
+</section>
+<section class="start" id="start">
+<ul class="pts" id="pts"></ul>
+<div class="sacts"><button type="button" class="btn" id="go"></button><button type="button" class="lnk" id="reset" hidden></button></div>
+<p class="note" id="privacy"></p>
+</section>
+</div>
+
+<style>
+.start[hidden]{display:none}
+.pts{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:560px}
+.pts li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.pts li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:.6em}
+.sacts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.lnk{min-height:44px;border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.start .note{margin-top:22px;max-width:60ch}
+.step{font-size:14px;color:var(--mute);margin:0 0 6px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:80px}
+.rail{position:sticky;top:16px;list-style:none;margin:0;padding:0;border-inline-start:1px solid var(--line)}
+.rail button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 14px;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;text-align:start;cursor:pointer;border-inline-start:3px solid transparent;margin-inline-start:-2px}
+.rail button[aria-current=step]{color:var(--ink);font-weight:600;border-inline-start-color:var(--ink)}
+.rail .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center;font-size:11px}
+.rail .done .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar{height:4px;background:var(--tint);border-radius:2px;margin:0 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.sec h2{font-size:clamp(24px,2.6vw,32px)}
+.who{display:inline-block;font-size:14px;color:var(--mute);background:var(--tint);border-radius:999px;padding:3px 12px;margin:10px 0 6px}
+.why{color:var(--mute);margin:6px 0 24px;max-width:62ch}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q>label,.q>legend,.q .ql{display:block;font-weight:500;margin-bottom:10px;padding:0}
+.q .hint{display:block;font-size:14.5px;color:var(--mute);font-weight:400;margin-top:2px}
+fieldset.q{border:0;margin:0;min-width:0;border-top:1px solid var(--line);padding-top:18px}
+.q>legend{float:inline-start;width:100%}.q>.ch{clear:both}
+.q input[type=text],.q input[type=number],.q input[type=month],.q textarea{width:100%;min-height:46px;font:inherit;font-size:16.5px;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.q textarea{min-height:92px;resize:vertical}
+.q input:focus,.q textarea:focus{outline:none;border-color:var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--raise);cursor:pointer;font-size:15.5px;font-weight:500}
+.ch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ch label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);background:var(--bg)}
+.saved{font-size:14px;color:var(--mute);align-self:center}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static;display:flex;overflow-x:auto;border:0;gap:4px;padding-bottom:6px}.rail button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;min-height:40px;margin:0}.rail button[aria-current=step]{border-color:var(--ink)}.rail .dot{display:none}.rail li{flex:none}}
+body.started #intro{display:none}body.started .hd h1{font-size:clamp(24px,3vw,32px)}body.started .hd{padding-bottom:16px}
+</style>
+<div class="in wrap">
+<nav aria-label="Sections"><ol class="rail" id="rail"></ol></nav>
+<main>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<form id="f" novalidate><div id="secs"></div>
+<div class="nav"><button type="button" class="btn ghost" id="prev"></button><span class="saved" id="saved"></span><button type="button" class="btn" id="next"></button></div>
+</form>
+</main>
+</div>
+
+<style>
+.sum[hidden],.wrap[hidden],.btn[hidden]{display:none}
+.sum{padding-bottom:80px}
+.sum h2{font-size:clamp(26px,3vw,36px)}
+.flags{list-style:none;margin:18px 0 28px;padding:0;display:grid;gap:10px}
+.flags li{background:var(--warn);border-radius:12px;padding:12px 16px}
+.flags b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.out{white-space:pre-wrap;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px;max-height:420px;overflow:auto;direction:ltr;text-align:left}
+html[lang=he] .out{direction:rtl;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.note{font-size:14.5px;color:var(--mute)}
+.rev{display:grid;gap:12px}
+.rc{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rc header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.rc h4{margin:0;font-size:17px;font-weight:600}
+.rc dl{margin:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 16px;font-size:15px}
+.rc dt{color:var(--mute)}.rc dd{margin:0}
+.rc .empty{color:var(--mute);font-size:15px;margin:0}
+.miss{background:var(--warn);border-radius:12px;padding:12px 16px}
+@media(max-width:600px){.rc dl{grid-template-columns:minmax(0,1fr)}.rc dd{margin-bottom:6px}}
+</style>
+<section class="in sum" id="sum" hidden>
+<h2 id="sumh"></h2>
+<p class="note" id="sump"></p>
+<h3 style="font-size:19px;margin-top:22px" id="flh"></h3>
+<ul class="flags" id="flags"></ul>
+<h3 style="font-size:19px" id="anh"></h3>
+<p class="miss" id="miss" hidden></p>
+<div class="rev" id="rev"></div>
+<div class="out" id="out" tabindex="0" hidden></div>
+<div class="acts"><a class="btn" id="wa"></a><button type="button" class="btn ghost" id="copy"></button><button type="button" class="btn ghost" id="edit"></button></div>
+<p class="note" id="cpok" role="status"></p>
+<p class="note" id="mailto"></p>
+</section>
+
+<script>
+{
+const MAIL="hello@nestisrael.com";
+const T={
+ h1:["Before your free intro call","לפני שיחת ההיכרות"],
+ pts:[["About 5 minutes, so we can use your 20 minutes well.","כ־5 דקות, כדי שננצל טוב את 20 הדקות שלכם."],["We read every answer before the call and come prepared for your move.","אנחנו קוראים כל תשובה לפני השיחה ומגיעים מוכנים למעבר שלכם."],["Saved on this device as you go. You can stop and come back.","נשמר במכשיר תוך כדי. אפשר לעצור ולחזור."]],
+ go:["Start","להתחיל"],cont:["Continue where you left off","להמשיך מאיפה שעצרתם"],reset:["Start over","להתחיל מחדש"],
+ privacy:["Please don’t write ID, passport or bank account numbers. We use your answers only to prepare your call.","אל תכתבו מספרי זהות, דרכון או חשבון בנק. אנחנו משתמשים בתשובות רק כדי להכין את השיחה."],
+ step:["Step {a} of {b}","שלב {a} מתוך {b}"],skip:["Skip","דילוג"],
+ miss:["Add your name and email or WhatsApp in the first section, so we know who it’s from.","הוסיפו שם ואימייל או וואטסאפ בחלק הראשון, כדי שנדע ממי זה."],
+ editS:["Edit","עריכה"],none:["Skipped","דילגתם"],
+ intro:["A few short questions before your free 20-minute call, so we talk about your move, not about the basics.","כמה שאלות קצרות לפני שיחת ההיכרות של 20 דקות, כדי שנדבר על המעבר שלכם ולא על הבסיס."],
+ prev:["Back","הקודם"],next:["Next","הבא"],finish:["Review my answers","לסיכום התשובות"],
+ saved:["Saved on this device","נשמר במכשיר הזה"],
+ sumh:["Your answers are ready","התשובות שלכם מוכנות"],
+ sump:["Check them and send them to us. You can still change anything before you send.","בדקו אותן ושלחו אלינו. אפשר עדיין לשנות כל דבר לפני השליחה."],
+ flh:["What we’ll cover on the call","על מה נדבר בשיחה"],anh:["Your answers","התשובות שלכם"],
+ wa:["Send my answers","שליחת התשובות"],sending:["Sending…","שולחים…"],sentok:["Thank you, your answers reached us. We’ll read them before we talk.","תודה, התשובות הגיעו אלינו. נקרא אותן לפני שנדבר."],sentfail:["Something went wrong and the answers weren’t sent. Please try again in a minute.","משהו השתבש והתשובות לא נשלחו. נסו שוב בעוד דקה."],mailto:["If your email app doesn’t open, copy your answers and email them to ","אם תוכנת המייל לא נפתחת, העתיקו את התשובות ושלחו אותן ל־"],pasted:["Your answers are copied. If they are not in the email, paste them in.","התשובות הועתקו. אם הן לא מופיעות במייל, הדביקו אותן."],subj:["Intro call questionnaire","שאלון לפני שיחת היכרות"],copy:["Copy answers","העתקת התשובות"],edit:["Edit answers","עריכת התשובות"],
+ copied:["Copied. Paste it in an email or a message to us.","הועתק. הדביקו במייל או בהודעה אלינו."],cpfail:["Couldn’t copy – select the text above and copy it.","לא הצלחתי להעתיק – סמנו את הטקסט למעלה והעתיקו."],
+ nofl:["We’ll go through your move together and tell you which track fits, if any.","נעבור יחד על המעבר שלכם ונגיד איזה מסלול מתאים, אם בכלל."]
+};
+/* sections: [id,title,who,why,questions]; question: [id,type,label,hint,options,showIf] */
+const Y=[["yes","Yes","כן"],["no","No","לא"]],YN=[["yes","Yes","כן"],["no","No","לא"],["unsure","Not sure","לא בטוח"]];
+const S=[
+ ["you",["You and your move","אתם והמעבר"],["Case manager","מנהל התיק"],["The basics, so the call starts with your move.","הבסיס, כדי שהשיחה תתחיל מהמעבר שלכם."],[
+  ["name","text",["Full name","שם מלא"]],
+  ["contact","text",["Email or WhatsApp","אימייל או וואטסאפ"]],
+  ["lang","choice",["Language for the call","שפת השיחה"],null,[["en","English","אנגלית"],["he","Hebrew","עברית"]]],
+  ["from","text",["Where do you live now? (country and city)","איפה אתם גרים היום? (מדינה ועיר)"]],
+  ["path","choice",["Your situation","המצב שלכם"],null,[["oleh","Planning aliyah","מתכננים עלייה"],["back","Returning Israeli","ישראלים שחוזרים"],["work","Moving for work","עוברים בשביל עבודה"],["here","Already in Israel","כבר בישראל"]]],
+  ["who","choice",["Who is moving?","מי עובר?"],null,[["solo","Just me","רק אני"],["couple","A couple","זוג"],["family","A family with children","משפחה עם ילדים"]]],
+  ["when","month",["Planned landing month","חודש הנחיתה המתוכנן"],["Your best guess is fine","הערכה מספיקה"]]
+ ]],
+ ["commit",["Where you stand","איפה אתם עומדים"],["Asaf Mimon","אסף מימון"],["So we know how far along you are, and how we can really help.","כדי שנדע איפה אתם בתהליך, ואיך נוכל באמת לעזור."],[
+  ["stage","choice",["Where are you in your decision?","איפה אתם בהחלטה?"],null,[["explore","Just exploring","רק בודקים"],["decided","Decided, planning","החלטנו ומתכננים"],["date","We have a date","יש לנו תאריך"],["landed","Already landed","כבר נחתנו"]]],
+  ["need","multi",["Where do you need help most?","במה הכי צריך עזרה?"],["Tick all that apply","סמנו את כל מה שמתאים"],[["move","Running the whole move","ניהול כל המעבר"],["home","Renting or buying a home","שכירות או קנייה של דירה"],["schools","Schools and kindergartens","בתי ספר וגנים"],["offices","Government offices and bureaucracy","משרדי ממשלה ובירוקרטיה"],["tax","Taxes and benefits","מסים והטבות"],["ship","A container to Israel","מכולה לארץ"]]],
+  ["joins","choice",["Will everyone who decides on the move join the call?","כל מי שמחליט על המעבר יצטרף לשיחה?"],null,[["yes","Yes","כן"],["no","No","לא"],["solo","I decide alone","אני מחליט/ה לבד"]]],
+  ["budget","choice",["Our support starts at $990 (Nest Solo) and $3,490 (Nest Family), VAT included. Does that fit your plans?","הליווי שלנו מתחיל ב־$990 (מסלול סולו) וב־$3,490 (מסלול משפחות), כולל מע״מ. זה מתאים לתוכניות שלכם?"],null,[["yes","Yes","כן"],["think","Need to think","צריך לחשוב"],["no","Not right now","לא כרגע"]]],
+  ["goal","textarea",["What do you want to know by the end of the 20 minutes?","מה תרצו לדעת בסוף 20 הדקות?"]],
+  ["heard","text",["How did you hear about us?","איך שמעתם עלינו?"]]
+ ]]
+];
+let L="en";try{L=localStorage.getItem("nest-q-lang")||"en"}catch(e){}
+let A={};try{A=JSON.parse(localStorage.getItem("nest-iq")||"{}")||{}}catch(e){}
+try{const p=new URLSearchParams(location.hash.slice(1)),pn=(p.get("name")||"").slice(0,200);if(pn){if(A.name&&A.name!==pn)A={};A.name=pn;A.contact=(p.get("contact")||A.contact||"").slice(0,200);localStorage.setItem("nest-iq",JSON.stringify(A))}if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+let cur=0;
+const t=x=>Array.isArray(x)?x[L=="he"?1:0]:x;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const vis=()=>S.filter(s=>!s[5]||s[5](A));
+const qVis=q=>!q[5]||q[5](A);
+const save=()=>{try{localStorage.setItem("nest-iq",JSON.stringify(A))}catch(e){}$("saved").textContent=t(T.saved)};
+const optL=o=>L=="he"?o[2]:o[1];
+const PH={name:["e.g. Dana and Ben Cohen","למשל דנה ובן כהן"],contact:["e.g. dana@email.com or +1 ...","למשל dana@email.com או +1 ..."],from:["e.g. Teaneck, New Jersey, USA","למשל טינק, ניו ג׳רזי, ארה״ב"],adults:["e.g. Dana 41, Ben 43","למשל דנה 41, בן 43"],kids:["e.g. Noa 12 (7th grade), Ari 8 (3rd grade)","למשל נועה 12 (כיתה ז׳), ארי 8 (כיתה ג׳)"],cities:["e.g. Ra’anana, Modi’in, Jerusalem","למשל רעננה, מודיעין, ירושלים"],rentBudget:["e.g. ₪9,000 a month","למשל 9,000 ₪ בחודש"],buyBudget:["e.g. ₪3,000,000","למשל 3,000,000 ₪"],rooms:["e.g. 4 rooms","למשל 4 חדרים"],equity:["e.g. ₪1,000,000","למשל 1,000,000 ₪"],jobs:["e.g. Dana – nurse, looking for work in Israel. Ben – software, keeping his US job remotely","למשל דנה – אחות, מחפשת עבודה בישראל. בן – תוכנה, ממשיך לעבוד מרחוק בחברה אמריקאית"],homeSize:["e.g. 5 rooms","למשל 5 חדרים"],pets:["e.g. one dog","למשל כלב אחד"],top3:["1.\n2.\n3.","1.\n2.\n3."]};
+function qHtml(q){const [id,type,lab,hint,opts]=q,h=hint?`<span class="hint">${esc(t(hint))}</span>`:"";
+ if(type=="choice"||type=="multi"){const it=type=="choice"?"radio":"checkbox",v=A[id];
+  return `<fieldset class="q" data-q="${id}"><legend>${esc(t(lab))}${h}</legend><div class="ch">${opts.map(o=>`<label><input type="${it}" name="${id}" value="${o[0]}" ${(type=="choice"?v==o[0]:(v||[]).includes(o[0]))?"checked":""}>${esc(optL(o))}</label>`).join("")}</div></fieldset>`}
+ const ph=PH[id]?` placeholder="${esc(t(PH[id]).replace(/\\n/g,"\n"))}"`:"";
+ const inp=type=="textarea"?`<textarea id="i_${id}" name="${id}"${ph}>${esc(A[id]||"")}</textarea>`:`<input id="i_${id}" name="${id}" type="${type=="month"?"month":"text"}" value="${esc(A[id]||"")}"${ph} ${id=="contact"?'autocomplete="email"':id=="name"?'autocomplete="name"':""}>`;
+ return `<div class="q" data-q="${id}"><label for="i_${id}">${esc(t(lab))}${h}</label>${inp}</div>`}
+function render(){
+ const V=vis();if(cur>=V.length)cur=V.length-1;const s=V[cur];
+ document.documentElement.lang=L;document.documentElement.dir=L=="he"?"rtl":"ltr";
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
+ $("h1").textContent=t(T.h1);$("intro").textContent=t(T.intro);
+ $("rail").innerHTML=V.map((x,i)=>{const done=x[4].some(q=>A[q[0]]&&(!Array.isArray(A[q[0]])||A[q[0]].length));return `<li class="${done?"done":""}"><button type="button" data-i="${i}" ${i==cur?'aria-current="step"':""}><span class="dot">${done?"✓":""}</span>${esc(t(x[1]))}</button></li>`}).join("");
+ const has=s[4].filter(qVis).some(q=>A[q[0]]&&(!Array.isArray(A[q[0]])||A[q[0]].length));
+ $("secs").innerHTML=`<section class="sec"><p class="step">${esc(t(T.step).replace("{a}",cur+1).replace("{b}",V.length))}</p><h2>${esc(t(s[1]))}</h2><p class="why">${esc(t(s[3]))}</p>${s[4].filter(qVis).map(qHtml).join("")}</section>`;
+ $("bar").style.width=((cur+1)/V.length*100)+"%";
+ $("prev").textContent=t(T.prev);$("prev").style.visibility=cur?"visible":"hidden";
+ $("next").textContent=cur==V.length-1?t(T.finish):(has?t(T.next):t(T.skip));
+ $("pts").innerHTML=T.pts.map(p=>`<li>${esc(t(p))}</li>`).join("");const any=Object.keys(A).length>0;$("go").textContent=any?t(T.cont):t(T.go);$("reset").hidden=!any;$("reset").textContent=t(T.reset);$("privacy").innerHTML=esc(t(T.privacy))+' <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">'+(L=="he"?"מדיניות הפרטיות":"Privacy policy")+"</a>";
+}
+$("secs").addEventListener("input",e=>{const el=e.target,id=el.name;if(!id)return;
+ if(el.type=="checkbox"){A[id]=[...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value)}else A[id]=el.value;
+ save();if(el.type=="radio"||el.type=="checkbox"){const f=document.activeElement&&document.activeElement.value,n=document.activeElement&&document.activeElement.name;render();const back=document.querySelector(`input[name="${n}"][value="${f}"]`);if(back)back.focus()}});
+$("rail").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;render();scrollTo({top:0,behavior:"smooth"})});
+$("prev").addEventListener("click",()=>{cur=Math.max(0,cur-1);render();scrollTo({top:0,behavior:"smooth"})});
+$("next").addEventListener("click",()=>{const V=vis();if(cur<V.length-1){cur++;render();scrollTo({top:0,behavior:"smooth"})}else summary()});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("nest-q-lang",L)}catch(e){};render();if(!$("sum").hidden)summary()}));
+/* points to prepare, from the rules in the NestIsrael guides */
+function flags(){const f=[],he=L=="he",F=(w,en,hb)=>f.push([w,he?hb:en]),n=A.need||[];
+ if(A.who)F(he?"המסלול":"Your track",A.who=="solo"?"Nest Solo, and what it covers for you.":"Nest Family, and what it covers for your household.",A.who=="solo"?"מסלול סולו, ומה הוא כולל בשבילכם.":"מסלול משפחות, ומה הוא כולל בשבילכם.");
+ if(n.includes("home"))F(he?"הבית":"Your home","Renting or buying, and how our brokerage works.","שכירות או קנייה, ואיך עובד התיווך שלנו.");
+ if(A.goal)F(he?"השאלה שלכם":"Your question",A.goal,A.goal);
+ return f}
+/* action list for the office */
+function todo(){const o=[],he=L=="he",D=(en,hb)=>o.push(he?hb:en),n=A.need||[],soon=A.when&&A.when<=new Date(Date.now()+183*864e5).toISOString().slice(0,7);
+ let s=0;if(A.stage=="date"||A.stage=="landed")s+=2;else if(A.stage=="decided")s+=1;if(A.budget=="yes")s+=2;else if(A.budget=="think")s+=1;if(soon)s+=1;if(A.joins=="yes"||A.joins=="solo")s+=1;
+ const r=s>=5?["Hot lead","ליד חם"]:s>=3?["Warm lead","ליד פושר"]:["Early stage","שלב מוקדם"];
+ D(r[0]+" ("+s+"/6)",r[1]+" ("+s+"/6)");
+ if(A.joins=="no")D("Ask them to bring everyone who decides to the call.","לבקש שכל מי שמחליט יצטרף לשיחה.");
+ if(A.budget=="yes")D("Have a written offer ready for "+(A.who=="solo"?"Nest Solo":"Nest Family")+".","להכין הצעה בכתב ל"+(A.who=="solo"?"מסלול סולו":"מסלול משפחות")+".");
+ if(A.budget=="think"||A.budget=="no")D("Offer the paid consultation ($149, credited) as a first step.","להציע את פגישת הייעוץ ($149, מזוכה) כצעד ראשון.");
+ if(n.includes("home"))D("Present the brokerage service and the brokerage order.","להציג את שירות התיווך ואת הזמנת התיווך.");
+ if(n.includes("ship"))D("Mention container coordination with the shipping company.","להזכיר את תיאום המכולה מול חברת השילוח.");
+ if(A.goal)D("Answer their main question on the call (below).","לענות בשיחה על השאלה העיקרית שלהם (למטה).");
+ return o}
+function text(){const lines=[(L=="he"?"שאלון לפני שיחת היכרות – NestIsrael":"NestIsrael – intro call questionnaire"),""];
+ const td=todo();if(td.length){lines.push("■ "+(L=="he"?"מה עושים עבורם":"What we need to do for them"));td.forEach((x,i)=>lines.push((i+1)+". "+x));lines.push("")}
+ vis().forEach(s=>{const qs=s[4].filter(qVis).filter(q=>A[q[0]]&&(!Array.isArray(A[q[0]])||A[q[0]].length));if(!qs.length)return;
+  lines.push("■ "+t(s[1]));qs.forEach(q=>{let v=A[q[0]];if(q[4]){const m=x=>{const o=q[4].find(o=>o[0]==x);return o?optL(o):x};v=Array.isArray(v)?v.map(m).join(", "):m(v)}lines.push("- "+t(q[2])+": "+v)});lines.push("")});
+ return lines.join("\n").trim()}
+function prune(){const keep=new Set();vis().forEach(s=>s[4].filter(qVis).forEach(q=>keep.add(q[0])));Object.keys(A).forEach(k=>{if(!keep.has(k))delete A[k]});save()}
+function summary(){prune();const fl=flags();$("sum").hidden=false;document.querySelector(".wrap").hidden=true;
+ $("sumh").textContent=t(T.sumh);$("sump").textContent=t(T.sump);$("flh").textContent=t(T.flh);$("anh").textContent=t(T.anh);
+ $("flags").innerHTML=fl.length?fl.map(([w,x])=>`<li><b>${esc(w)}</b>${esc(x)}</li>`).join(""):`<li>${esc(t(T.nofl))}</li>`;
+ const tx=text();$("out").textContent=tx;
+ $("miss").hidden=!!(A.name&&A.contact);$("miss").textContent=t(T.miss);
+ $("rev").innerHTML=vis().map((s,i)=>{const qs=s[4].filter(qVis).filter(q=>A[q[0]]&&(!Array.isArray(A[q[0]])||A[q[0]].length));
+  const val=q=>{let v=A[q[0]];if(q[4]){const m=x=>{const o=q[4].find(o=>o[0]==x);return o?optL(o):x};v=Array.isArray(v)?v.map(m).join(", "):m(v)}return v};
+  return `<article class="rc"><header><h4>${esc(t(s[1]))}</h4><button type="button" class="lnk" data-sec="${i}">${esc(t(T.editS))}</button></header>${qs.length?`<dl>${qs.map(q=>`<dt>${esc(t(q[2]))}</dt><dd>${esc(val(q))}</dd>`).join("")}</dl>`:`<p class="empty">${esc(t(T.none))}</p>`}</article>`}).join("");
+ $("wa").removeAttribute("href");$("wa").setAttribute("role","button");$("wa").setAttribute("tabindex","0");$("wa").style.pointerEvents="";$("wa").textContent=t(T.wa);$("mailto").textContent="";
+ $("copy").textContent=t(T.copy);$("edit").textContent=t(T.edit);$("cpok").textContent="";
+ scrollTo({top:0,behavior:"smooth"})}
+const STORE="nest-iq",DB="https://hotxskgybpbmuspzqrzp.supabase.co/rest/v1/nest_questionnaires",DBK="sb_publishable_Pzzqg8DVvv9_-9E-bqj9Sw_TQQKst_5",KIND="intro";let busy=false;
+async function sendA(e){if(e)e.preventDefault();if(busy)return;if(!(A.name&&A.contact)){$("cpok").textContent=t(T.miss);return}
+ busy=true;$("wa").textContent=t(T.sending);$("cpok").textContent="";const acts=todo();const m=KIND=="intro"&&acts[0]?String(acts[0]).match(/\((\d)\/6\)/):null;
+ try{const r=await fetch(DB,{method:"POST",headers:{apikey:DBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:KIND,lang:L,name:String(A.name).slice(0,200),contact:String(A.contact).slice(0,200),lead_score:m?+m[1]:null,actions:acts,answers:A,summary:text().slice(0,20000)})});
+  if(!r.ok)throw 0;$("cpok").textContent=t(T.sentok);$("wa").hidden=true;$("edit").hidden=true;$("copy").hidden=true;$("rev").querySelectorAll("[data-sec]").forEach(b=>b.hidden=true);A={};try{localStorage.removeItem(STORE)}catch(x){}}
+ catch(x){$("cpok").textContent=t(T.sentfail);$("wa").textContent=t(T.wa)}busy=false}
+$("wa").addEventListener("click",sendA);$("wa").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")sendA(e)});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("cpok").textContent=t(T.copied)}catch(e){$("cpok").textContent=t(T.cpfail)}});
+const backTo=i=>{$("wa").hidden=false;$("sum").hidden=true;$("start").hidden=true;document.querySelector(".wrap").hidden=false;cur=i;render();scrollTo({top:0,behavior:"smooth"})};
+$("edit").addEventListener("click",()=>backTo(0));
+$("rev").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(b)backTo(+b.dataset.sec)});
+const W=document.querySelector(".wrap");W.hidden=true;
+$("go").addEventListener("click",()=>{$("start").hidden=true;W.hidden=false;document.body.classList.add("started");render();const f=document.querySelector("#secs input,#secs textarea");if(f)f.focus({preventScroll:true})});
+$("reset").addEventListener("click",()=>{A={};cur=0;try{localStorage.removeItem("nest-iq")}catch(e){};render()});
+render();if(Object.keys(A).length)$("saved").textContent=t(T.saved);
+}
+</script>
+</body>
+</html>
