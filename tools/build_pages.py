@@ -114,6 +114,21 @@ GUIDES = {
     "guide-electricity": ("electricity-supplier-utilities", "Electricity in Israel: switching to a private supplier and setting up utilities"),
     "guide-safe-room": ("mamad-safe-room-alerts", "Mamad, shelters and alerts: home safety basics in Israel"),
     "guide-shaban": ("supplementary-health-insurance", "Supplementary health insurance (shaban) in Israel: what it is and the waiting periods"),
+    "guide-betterment-tax": ("betterment-tax-selling-home", "Betterment tax (mas shevach) when you sell a home in Israel, 2026"),
+    "guide-osek": ("osek-patur-murshe-self-employed", "Self-employed in Israel: osek patur or osek murshe in 2026"),
+    "guide-cash": ("bringing-money-to-israel-cash", "Bringing money to Israel: declaring cash at the border"),
+    "guide-us-taxes": ("us-taxes-americans-in-israel", "Americans moving to Israel: US taxes, the 2026 exclusion and FBAR"),
+    "guide-wills": ("wills-inheritance-israel", "Wills and inheritance in Israel: no inheritance tax, and how a will is made"),
+    "guide-renovation": ("renovation-building-permit-israel", "Renovating an apartment in Israel: what needs a building permit"),
+    "guide-mortgage-insurance": ("mortgage-insurance-israel", "Mortgage insurance in Israel: life and structure cover, and your right to choose"),
+    "guide-phone": ("mobile-phone-internet-israel", "Mobile phone and internet in Israel: no exit fees and keeping your number"),
+    "guide-car-insurance": ("car-insurance-israel", "Car insurance in Israel: compulsory, third party and comprehensive"),
+    "guide-transport": ("public-transport-rav-kav", "Public transport in Israel: Rav-Kav, payment apps and discounts"),
+    "guide-emergency": ("emergency-numbers-israel", "Emergency numbers in Israel: police, ambulance, fire and more"),
+    "guide-seniors": ("old-age-benefit-older-olim", "Old-age benefit for older olim: the special benefit from Bituach Leumi"),
+    "guide-daycare": ("daycare-subsidy-olim", "Daycare in Israel: subsidies for babies and toddlers, and olim parents"),
+    "guide-jobs": ("finding-work-olim-employment-help", "Finding work in Israel: free employment help for olim"),
+    "guide-olim-mortgage": ("housing-assistance-olim-buying", "Buying a home as an oleh: state housing assistance for 15 years"),
 }
 # keys that stay on the homepage app (interactive): link to /#key
 SPA_ONLY = {"home", "contact-form", "plan"}
