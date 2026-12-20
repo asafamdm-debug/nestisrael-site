@@ -78,57 +78,57 @@ HE_TITLES = {
 # guide id -> (slug, English <title> or None = the guide's H1)
 GUIDES = {
     "guide-first-week": ("first-week-in-israel", None),
-    "guide-schools": ("schools-for-olim", "Schools and kindergartens for olim: registering children for school in Israel"),
+    "guide-schools": ("schools-for-olim", "Schools in Israel for olim: registering your kids"),
     "guide-returning": ("returning-residents", None),
-    "guide-returning-tax": ("returning-residents-tax", None),
+    "guide-returning-tax": ("returning-residents-tax", "Tax for returning residents to Israel in 2026"),
     "guide-renting": ("renting-an-apartment-in-israel", None),
-    "guide-fair-rental-law": ("fair-rental-law", None),
+    "guide-fair-rental-law": ("fair-rental-law", "Israel's Fair Rental Law: 6 rules for tenants"),
     "guide-buying": ("buying-a-home-in-israel", None),
     "guide-purchase-tax": ("purchase-tax", "Purchase tax in Israel in 2026, and the olim benefit"),
     "guide-mortgage": ("mortgage-for-olim", "Mortgages in Israel for olim and foreign residents"),
-    "guide-taxes-2026": ("olim-taxes-2026", "Olim taxes and aliyah tax benefits in 2026: what changed"),
+    "guide-taxes-2026": ("olim-taxes-2026", "Olim tax benefits in Israel 2026: what changed"),
     "guide-arnona": ("arnona-discount-olim", None),
-    "guide-health": ("health-fund-bituach-leumi", "Health funds and Bituach Leumi for new olim: healthcare in Israel"),
+    "guide-health": ("health-fund-bituach-leumi", "Health funds and Bituach Leumi for new olim"),
     "guide-driving": ("driving-licence-conversion", "Converting your foreign driver's licence in Israel"),
-    "guide-shipping": ("shipping-belongings-customs", "Bringing your belongings to Israel: customs benefits for olim"),
+    "guide-shipping": ("shipping-belongings-customs", "Shipping belongings to Israel: olim customs rules"),
     "guide-aliyah-numbers": ("aliyah-statistics", None),
-    "guide-hebrew": ("hebrew-first-week", None),
-    "guide-glossary": ("hebrew-glossary", None),
-    "guide-sal-klita": ("absorption-basket-sal-klita", "The absorption basket (sal klita) for new olim: how it is paid"),
-    "guide-ulpan": ("ulpan-learning-hebrew", "Ulpan for new olim: free Hebrew classes, who is eligible and for how long"),
+    "guide-hebrew": ("hebrew-first-week", "Hebrew for your first week in Israel: 32 words"),
+    "guide-glossary": ("hebrew-glossary", "Hebrew moving and real estate words, explained"),
+    "guide-sal-klita": ("absorption-basket-sal-klita", "Sal klita: the absorption basket for new olim"),
+    "guide-ulpan": ("ulpan-learning-hebrew", "Ulpan in Israel: free Hebrew classes for olim"),
     "guide-bank": ("opening-a-bank-account", "Opening a bank account in Israel as a new oleh"),
-    "guide-passport": ("israeli-passport-for-olim", "Israeli passport for new olim: when you get one, and the Teudat Ma'avar"),
+    "guide-passport": ("israeli-passport-for-olim", "Israeli passport for new olim: when and how"),
     "guide-degree": ("foreign-degree-recognition", "Getting your foreign degree recognised in Israel"),
-    "guide-licensing": ("professional-licence-israel", "Professional licences for olim: doctors, lawyers, engineers and more"),
-    "guide-payslip": ("israeli-payslip-pension", "Reading your Israeli payslip: pension, severance and tax credit points"),
-    "guide-work-rights": ("employee-rights-israel", "Employee rights in Israel in 2026: minimum wage, sick days and recuperation pay"),
-    "guide-students": ("student-authority-olim", "The Student Authority: tuition help for olim studying in Israel"),
-    "guide-car": ("buying-a-car-olim", "Buying or importing a car as an oleh or returning resident"),
-    "guide-rent-assistance": ("rental-assistance-olim", "Rental assistance for olim: when it starts and how it is paid"),
-    "guide-child-allowance": ("child-allowance-olim", "Child allowance from Bituach Leumi for olim families in 2026"),
-    "guide-vaad-bayit": ("vaad-bayit-tenant-payments", "Va'ad bayit and other payments: what a tenant in Israel pays"),
-    "guide-rental-tax": ("rental-income-tax-israel", "Tax on renting out an apartment in Israel in 2026: exempt, 10% or regular"),
-    "guide-new-build": ("buying-new-from-a-developer", "Buying a new apartment from a developer in Israel: the Sale Law guarantees"),
-    "guide-tabu": ("land-registry-extract-nesach-tabu", "Nesach Tabu: checking a property in the Israeli land registry"),
-    "guide-pets": ("bringing-pets-to-israel", "Bringing your dog or cat to Israel: microchip, rabies and the import exemption"),
-    "guide-electricity": ("electricity-supplier-utilities", "Electricity in Israel: switching to a private supplier and setting up utilities"),
-    "guide-safe-room": ("mamad-safe-room-alerts", "Mamad, shelters and alerts: home safety basics in Israel"),
-    "guide-shaban": ("supplementary-health-insurance", "Supplementary health insurance (shaban) in Israel: what it is and the waiting periods"),
-    "guide-betterment-tax": ("betterment-tax-selling-home", "Betterment tax (mas shevach) when you sell a home in Israel, 2026"),
-    "guide-osek": ("osek-patur-murshe-self-employed", "Self-employed in Israel: osek patur or osek murshe in 2026"),
-    "guide-cash": ("bringing-money-to-israel-cash", "Bringing money to Israel: declaring cash at the border"),
-    "guide-us-taxes": ("us-taxes-americans-in-israel", "Americans moving to Israel: US taxes, the 2026 exclusion and FBAR"),
-    "guide-wills": ("wills-inheritance-israel", "Wills and inheritance in Israel: no inheritance tax, and how a will is made"),
-    "guide-renovation": ("renovation-building-permit-israel", "Renovating an apartment in Israel: what needs a building permit"),
-    "guide-mortgage-insurance": ("mortgage-insurance-israel", "Mortgage insurance in Israel: life and structure cover, and your right to choose"),
-    "guide-phone": ("mobile-phone-internet-israel", "Mobile phone and internet in Israel: no exit fees and keeping your number"),
-    "guide-car-insurance": ("car-insurance-israel", "Car insurance in Israel: compulsory, third party and comprehensive"),
-    "guide-transport": ("public-transport-rav-kav", "Public transport in Israel: Rav-Kav, payment apps and discounts"),
-    "guide-emergency": ("emergency-numbers-israel", "Emergency numbers in Israel: police, ambulance, fire and more"),
-    "guide-seniors": ("old-age-benefit-older-olim", "Old-age benefit for older olim: the special benefit from Bituach Leumi"),
-    "guide-daycare": ("daycare-subsidy-olim", "Daycare in Israel: subsidies for babies and toddlers, and olim parents"),
-    "guide-jobs": ("finding-work-olim-employment-help", "Finding work in Israel: free employment help for olim"),
-    "guide-olim-mortgage": ("housing-assistance-olim-buying", "Buying a home as an oleh: state housing assistance for 15 years"),
+    "guide-licensing": ("professional-licence-israel", "Professional licences in Israel for olim"),
+    "guide-payslip": ("israeli-payslip-pension", "Israeli payslip explained: pension and tax"),
+    "guide-work-rights": ("employee-rights-israel", "Employee rights in Israel 2026: wage, sick days"),
+    "guide-students": ("student-authority-olim", "Student Authority: tuition help for olim in Israel"),
+    "guide-car": ("buying-a-car-olim", "Buying a car in Israel with the olim benefit"),
+    "guide-rent-assistance": ("rental-assistance-olim", "Rental assistance for olim in Israel"),
+    "guide-child-allowance": ("child-allowance-olim", "Child allowance in Israel for olim families 2026"),
+    "guide-vaad-bayit": ("vaad-bayit-tenant-payments", "Va'ad bayit in Israel: what tenants pay"),
+    "guide-rental-tax": ("rental-income-tax-israel", "Tax on rental income in Israel 2026: 3 routes"),
+    "guide-new-build": ("buying-new-from-a-developer", "Buying new from a developer in Israel: Sale Law"),
+    "guide-tabu": ("land-registry-extract-nesach-tabu", "Nesach Tabu: checking an Israeli property"),
+    "guide-pets": ("bringing-pets-to-israel", "Bringing a dog or cat to Israel: the rules"),
+    "guide-electricity": ("electricity-supplier-utilities", "Electricity in Israel: choosing a private supplier"),
+    "guide-safe-room": ("mamad-safe-room-alerts", "Mamad and alerts: home safety in Israel"),
+    "guide-shaban": ("supplementary-health-insurance", "Supplementary health insurance in Israel (shaban)"),
+    "guide-betterment-tax": ("betterment-tax-selling-home", "Betterment tax in Israel 2026: selling a home"),
+    "guide-osek": ("osek-patur-murshe-self-employed", "Osek patur or osek murshe in Israel 2026"),
+    "guide-cash": ("bringing-money-to-israel-cash", "Bringing money to Israel: declaring cash"),
+    "guide-us-taxes": ("us-taxes-americans-in-israel", "US taxes for Americans in Israel: 2026 guide"),
+    "guide-wills": ("wills-inheritance-israel", "Wills and inheritance in Israel: the basics"),
+    "guide-renovation": ("renovation-building-permit-israel", "Renovating in Israel: when you need a permit"),
+    "guide-mortgage-insurance": ("mortgage-insurance-israel", "Mortgage insurance in Israel: life and structure"),
+    "guide-phone": ("mobile-phone-internet-israel", "Mobile and internet in Israel: switching freely"),
+    "guide-car-insurance": ("car-insurance-israel", "Car insurance in Israel: the three types"),
+    "guide-transport": ("public-transport-rav-kav", "Public transport in Israel: Rav-Kav and discounts"),
+    "guide-emergency": ("emergency-numbers-israel", "Emergency numbers in Israel"),
+    "guide-seniors": ("old-age-benefit-older-olim", "Old-age benefit for older olim in Israel"),
+    "guide-daycare": ("daycare-subsidy-olim", "Daycare subsidies in Israel for olim parents"),
+    "guide-jobs": ("finding-work-olim-employment-help", "Finding work in Israel: free help for olim"),
+    "guide-olim-mortgage": ("housing-assistance-olim-buying", "Housing assistance for olim buying in Israel"),
 }
 # keys that stay on the homepage app (interactive): link to /#key
 SPA_ONLY = {"home", "contact-form", "plan"}
@@ -234,6 +234,62 @@ def git_date():
         pass
     return dt.date.today().isoformat()
 
+
+# first publication date of each guide (from git history); a new guide falls back to the build date
+PUBLISHED = {
+"guide-first-week": "2026-12-14",
+"guide-schools": "2026-12-14",
+"guide-returning": "2026-12-14",
+"guide-returning-tax": "2026-12-14",
+"guide-renting": "2026-12-14",
+"guide-fair-rental-law": "2026-12-14",
+"guide-buying": "2026-12-14",
+"guide-purchase-tax": "2026-12-14",
+"guide-mortgage": "2026-12-14",
+"guide-taxes-2026": "2026-12-14",
+"guide-arnona": "2026-12-14",
+"guide-health": "2026-12-14",
+"guide-driving": "2026-12-14",
+"guide-shipping": "2026-12-14",
+"guide-aliyah-numbers": "2026-12-14",
+"guide-hebrew": "2026-12-14",
+"guide-glossary": "2026-12-14",
+"guide-sal-klita": "2026-12-19",
+"guide-ulpan": "2026-12-19",
+"guide-bank": "2026-12-19",
+"guide-passport": "2026-12-19",
+"guide-degree": "2026-12-19",
+"guide-licensing": "2026-12-19",
+"guide-payslip": "2026-12-19",
+"guide-work-rights": "2026-12-19",
+"guide-students": "2026-12-19",
+"guide-car": "2026-12-19",
+"guide-rent-assistance": "2026-12-19",
+"guide-child-allowance": "2026-12-19",
+"guide-vaad-bayit": "2026-12-19",
+"guide-rental-tax": "2026-12-19",
+"guide-new-build": "2026-12-19",
+"guide-tabu": "2026-12-19",
+"guide-pets": "2026-12-19",
+"guide-electricity": "2026-12-19",
+"guide-safe-room": "2026-12-19",
+"guide-shaban": "2026-12-19",
+"guide-betterment-tax": "2026-12-20",
+"guide-osek": "2026-12-20",
+"guide-cash": "2026-12-20",
+"guide-us-taxes": "2026-12-20",
+"guide-wills": "2026-12-20",
+"guide-renovation": "2026-12-20",
+"guide-mortgage-insurance": "2026-12-20",
+"guide-phone": "2026-12-20",
+"guide-car-insurance": "2026-12-20",
+"guide-transport": "2026-12-20",
+"guide-emergency": "2026-12-20",
+"guide-seniors": "2026-12-20",
+"guide-daycare": "2026-12-20",
+"guide-jobs": "2026-12-20",
+"guide-olim-mortgage": "2026-12-20"
+}
 
 # ------------------------------------------------------------- read source --
 SRC = read("index.html")
@@ -572,13 +628,13 @@ def page_title_desc(key, lang):
         h1 = lang_text(post.h1, lang)
         lede = lang_text(post.select_one(".lede"), lang)
         if len(lede) < 110:
-            # add the guide's first paragraph or list item, word for word
+            # add the guide's opening paragraphs or list items, word for word, in whole sentences
             body = post.select_one(".body." + lang)
-            first = None
+            more = []
             if body is not None:
-                first = body.find("p") or body.find("li")
-            if first is not None:
-                lede = lede + " " + lang_text(first, lang)
+                for el in body.find_all(["p", "li"])[:4]:
+                    more.append(lang_text(el, lang))
+            lede = sent_desc(lede + " " + " ".join(more))
         t = GUIDES[key][1] if (lang == "en" and GUIDES[key][1]) else h1
         return t, lede, h1
     path, t_en, d_en = PAGES[key]
@@ -602,6 +658,32 @@ def clip(s, n=158):
         return s
     cut = s[:n].rsplit(" ", 1)[0].rstrip(",;:.")
     return cut + "…"
+
+def guide_dates(key):
+    """(published, modified) for a guide: modified is the 'Checked on' date on the guide, if later."""
+    pub = PUBLISHED.get(key, LASTMOD)
+    mod = pub
+    chk = POSTS[key].select_one(".chk")
+    m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", chk.get_text() if chk else "")
+    if m:
+        mod = max(pub, "%s-%s-%s" % (m.group(3), m.group(2), m.group(1)))
+    return pub, mod
+
+
+def sent_desc(text, n=158):
+    """Whole sentences that fit in n characters; no ellipsis."""
+    text = " ".join(text.split())
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    out = ""
+    for p in parts:
+        cand = (out + " " + p).strip()
+        if len(cand) > n:
+            if len(out) >= 110:
+                break
+            continue  # skip a sentence that doesn't fit, try the next whole one
+        out = cand
+    return out or clip(text, n)
+
 
 
 def org_node():
@@ -649,7 +731,7 @@ def jsonld(key, lang, title, desc, h1, main):
     page_type = {"contact": "ContactPage", "about": "AboutPage", "guides": "CollectionPage"}.get(key, "WebPage")
     page = {"@type": page_type, "@id": url + "#webpage", "url": url, "name": title, "description": desc,
             "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}, "breadcrumb": {"@id": url + "#breadcrumb"},
-            "about": {"@id": SITE + "/#org"}, "dateModified": LASTMOD}
+            "about": {"@id": SITE + "/#org"}, "dateModified": guide_dates(key)[1] if key in GUIDES else LASTMOD}
     graph = [org_node(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": BRAND,
                           "inLanguage": ["en", "he"], "publisher": {"@id": SITE + "/#org"}}, page, bc]
     if key in GUIDES:
@@ -657,7 +739,8 @@ def jsonld(key, lang, title, desc, h1, main):
         graph.append({"@type": "Article", "@id": url + "#article", "headline": h1[:110], "description": desc,
                       "inLanguage": lang, "url": url, "mainEntityOfPage": {"@id": url + "#webpage"},
                       "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
-                      "dateModified": LASTMOD, "image": SITE + "/img/telaviv.jpg",
+                      "datePublished": guide_dates(key)[0], "dateModified": guide_dates(key)[1],
+                      "image": SITE + "/img/og.jpg",
                       "articleSection": CATS[POSTS[key]["data-cat"]][0 if lang == "en" else 1]})
     if key == "about":
         page["mainEntity"] = {"@id": SITE + "/#asaf"}
@@ -743,10 +826,10 @@ def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", r
 <meta property="og:site_name" content="NestIsrael">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
-{ogurl}<meta property="og:image" content="{site}/img/telaviv.jpg">
+{ogurl}<meta property="og:image" content="{site}/img/og.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1500">
-<meta property="og:image:alt" content="Illustration: a white Bauhaus building in Tel Aviv with Israeli flags on the roof and on a balcony">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NestIsrael, relocation concierge and guides for moving to Israel, beside an illustration of a white Bauhaus building in Tel Aviv">
 <meta property="og:locale" content="{loc}">
 <meta property="og:locale:alternate" content="{loc2}">
 <meta name="twitter:card" content="summary_large_image">
@@ -889,7 +972,8 @@ def build():
     for key, lang in urls:
         alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (h, SITE, p_for(key, l))
                        for h, l in (("en", "en"), ("he", "he"), ("x-default", "en")))
-        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE, p_for(key, lang), LASTMOD, alts))
+        lm = guide_dates(key)[1] if key in GUIDES else LASTMOD
+        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE, p_for(key, lang), lm, alts))
     priv = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "privacy.html"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip() or LASTMOD
     sm.append("<url><loc>%s/privacy.html</loc><lastmod>%s</lastmod></url>" % (SITE, priv))
