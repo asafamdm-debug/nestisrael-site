@@ -440,6 +440,7 @@ a,button,summary,label{touch-action:manipulation}
 .trk.dim .btn:hover{background:var(--tint)}
 .faq{margin-top:88px;max-width:820px}
 .faq h2{margin-bottom:16px}
+.post .faq{margin-top:56px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:500;cursor:pointer;list-style:none}

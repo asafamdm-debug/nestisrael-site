@@ -745,7 +745,7 @@ def jsonld(key, lang, title, desc, h1, main):
     if key == "about":
         page["mainEntity"] = {"@id": SITE + "/#asaf"}
         graph.append(person_node())
-    if key == "packages":
+    if key == "packages" or key in GUIDES:
         f = faq_node(main, lang, url)
         if f:
             graph.append(f)
