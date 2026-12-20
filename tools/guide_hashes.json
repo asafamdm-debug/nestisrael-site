@@ -1,0 +1,210 @@
+{
+ "guide-aliyah-numbers": {
+  "modified": "2026-12-20",
+  "sha1": "04d3d9e69edf8b3325c8a5f074c86e25cd5d7ab3"
+ },
+ "guide-arnona": {
+  "modified": "2026-12-20",
+  "sha1": "4cf5d5040b643ce40cdf4fd062ae888df9aec382"
+ },
+ "guide-bank": {
+  "modified": "2026-12-20",
+  "sha1": "16d1bc6d97583afa8ee5df137d55e3438c5a9871"
+ },
+ "guide-betterment-tax": {
+  "modified": "2026-12-20",
+  "sha1": "3e99af4fee410b8fad4abf588d26c400376480fb"
+ },
+ "guide-buying": {
+  "modified": "2026-12-20",
+  "sha1": "5d4065edc7b9d694ef8cbbdeb634e00d539e38b0"
+ },
+ "guide-car": {
+  "modified": "2026-12-20",
+  "sha1": "2df0b0aef36bfb943d5591643db5e55bc9d6d196"
+ },
+ "guide-car-insurance": {
+  "modified": "2026-12-20",
+  "sha1": "c6a2bc530b9d82680b9d7bcf924dc7ab7d4540ae"
+ },
+ "guide-cash": {
+  "modified": "2026-12-20",
+  "sha1": "315d12a603e375dc3614cb8df2ce5e6882bd5644"
+ },
+ "guide-child-allowance": {
+  "modified": "2026-12-20",
+  "sha1": "3d820253d26ec3ac853564de59e7e8d436e9d1ff"
+ },
+ "guide-daycare": {
+  "modified": "2026-12-20",
+  "sha1": "8ddd896e6f389daca9c24eb321a7968b66e96385"
+ },
+ "guide-degree": {
+  "modified": "2026-12-20",
+  "sha1": "7ac44daa04fc3e69b7739e066932274cc1780c1d"
+ },
+ "guide-driving": {
+  "modified": "2026-12-20",
+  "sha1": "8775f422d3ab9ba2044a50956e1a3c15daa5639f"
+ },
+ "guide-electricity": {
+  "modified": "2026-12-20",
+  "sha1": "0ef2e5dde0e0dd879c9205d4be3cc6eb3b95eac2"
+ },
+ "guide-emergency": {
+  "modified": "2026-12-20",
+  "sha1": "1c46585a3b52dd9e7b718e9a927bb5c22eed9418"
+ },
+ "guide-fair-rental-law": {
+  "modified": "2026-12-20",
+  "sha1": "467951b1a032eb69710d465585a4217b8d56ff33"
+ },
+ "guide-first-week": {
+  "modified": "2026-12-20",
+  "sha1": "91eda2c8c66cb9d92237be8423b7ed6c121b7507"
+ },
+ "guide-glossary": {
+  "modified": "2026-12-14",
+  "sha1": "d8dee9202ec2b00659ab673e22a498f1e51e0b54"
+ },
+ "guide-health": {
+  "modified": "2026-12-20",
+  "sha1": "ad478b1a1b6c746e21f663f5b556f0079f4b1893"
+ },
+ "guide-hebrew": {
+  "modified": "2026-12-14",
+  "sha1": "37f5baa08a0999820ccb23d00a0b4cc5e47373f1"
+ },
+ "guide-jobs": {
+  "modified": "2026-12-20",
+  "sha1": "0cff4a6ece9b5d6b17e5fb067389b6ffa18d4830"
+ },
+ "guide-licensing": {
+  "modified": "2026-12-20",
+  "sha1": "280f44edbcfaff574ceb3c6d33a2a2d1da90ea8b"
+ },
+ "guide-mortgage": {
+  "modified": "2026-12-20",
+  "sha1": "6ddff6a082714061bc498e3bc762596376edd528"
+ },
+ "guide-mortgage-insurance": {
+  "modified": "2026-12-20",
+  "sha1": "cf4986206fc93638e0bdccab3339769156771d1c"
+ },
+ "guide-new-build": {
+  "modified": "2026-12-20",
+  "sha1": "4d55b8b848dcf109c024bb26f0130d265cce9c92"
+ },
+ "guide-olim-mortgage": {
+  "modified": "2026-12-20",
+  "sha1": "d755479d0a6e92b1ef27a0326b24369a6130f9fa"
+ },
+ "guide-osek": {
+  "modified": "2026-12-20",
+  "sha1": "3a37c891666caf1c208c4769407b80313041e121"
+ },
+ "guide-passport": {
+  "modified": "2026-12-20",
+  "sha1": "141bcd3200d5d8646bce976a6ded351797182219"
+ },
+ "guide-payslip": {
+  "modified": "2026-12-20",
+  "sha1": "e429cb4e8917ab9551907c135310534065e7e609"
+ },
+ "guide-pets": {
+  "modified": "2026-12-20",
+  "sha1": "944665fd28bf394d4092173ca8c1c297e1cf4e57"
+ },
+ "guide-phone": {
+  "modified": "2026-12-20",
+  "sha1": "2c042a0c0fcbd0b5d3d806c4f6448a9c9d0b5cee"
+ },
+ "guide-purchase-tax": {
+  "modified": "2026-12-20",
+  "sha1": "4d83bc826e65020b6761d7698c2109649b108f6a"
+ },
+ "guide-renovation": {
+  "modified": "2026-12-20",
+  "sha1": "0ac99eed5d3b0f43c056eaa53e65af99d3dac398"
+ },
+ "guide-rent-assistance": {
+  "modified": "2026-12-20",
+  "sha1": "00c759a15e463d2ef7ab6f1c33820c8ef9d8d2ef"
+ },
+ "guide-rental-tax": {
+  "modified": "2026-12-20",
+  "sha1": "6110b9eb618185f65efc3314b19b741cd07a48b6"
+ },
+ "guide-renting": {
+  "modified": "2026-12-20",
+  "sha1": "429f5ee40a23456167d5e7bbbded8f4ca688eef0"
+ },
+ "guide-returning": {
+  "modified": "2026-12-20",
+  "sha1": "ce2ed52e9bbe223c7498bcf15c5cbacf4e706675"
+ },
+ "guide-returning-tax": {
+  "modified": "2026-12-20",
+  "sha1": "57ded3cec6ab1809942e3dc6a3ffedd416f3f3f9"
+ },
+ "guide-safe-room": {
+  "modified": "2026-12-20",
+  "sha1": "a08dd1970c9478cb4ee159f1078197a83b3b062f"
+ },
+ "guide-sal-klita": {
+  "modified": "2026-12-20",
+  "sha1": "c75dbe3bf3465df94186d27740f902cb3fafea07"
+ },
+ "guide-schools": {
+  "modified": "2026-12-20",
+  "sha1": "6b34cff1ef80fb582dfb5b7a58b03b8240626b4e"
+ },
+ "guide-seniors": {
+  "modified": "2026-12-20",
+  "sha1": "8ed303db1dcdd6efc593d391b7ef015e21df444a"
+ },
+ "guide-shaban": {
+  "modified": "2026-12-20",
+  "sha1": "f8cc512ea8f57a95106c0586b7837bfa0df90f40"
+ },
+ "guide-shipping": {
+  "modified": "2026-12-20",
+  "sha1": "7c6dc0703a647beb039a377bc0cb6e55b34077fc"
+ },
+ "guide-students": {
+  "modified": "2026-12-20",
+  "sha1": "3483eca4fce71f6e58cd02777a3d8c3dab313147"
+ },
+ "guide-tabu": {
+  "modified": "2026-12-20",
+  "sha1": "9912fab33dde11ac82cf1aeb92b8e4ea0923749b"
+ },
+ "guide-taxes-2026": {
+  "modified": "2026-12-20",
+  "sha1": "4066dc47d8bbbf03b66868706ea7e99c2a75ed10"
+ },
+ "guide-transport": {
+  "modified": "2026-12-20",
+  "sha1": "edba1af4dbc473c8ac96cc6e0d8025a18c1b97ca"
+ },
+ "guide-ulpan": {
+  "modified": "2026-12-20",
+  "sha1": "25a8f85fec9857f815e74ea568cd97097ce5ecae"
+ },
+ "guide-us-taxes": {
+  "modified": "2026-12-20",
+  "sha1": "5a8fa9cc3e10b652fd463f2c7fa5ca987133a9e0"
+ },
+ "guide-vaad-bayit": {
+  "modified": "2026-12-20",
+  "sha1": "d6c61096f68ae371c9604f4fa49b9b861e691559"
+ },
+ "guide-wills": {
+  "modified": "2026-12-20",
+  "sha1": "cbc8a56cc28ca62aa12ee7fae36f90e32101eb03"
+ },
+ "guide-work-rights": {
+  "modified": "2026-12-20",
+  "sha1": "9ae080348d08f5500d029f702ca17672c808c6d5"
+ }
+}

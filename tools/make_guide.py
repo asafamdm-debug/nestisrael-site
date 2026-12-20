@@ -1,7 +1,7 @@
 """Build the NestIsrael olim guide PDFs (EN + HE) from the site's own content.
 
 Usage: python3 make_guide.py <site_dir> <out_dir>
-Every chapter is taken from index.html, so the guide always matches the site.
+Every chapter is taken from src/index.html, so the guide always matches the site.
 """
 import copy, io, os, re, sys, html
 from pathlib import Path
@@ -19,10 +19,10 @@ HERE = Path(__file__).resolve().parent
 FONTS = HERE / "guide-fonts"
 DOMAIN = "https://nestisrael.com"
 
-src = (SITE / "index.html").read_text()
+src = (SITE / "src" / "index.html").read_text()
 soup = BeautifulSoup(src, "html.parser")
 bp = (SITE / "tools/build_pages.py").read_text()
-GUIDE_SLUG = dict(re.findall(r'"(guide-[\w-]+)": \("([\w-]+)"', bp))
+GUIDE_SLUG = dict(re.findall(r"'(guide-[\w-]+)': dict\(slug='([\w-]+)'", bp))
 VIEW_SLUG = {"how": "how-it-works", "packages": "packages", "taxes": "tax-benefits",
              "returning": "returning-residents", "yourhome": "your-home", "contact": "contact",
              "guides": "guides", "about": "about", "home": ""}

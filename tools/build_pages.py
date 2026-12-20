@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
-"""Build crawlable static pages for nestisrael.com FROM index.html.
+"""Build crawlable static pages for nestisrael.com FROM src/index.html.
 
-index.html is a single-page app: every view and guide lives in one file and is
-shown by hash (#packages, #guide-health ...). Search engines ignore hash
-fragments, so this script turns each view and guide into its own real URL,
-in English and in Hebrew, with the text in the HTML (no JavaScript needed).
+src/index.html is the editable source: a single-page app where every view and
+guide lives in one file and is shown by hash (#packages, #guide-health ...).
+Search engines ignore hash fragments, so this script turns each view and guide
+into its own real URL, in English and in Hebrew, with the text in the HTML (no
+JavaScript needed).
 
-Run from the repo root after any copy edit to index.html:
+Run from the repo root after any copy edit to src/index.html:
 
     python3 tools/build_pages.py
 
 It (re)writes:
   - one folder per page, e.g. guides/health-fund-bituach-leumi/index.html,
-    and the Hebrew version under he/ (he/guides/.../index.html)
+    and the Hebrew version under he/ (he/guides/.../index.html), plus the
+    Hebrew home page he/index.html and the editorial page about/editorial/
+  - index.html: the public homepage, i.e. the app from src/index.html without
+    the guide texts (each guide keeps its title and summary; the app loads the
+    text from the guide's own page when it needs it)
   - assets/site.css (the homepage's CSS in one cacheable file)
-  - sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html
-  - two small, marked blocks inside index.html (the path map script and the
-    links that point to the static pages), so the homepage links to real URLs
-    while it keeps routing by hash exactly as before.
+  - sitemap.xml, robots.txt, llms.txt, llms-full.txt, llms-full-he.txt, 404.html
+  - tools/guide_hashes.json (content hash per guide, so dateModified moves
+    whenever a guide's text changes)
+  - two small, marked blocks inside src/index.html (the path map script and the
+    links that point to the static pages), so the homepage links to real URLs.
 
-Only text that already exists in index.html is used for page content.
-Page titles and meta descriptions are set in PAGES / GUIDES below.
+Only text that already exists in src/index.html is used for page content,
+except the editorial page and the hub texts defined below.
+Page titles and meta descriptions are set in PAGES / HE_TITLES / GUIDES below.
 """
 import ast
 import datetime as dt
@@ -36,9 +43,19 @@ from copy import copy
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_PATH = "src/index.html"   # the editable source (the public index.html is generated from it)
 SITE = "https://nestisrael.com"
 BRAND = "NestIsrael"
 PHONE = "+972545881225"
+TODAY = dt.date.today().isoformat()
+
+# One definition of NestIsrael, used in the Organization schema, llms.txt and the footer/about text.
+ORG_DESC_EN = ("Relocation concierge for olim (new immigrants), returning residents and people moving to Israel "
+               "for work, based in Tel Aviv-Yafo and serving all of Israel. One case manager runs the move; "
+               "renting and buying a home in Israel, through a licensed real-estate broker, is a specialty.")
+ORG_DESC_HE = ("שירות קונסיירז׳ למעבר לישראל לעולים חדשים, לתושבים חוזרים ולמי שעובר לארץ בשביל עבודה. "
+               "משרד אחד בתל אביב-יפו שעובד בכל הארץ. מנהל תיק אחד מוביל את המעבר, ושכירות או קנייה של דירה "
+               "דרך מתווך נדל״ן מורשה היא אחת ההתמחויות.")
 
 # ---------------------------------------------------------------- page map --
 # key -> (path, English <title>, English meta description or None = from site)
@@ -54,9 +71,12 @@ PAGES = {
             "How our relocation concierge for moving to Israel works", None),
     "about": ("/about/",
               "About NestIsrael and founder Asaf Mimon, licensed real-estate broker",
-              "NestIsrael is a relocation concierge in Tel Aviv for olim, returning "
-              "residents and people moving to Israel for work, led by Asaf Mimon, "
-              "a licensed real-estate broker in Israel."),
+              "NestIsrael is a relocation concierge for olim, returning residents and people moving to Israel "
+              "for work, based in Tel Aviv-Yafo and serving all of Israel, led by a licensed broker."),
+    "editorial": ("/about/editorial/",
+                  "How we write and check our guides",
+                  "Where the facts in NestIsrael's guides come from, how every amount and date is checked "
+                  "and dated, how often guides are re-checked, and how to report a mistake."),
     "returning": ("/returning-residents/",
                   "Moving back to Israel: help for returning residents", None),
     "guides": ("/guides/",
@@ -64,84 +84,413 @@ PAGES = {
     "contact": ("/contact/",
                 "Book a free 20-minute intro call", None),
 }
-# Hebrew <title> for the view pages (guides use their Hebrew H1)
+# Hebrew <title> for the view pages (guides: GUIDES[...]["title_he"])
 HE_TITLES = {
     "packages": "חבילות ליווי למעבר לישראל: מסלול סולו ומסלול משפחות",
     "yourhome": "שכירות וקניית דירה בישראל עם מתווך נדל״ן מורשה",
     "taxes": "הטבות מס לעולים חדשים ולתושבים חוזרים ב-2026",
     "how": "איך עובד שירות הקונסיירז׳ למעבר לישראל",
     "about": "על NestIsrael ועל המייסד אסף מימון, מתווך נדל״ן מורשה",
+    "editorial": "איך אנחנו כותבים ובודקים את המדריכים",
     "returning": "חוזרים לישראל אחרי שנים בחו״ל: ליווי לתושבים חוזרים",
     "guides": "מדריכים למעבר לישראל: שכירות, קנייה, מסים והשבוע הראשון",
     "contact": "קבעו שיחת היכרות חינם של 20 דקות",
 }
-# guide id -> (slug, English <title> or None = the guide's H1)
-GUIDES = {
-    "guide-first-week": ("first-week-in-israel", None),
-    "guide-schools": ("schools-for-olim", "Schools in Israel for olim: registering your kids"),
-    "guide-returning": ("returning-residents", None),
-    "guide-returning-tax": ("returning-residents-tax", "Tax for returning residents to Israel in 2026"),
-    "guide-renting": ("renting-an-apartment-in-israel", None),
-    "guide-fair-rental-law": ("fair-rental-law", "Israel's Fair Rental Law: 6 rules for tenants"),
-    "guide-buying": ("buying-a-home-in-israel", None),
-    "guide-purchase-tax": ("purchase-tax", "Purchase tax in Israel in 2026, and the olim benefit"),
-    "guide-mortgage": ("mortgage-for-olim", "Mortgages in Israel for olim and foreign residents"),
-    "guide-taxes-2026": ("olim-taxes-2026", "Olim tax benefits in Israel 2026: what changed"),
-    "guide-arnona": ("arnona-discount-olim", None),
-    "guide-health": ("health-fund-bituach-leumi", "Health funds and Bituach Leumi for new olim"),
-    "guide-driving": ("driving-licence-conversion", "Converting your foreign driver's licence in Israel"),
-    "guide-shipping": ("shipping-belongings-customs", "Shipping belongings to Israel: olim customs rules"),
-    "guide-aliyah-numbers": ("aliyah-statistics", None),
-    "guide-hebrew": ("hebrew-first-week", "Hebrew for your first week in Israel: 32 words"),
-    "guide-glossary": ("hebrew-glossary", "Hebrew moving and real estate words, explained"),
-    "guide-sal-klita": ("absorption-basket-sal-klita", "Sal klita: the absorption basket for new olim"),
-    "guide-ulpan": ("ulpan-learning-hebrew", "Ulpan in Israel: free Hebrew classes for olim"),
-    "guide-bank": ("opening-a-bank-account", "Opening a bank account in Israel as a new oleh"),
-    "guide-passport": ("israeli-passport-for-olim", "Israeli passport for new olim: when and how"),
-    "guide-degree": ("foreign-degree-recognition", "Getting your foreign degree recognised in Israel"),
-    "guide-licensing": ("professional-licence-israel", "Professional licences in Israel for olim"),
-    "guide-payslip": ("israeli-payslip-pension", "Israeli payslip explained: pension and tax"),
-    "guide-work-rights": ("employee-rights-israel", "Employee rights in Israel 2026: wage, sick days"),
-    "guide-students": ("student-authority-olim", "Student Authority: tuition help for olim in Israel"),
-    "guide-car": ("buying-a-car-olim", "Buying a car in Israel with the olim benefit"),
-    "guide-rent-assistance": ("rental-assistance-olim", "Rental assistance for olim in Israel"),
-    "guide-child-allowance": ("child-allowance-olim", "Child allowance in Israel for olim families 2026"),
-    "guide-vaad-bayit": ("vaad-bayit-tenant-payments", "Va'ad bayit in Israel: what tenants pay"),
-    "guide-rental-tax": ("rental-income-tax-israel", "Tax on rental income in Israel 2026: 3 routes"),
-    "guide-new-build": ("buying-new-from-a-developer", "Buying new from a developer in Israel: Sale Law"),
-    "guide-tabu": ("land-registry-extract-nesach-tabu", "Nesach Tabu: checking an Israeli property"),
-    "guide-pets": ("bringing-pets-to-israel", "Bringing a dog or cat to Israel: the rules"),
-    "guide-electricity": ("electricity-supplier-utilities", "Electricity in Israel: choosing a private supplier"),
-    "guide-safe-room": ("mamad-safe-room-alerts", "Mamad and alerts: home safety in Israel"),
-    "guide-shaban": ("supplementary-health-insurance", "Supplementary health insurance in Israel (shaban)"),
-    "guide-betterment-tax": ("betterment-tax-selling-home", "Betterment tax in Israel 2026: selling a home"),
-    "guide-osek": ("osek-patur-murshe-self-employed", "Osek patur or osek murshe in Israel 2026"),
-    "guide-cash": ("bringing-money-to-israel-cash", "Bringing money to Israel: declaring cash"),
-    "guide-us-taxes": ("us-taxes-americans-in-israel", "US taxes for Americans in Israel: 2026 guide"),
-    "guide-wills": ("wills-inheritance-israel", "Wills and inheritance in Israel: the basics"),
-    "guide-renovation": ("renovation-building-permit-israel", "Renovating in Israel: when you need a permit"),
-    "guide-mortgage-insurance": ("mortgage-insurance-israel", "Mortgage insurance in Israel: life and structure"),
-    "guide-phone": ("mobile-phone-internet-israel", "Mobile and internet in Israel: switching freely"),
-    "guide-car-insurance": ("car-insurance-israel", "Car insurance in Israel: the three types"),
-    "guide-transport": ("public-transport-rav-kav", "Public transport in Israel: Rav-Kav and discounts"),
-    "guide-emergency": ("emergency-numbers-israel", "Emergency numbers in Israel"),
-    "guide-seniors": ("old-age-benefit-older-olim", "Old-age benefit for older olim in Israel"),
-    "guide-daycare": ("daycare-subsidy-olim", "Daycare subsidies in Israel for olim parents"),
-    "guide-jobs": ("finding-work-olim-employment-help", "Finding work in Israel: free help for olim"),
-    "guide-olim-mortgage": ("housing-assistance-olim-buying", "Housing assistance for olim buying in Israel"),
+HE_DESCS = {
+    "contact": "שיחת היכרות חינם של 20 דקות, בעברית או באנגלית, כדי לבדוק איזה מסלול ליווי מתאים לכם, אם בכלל. "
+               "אפשר גם להתקשר או לכתוב לנו בוואטסאפ.",
+    "taxes": "מה מגיע ב-2026 לעולים חדשים, לתושבים חוזרים ולתושבים חוזרים ותיקים: פטורים ממס הכנסה, נקודות זיכוי, "
+             "מס רכישה, ארנונה ומכס.",
+    "yourhome": "ההתמחות שלנו: שכירות או קנייה של דירה בישראל. בדיקת שוק, עסקאות אחרונות, בתי ספר ושכונות, ואז "
+                "מתווך מורשה שמנהל בשבילכם את המשא ומתן.",
+    "editorial": "מאיפה מגיע המידע במדריכים של NestIsrael, איך בודקים כל סכום ותאריך, כל כמה זמן המדריכים "
+                 "נבדקים מחדש, ואיך מדווחים לנו על טעות.",
 }
+# The Hebrew home page (/he/). The English home page (/) is the app itself.
+HOME_HE = ("NestIsrael: ליווי במעבר לישראל לעולים ולתושבים חוזרים",
+           "שירות קונסיירז׳ למעבר לישראל לעולים, לתושבים חוזרים ולמי שעובר לארץ בשביל עבודה. מנהל תיק אחד "
+           "לכל המעבר, ודירה דרך מתווך נדל״ן מורשה. בעברית ובאנגלית.")
+
+# guide id -> slug (URL), <title> (EN/HE, without " | NestIsrael") and meta description (EN/HE).
+# Hand-written: titles up to ~60 characters, descriptions 110-158 characters (checked below).
+GUIDES = {
+    'guide-first-week': dict(slug='first-week-in-israel',
+        title_en='Aliyah checklist: your first week in Israel',
+        title_he='השבוע הראשון אחרי העלייה: רשימת משימות לעולים',
+        desc_en='What to do after you land: Teudat Oleh and temporary ID, bank account, health fund (kupat cholim), Israeli phone number and the arnona discount, in order.',
+        desc_he='מה עושים אחרי הנחיתה: תעודת עולה ות״ז זמנית, חשבון בנק, קופת חולים, מספר טלפון ישראלי והנחה בארנונה, לפי הסדר הנכון.'),
+    'guide-schools': dict(slug='schools-for-olim',
+        title_en='School and kindergarten registration in Israel for olim',
+        title_he='רישום לגן ולבית ספר לילדים עולים: מועדים ומסמכים',
+        desc_en='Your address decides the school. When registration opens, what to bring, registering mid-year, and Hebrew help and bagrut support for olim children.',
+        desc_he='הכתובת קובעת את בית הספר. מתי נפתח הרישום, מה מביאים, איך נרשמים באמצע השנה, ואיזו עזרה יש בעברית ובבגרות לילדים עולים.'),
+    'guide-returning': dict(slug='returning-residents',
+        title_en='Returning residents to Israel: benefits and first steps',
+        title_he='תושב חוזר: הזכויות, ההטבות ומה עושים לפני החזרה',
+        desc_en='Who counts as a returning resident, what to file before you fly, the health waiting period and the 2026 fee that cancels it, and the 9-month customs window.',
+        desc_he='מי נחשב תושב חוזר, מה מגישים עוד מחו״ל, תקופת ההמתנה בקופת חולים והתשלום שמבטל אותה ב-2026, וחלון של 9 חודשים למכס.'),
+    'guide-returning-tax': dict(slug='returning-residents-tax',
+        title_en='Returning resident tax benefits in Israel 2026',
+        title_he='תושב חוזר ותיק: הטבות המס ב-2026 לפי שנים בחו״ל',
+        desc_en='Under 6, 6–10 or 10+ years abroad: what each group gets, the 2026 reporting change and the new exemption on Israeli salary for veteran returning residents.',
+        desc_he='פחות משש שנים, שש עד עשר או עשר ומעלה בחו״ל: מה מגיע לכל קבוצה, חובת הדיווח מ-2026 והפטור החדש על משכורת בישראל.'),
+    'guide-renting': dict(slug='renting-an-apartment-in-israel',
+        title_en='Renting an apartment in Israel as a new oleh',
+        title_he='שכירת דירה בישראל לעולים חדשים: חוזה, מתווך וערבויות',
+        desc_en='How renting works in Israel: one-year leases, the broker fee (only with a signed order), what tenants pay on top of rent, and signing before you land.',
+        desc_he='איך שוכרים דירה בישראל: חוזה לשנה, דמי תיווך רק עם הזמנה חתומה, מה השוכר משלם מעבר לשכר הדירה, ואיך חותמים עוד מחו״ל.'),
+    'guide-fair-rental-law': dict(slug='fair-rental-law',
+        title_en="Israel's Fair Rental Law: tenant rights and deposits",
+        title_he='חוק שכירות הוגנת: זכויות השוכר, ערבויות ותיקונים',
+        desc_en="Guarantees capped at three months' rent, the deposit back within 60 days, defects fixed within 30 days (3 if urgent). The rights a lease can't take away.",
+        desc_he='ערבות עד שלושה חודשי שכירות, החזר תוך 60 יום, תיקון ליקוי תוך 30 יום (3 ימים בדחוף). הזכויות ששום חוזה לא יכול לבטל.'),
+    'guide-buying': dict(slug='buying-a-home-in-israel',
+        title_en='Buying property in Israel as an oleh: step by step',
+        title_he='קניית דירה בישראל לעולים: שלב אחרי שלב',
+        desc_en='From mortgage approval to keys: lawyer and tabu checks, the warning note, olim purchase tax, and every cost on top of the price. Updated for 2026.',
+        desc_he='מאישור עקרוני למשכנתא ועד המפתח: עורך דין, נסח טאבו, הערת אזהרה, מס רכישה לעולים וכל העלויות שמעבר למחיר. מעודכן ל-2026.'),
+    'guide-purchase-tax': dict(slug='purchase-tax',
+        title_en='Purchase tax in Israel 2026: brackets and the olim benefit',
+        title_he='מס רכישה לעולים 2026: המדרגות וההקלה לעולים חדשים',
+        desc_en='2026 brackets: a single home is exempt up to ₪1,978,745. Olim pay 0.5% up to ₪6,055,070, from a year before aliyah to seven after. Worked examples.',
+        desc_he='מדרגות 2026: דירה יחידה פטורה עד 1,978,745 ₪. עולים משלמים 0.5% עד 6,055,070 ₪, משנה לפני העלייה ועד שבע שנים אחריה. דוגמאות ומועדים.'),
+    'guide-mortgage': dict(slug='mortgage-for-olim',
+        title_en='Mortgage in Israel for olim and foreign residents',
+        title_he='משכנתא לעולים חדשים ולתושבי חוץ: כמה הבנק מלווה',
+        desc_en="Banks lend up to 75% for an oleh's only home and 50% for foreign residents. Repayment limits, the one-third fixed-rate rule and the approval in principle.",
+        desc_he='בנק מלווה עד 75% לעולה שקונה דירה יחידה ו-50% לתושב חוץ. תקרת ההחזר, הכלל של שליש בריבית קבועה, ואישור עקרוני לפני שחותמים.'),
+    'guide-taxes-2026': dict(slug='olim-taxes-2026',
+        title_en='Olim tax benefits 2026: the 10-year exemption, what changed',
+        title_he='הטבות מס לעולים חדשים ב-2026: הפטור ל-10 שנים ומה השתנה',
+        desc_en='Foreign income is still exempt for ten years. What changed: reporting from 1 January 2026, a new exemption on Israeli salary, and olim credit points.',
+        desc_he='הכנסות מחו״ל עדיין פטורות לעשר שנים. מה השתנה: חובת דיווח מ-1 בינואר 2026, פטור חדש על משכורת בישראל ונקודות זיכוי לעולים.'),
+    'guide-arnona': dict(slug='arnona-discount-olim',
+        title_en='Arnona discount for olim: up to 90% off for 12 months',
+        title_he='הנחה בארנונה לעולים חדשים: עד 90% ל-12 חודשים',
+        desc_en='New olim can get up to 90% off arnona on up to 100 sqm for 12 months within their first 24. Who qualifies, how to apply, and how to appeal a wrong bill.',
+        desc_he='עולים חדשים יכולים לקבל עד 90% הנחה בארנונה על עד 100 מ״ר, ל-12 חודשים מתוך 24 הראשונים. מי זכאי, איך מגישים ואיך מערערים על חשבון.'),
+    'guide-health': dict(slug='health-fund-bituach-leumi',
+        title_en='Kupat cholim and Bituach Leumi for new olim (2026)',
+        title_he='קופת חולים וביטוח לאומי לעולים חדשים: מה חינם ומה משלמים',
+        desc_en='Choose one of four health funds: Clalit, Maccabi, Meuhedet or Leumit. Olim with no income are exempt at first; after that the 2026 bill is ₪266 a month.',
+        desc_he='בוחרים אחת מארבע קופות החולים. עולים בלי הכנסה פטורים בהתחלה, ואחר כך החיוב ב-2026 הוא 266 ₪ בחודש. מתי נרשמים ומה משלמים.'),
+    'guide-driving': dict(slug='driving-licence-conversion',
+        title_en="Converting a foreign driver's license in Israel (2026)",
+        title_he='המרת רישיון נהיגה זר לישראלי: טסט, מועדים ומסמכים',
+        desc_en='Drive on your foreign license for one year and convert within five. When you can skip the driving test, the steps, the documents and the 2026 cost.',
+        desc_he='נוהגים ברישיון הזר שנה אחת וממירים תוך חמש שנים. מתי פטורים מטסט, איך ממירים, אילו מסמכים צריך ומה העלות ב-2026.'),
+    'guide-shipping': dict(slug='shipping-belongings-customs',
+        title_en='Shipping your lift to Israel: customs benefits for olim',
+        title_he='פטור ממכס לעולים: העברת תכולת הבית לישראל',
+        desc_en="Olim can bring household goods tax-free in up to three shipments within three years. What's covered, what customs asks for, and timing your container.",
+        desc_he='עולים מביאים תכולת בית בלי מסים, בעד שלושה משלוחים ותוך שלוש שנים. מה כלול, מה המכס מבקש ואיך מתזמנים את הקונטיינר.'),
+    'guide-aliyah-numbers': dict(slug='aliyah-statistics',
+        title_en='Aliyah statistics 2025: how many olim came and from where',
+        title_he='נתוני העלייה 2025: כמה עלו ומאיפה',
+        desc_en='22,522 olim in 2025, about 10,000 fewer than in 2024, but Western olim rose from 21% to 38%. Numbers by year, country and age, and where olim settle.',
+        desc_he='22,522 עולים ב-2025, כ-10,000 פחות מ-2024, אבל שיעור העולים מהמערב עלה מ-21% ל-38%. נתונים לפי שנה, מדינה, גיל ומקום מגורים.'),
+    'guide-hebrew': dict(slug='hebrew-first-week',
+        title_en='Basic Hebrew for new olim: 32 words for your first week',
+        title_he='עברית לשבוע הראשון: 32 מילים לעולים חדשים',
+        desc_en='Thirty-two Hebrew words for your first week, grouped by place: the street, the bank and offices, the clinic and home, with how to say each one.',
+        desc_he='32 מילים בעברית לשבוע הראשון בארץ, מסודרות לפי המקום שבו תצטרכו אותן: ברחוב, בבנק ובמשרדים, במרפאה ובדירה החדשה.'),
+    'guide-glossary': dict(slug='hebrew-glossary',
+        title_en="Hebrew real estate terms: tabu, arnona, va'ad bayit and more",
+        title_he='מילון מונחי נדל״ן ומעבר דירה: טאבו, ארנונה, ועד בית',
+        desc_en="22 Hebrew words you'll hear when you rent, buy or move: nesach tabu, arnona, va'ad bayit, mas rechisha, pikadon and more, each explained in plain English.",
+        desc_he='22 מונחים שתשמעו כששוכרים, קונים או עוברים דירה: נסח טאבו, ארנונה, ועד בית, מס רכישה, פיקדון ועוד, כל אחד עם הסבר קצר.'),
+    'guide-sal-klita': dict(slug='absorption-basket-sal-klita',
+        title_en='Sal klita 2026: absorption basket amounts and payments',
+        title_he='סל קליטה 2026: כמה מקבלים ואיך זה משולם',
+        desc_en="The Ministry's cash grant for your first 6 months: part at the airport, the rest monthly into your bank. Who's entitled, how much, and why travel stops it.",
+        desc_he='המענק של משרד העלייה לששת החודשים הראשונים: חלק בנתב״ג והשאר בתשלומים חודשיים. מי זכאי, כמה מקבלים, ולמה נסיעה לחו״ל עוצרת אותו.'),
+    'guide-ulpan': dict(slug='ulpan-learning-hebrew',
+        title_en='Ulpan in Israel: free Hebrew classes for olim (2026)',
+        title_he='אולפן לעולים חדשים: לומדים עברית בחינם',
+        desc_en="Olim aged 17+ study Hebrew free in a state ulpan or with a voucher for a private course. Who's eligible, the start deadline, extensions and how to register.",
+        desc_he='עולים מגיל 17 לומדים עברית בחינם באולפן ממלכתי או עם שובר לאולפן פרטי. מי זכאי, עד מתי מתחילים, הארכות ואיך נרשמים.'),
+    'guide-bank': dict(slug='opening-a-bank-account',
+        title_en='Opening a bank account in Israel as a new oleh',
+        title_he='פתיחת חשבון בנק לעולים חדשים: מה מביאים ומה שואלים',
+        desc_en='Open a shekel current account (osh) first: sal klita and benefits are paid into it. What to bring, US-citizen (FATCA) questions, 2026 fees, and refusals.',
+        desc_he='פותחים חשבון עו״ש ראשון: סל הקליטה והקצבאות נכנסים אליו. מה מביאים, למה הבנק שואל על אזרחות אמריקאית, עמלות 2026 ומה עושים בסירוב.'),
+    'guide-passport': dict(slug='israeli-passport-for-olim',
+        title_en="Israeli passport for new olim: Teudat Ma'avar and year one",
+        title_he='דרכון לעולים חדשים: תעודת מעבר והשנה הראשונה',
+        desc_en="After three months you must travel on an Israeli document. In year one you get a Teudat Ma'avar, then a passport. The rules, 2026 prices and validity.",
+        desc_he='אחרי שלושה חודשים בארץ יוצאים ונכנסים רק עם מסמך ישראלי. בשנה הראשונה מקבלים תעודת מעבר ואחר כך דרכון. הכללים, המחירים ב-2026 והתוקף.'),
+    'guide-degree': dict(slug='foreign-degree-recognition',
+        title_en='Foreign degree recognition in Israel for olim',
+        title_he='הכרה בתואר אקדמי מחו״ל: הערכת תואר לעולים',
+        desc_en='Since 2025 new olim apply to the Ministry of Aliyah; earlier olim to the Ministry of Education. Who evaluates your degree, how to apply online, and appeals.',
+        desc_he='מ-2025 עולים חדשים מגישים למשרד העלייה, ומי שעלה קודם ממשיך מול משרד החינוך. מי מעריך את התואר, איך מגישים באינטרנט ואיך מערערים.'),
+    'guide-licensing': dict(slug='professional-licence-israel',
+        title_en='Professional licensing for olim in Israel: doctors, lawyers',
+        title_he='רישוי מקצועי לעולים: רופאים, עורכי דין ומקצועות מוסדרים',
+        desc_en='If your job needs a license, you need an Israeli one. Where to start, the 2025 reform that lets you begin before aliyah, and routes for doctors and lawyers.',
+        desc_he='אם המקצוע שלכם דורש רישיון, צריך רישיון ישראלי. מאיפה מתחילים, הרפורמה של 2025 שמאפשרת להתחיל לפני העלייה, והמסלול לרופאים ולעורכי דין.'),
+    'guide-payslip': dict(slug='israeli-payslip-pension',
+        title_en='Israeli payslip explained: pension, tax and credit points',
+        title_he='איך קוראים תלוש שכר: פנסיה, מס הכנסה ונקודות זיכוי',
+        desc_en='What comes off your salary: income tax, Bituach Leumi and health, and pension (18.5% in total). Why olim credit points need Form 101, with a 2026 example.',
+        desc_he='מה יורד מהמשכורת: מס הכנסה, ביטוח לאומי ובריאות ופנסיה (18.5% בסך הכול). למה נקודות הזיכוי לעולים דורשות טופס 101, עם דוגמה ל-2026.'),
+    'guide-work-rights': dict(slug='employee-rights-israel',
+        title_en='Employee rights in Israel 2026: minimum wage, sick days',
+        title_he='זכויות עובדים 2026: שכר מינימום, ימי מחלה והבראה',
+        desc_en='Minimum wage from April 2026 is ₪6,443.85 a month. Sick days, annual leave, recuperation pay, pension, notice and severance, with the 2026 numbers.',
+        desc_he='שכר מינימום מאפריל 2026: 6,443.85 ₪ בחודש. ימי מחלה, חופשה, דמי הבראה, פנסיה, הודעה מוקדמת ופיצויים, עם המספרים של 2026.'),
+    'guide-students': dict(slug='student-authority-olim',
+        title_en='Tuition for olim in Israel: the Student Authority (2026)',
+        title_he='מינהל הסטודנטים: מימון שכר לימוד לעולים',
+        desc_en='The Student Authority pays up to 100% of standard tuition for olim. Age limits (27 for a BA, 30 for an MA), the 36-month rule and the 10 November deadline.',
+        desc_he='מינהל הסטודנטים מממן עד 100% משכר הלימוד הרגיל לעולים. גיל עד 27 לתואר ראשון ועד 30 לשני, התחלה תוך 36 חודשים, והגשה עד 10 בנובמבר.'),
+    'guide-car': dict(slug='buying-a-car-olim',
+        title_en='Olim car benefit: buying a car in Israel with reduced tax',
+        title_he='רכב לעולים חדשים: הטבת מס, תנאים ושלוש שנים',
+        desc_en='New olim can buy or import a new car with reduced taxes within three years of aliyah. Who qualifies, the four-year personal-use rule and extensions.',
+        desc_he='עולים חדשים יכולים לקנות או לייבא רכב חדש במס מופחת תוך שלוש שנים מהעלייה. מי זכאי, כלל ארבע השנים לשימוש אישי והארכות.'),
+    'guide-rent-assistance': dict(slug='rental-assistance-olim',
+        title_en='Rental assistance for olim in 2026: amounts and dates',
+        title_he='סיוע בשכר דירה לעולים 2026: כמה ומתי',
+        desc_en='Olim without a home get monthly rent help after the absorption basket: from month 7 for 24 months (status from March 2024). 2026 amounts and who to call.',
+        desc_he='עולים בלי דירה מקבלים סיוע חודשי בשכר דירה אחרי סל הקליטה: מהחודש השביעי ל-24 חודשים. הסכומים ב-2026, מי זכאי ולמי פונים.'),
+    'guide-child-allowance': dict(slug='child-allowance-olim',
+        title_en='Child allowance in Israel 2026 for olim families',
+        title_he='קצבת ילדים 2026 לעולים: הסכומים והחיסכון לכל ילד',
+        desc_en='Paid from the day of aliyah, usually automatically: ₪173 for the first child in 2026 and ₪219 each for the second to fourth, plus ₪58 savings per child.',
+        desc_he='משולמת מיום העלייה, לרוב בלי להגיש תביעה: 173 ₪ לילד הראשון ב-2026, 219 ₪ לשני עד הרביעי, ועוד 58 ₪ לחיסכון לכל ילד.'),
+    'guide-vaad-bayit': dict(slug='vaad-bayit-tenant-payments',
+        title_en="Va'ad bayit in Israel: what tenants and landlords pay",
+        title_he='ועד בית: מה משלם השוכר ומה המשכיר',
+        desc_en='The law lists the building payments a landlord can pass to a tenant; everything else stays with the owner. What the monthly fee covers and how it is set.',
+        desc_he='החוק מפרט אילו תשלומים לבניין המשכיר יכול להעביר לשוכר, וכל השאר נשאר על הבעלים. מה דמי הוועד מכסים ואיך קובעים אותם.'),
+    'guide-rental-tax': dict(slug='rental-income-tax-israel',
+        title_en='Tax on rental income in Israel 2026: 3 routes',
+        title_he='מס על הכנסה משכירות 2026: פטור, 10% או מסלול רגיל',
+        desc_en='In 2026 rent up to ₪5,654 a month can be tax-free. Or pay a flat 10%, or the regular route with expenses. How to choose, deadlines, and the catch on sale.',
+        desc_he='ב-2026 שכר דירה עד 5,654 ₪ בחודש יכול להיות פטור ממס. או 10% קבוע, או מסלול רגיל עם הוצאות. איך בוחרים, מועדים ומה קורה במכירה.'),
+    'guide-new-build': dict(slug='buying-new-from-a-developer',
+        title_en='Buying off-plan from a developer in Israel: Sale Law',
+        title_he='קונים דירה מקבלן: ערבות חוק המכר ופנקס שוברים',
+        desc_en='A developer may take only 7% before your money is secured. Bank guarantees and the voucher book, index linkage, compensation for late delivery and defects.',
+        desc_he='קבלן רשאי לקבל רק 7% לפני שהכסף שלכם מובטח. ערבות בנקאית ופנקס שוברים, הצמדה למדד, פיצוי על איחור ואחריות לליקויים.'),
+    'guide-tabu': dict(slug='land-registry-extract-nesach-tabu',
+        title_en='Nesach Tabu: how to order and read the land registry',
+        title_he='נסח טאבו: איך מזמינים באינטרנט ואיך קוראים אותו',
+        desc_en='What the land registry extract shows, ordering it online from the Ministry of Justice, reading liens and warning notes, and homes registered elsewhere.',
+        desc_he='מה רואים בנסח טאבו, איך מזמינים אותו באתר משרד המשפטים, איך קוראים שעבודים והערות אזהרה, ומה עושים כשהנכס רשום במקום אחר.'),
+    'guide-pets': dict(slug='bringing-pets-to-israel',
+        title_en='Bringing a dog or cat to Israel: rabies rules and timeline',
+        title_he='מביאים כלב או חתול לישראל: חיסונים, בדיקת כלבת ולוח זמנים',
+        desc_en='Microchip, a rabies vaccine 30 days to a year before arrival, an antibody test where required, a 10-day health certificate. No quarantine if all is in order.',
+        desc_he='שבב, חיסון כלבת בין 30 יום לשנה לפני ההגעה, בדיקת נוגדנים כשנדרשת ותעודת בריאות ל-10 ימים. בלי הסגר כשהכול מסודר כמו שצריך.'),
+    'guide-electricity': dict(slug='electricity-supplier-utilities',
+        title_en='Electricity in Israel: switching to a private supplier',
+        title_he='ספקי חשמל פרטיים: איך עוברים ספק ב-2026',
+        desc_en='Households can buy from a private supplier at a discount, while the grid, meter and faults (103) stay with the IEC. Who can switch, how, and comparing offers.',
+        desc_he='משקי בית יכולים לקנות חשמל מספק פרטי בהנחה, והרשת, המונה והתקלות (103) נשארים בחברת החשמל. מי יכול לעבור, איך, ואיך משווים הצעות.'),
+    'guide-safe-room': dict(slug='mamad-safe-room-alerts',
+        title_en='Rocket alerts in Israel: mamad, shelters and what to do',
+        title_he='מה עושים באזעקה: ממ״ד, מקלט ואפליקציית פיקוד העורף',
+        desc_en='Install the Home Front Command app, know your protection time, and where to go in order: mamad, mamak, shelter. What to keep inside and when to leave.',
+        desc_he='מתקינים את אפליקציית פיקוד העורף, מכירים את זמן ההתגוננות ויודעים לאן הולכים: ממ״ד, ממ״ק, מקלט. מה מחזיקים בפנים ומתי יוצאים.'),
+    'guide-shaban': dict(slug='supplementary-health-insurance',
+        title_en='Supplementary health insurance in Israel (shaban) for olim',
+        title_he='ביטוח משלים בקופת חולים (שב״ן): האם כדאי לעולים',
+        desc_en='What each health fund adds on top of the basic basket, waiting periods (up to 24 months), the first-year window for olim, and shaban vs private insurance.',
+        desc_he='מה כל קופה מוסיפה מעבר לסל הבסיסי, תקופות אכשרה (עד 24 חודשים), החלון לעולים בשנה הראשונה, והשוואה בין שב״ן לביטוח פרטי.'),
+    'guide-betterment-tax': dict(slug='betterment-tax-selling-home',
+        title_en='Betterment tax (mas shevach) 2026: selling a home in Israel',
+        title_he='מס שבח 2026: הפטור לדירה יחידה ומכירת דירה',
+        desc_en="The seller pays 25% of the real gain, but selling an only home is often exempt (18 months' holding, up to ₪5,008,000). The linear method and inheritance.",
+        desc_he='המוכר משלם 25% מהשבח הריאלי, אבל מכירת דירה יחידה פטורה לרוב (18 חודשי החזקה, עד 5,008,000 ₪). החישוב הלינארי ודירה בירושה.'),
+    'guide-osek': dict(slug='osek-patur-murshe-self-employed',
+        title_en='Osek patur vs osek murshe 2026: ceiling, VAT and taxes',
+        title_he='עוסק פטור או עוסק מורשה ב-2026: תקרה, מע״מ ומסים',
+        desc_en='In 2026 osek patur is capped at ₪122,833 turnover. Who must be osek murshe, the small-business route, and the income tax and Bituach Leumi you still pay.',
+        desc_he='ב-2026 תקרת העוסק הפטור היא 122,833 ₪ מחזור. מי חייב להיות עוסק מורשה, המסלול לעסק זעיר, ומס הכנסה וביטוח לאומי שמשלמים בכל מקרה.'),
+    'guide-cash': dict(slug='bringing-money-to-israel-cash',
+        title_en='How much cash can you bring into Israel? (2026 rules)',
+        title_he='כמה כסף מותר להכניס לישראל: מתי חייבים להצהיר',
+        desc_en='Declare ₪50,000 or more at airports (₪12,000 at land crossings), with cash and cheques added together, even when split across a family. Form 84 and penalties.',
+        desc_he='מצהירים על 50,000 ₪ ומעלה בשדה התעופה (12,000 ₪ במעברים יבשתיים), מזומן והמחאות יחד, גם כשהמשפחה מחלקת. טופס 84 והקנסות.'),
+    'guide-us-taxes': dict(slug='us-taxes-americans-in-israel',
+        title_en='US taxes for Americans in Israel 2026: FEIE, FTC and FBAR',
+        title_he='אמריקאים בישראל: דיווח למס האמריקאי ב-2026',
+        desc_en='US citizens file wherever they live. The 2026 foreign earned income exclusion, the foreign tax credit, FBAR and Form 8938, and the filing deadline abroad.',
+        desc_he='אזרחים אמריקאים מגישים דוח בכל מקום שבו הם גרים. הפטור על הכנסה מעבודה ל-2026, זיכוי מס זר, דיווח FBAR וטופס 8938, ומועד ההגשה.'),
+    'guide-wills': dict(slug='wills-inheritance-israel',
+        title_en='Wills and inheritance in Israel: no inheritance tax',
+        title_he='צוואה וירושה בישראל: צו ירושה וצו קיום צוואה',
+        desc_en='Israel has no inheritance tax, but a will still matters. The ways to make a valid will, who inherits without one, probate costs in 2026 and foreign wills.',
+        desc_he='בישראל אין מס ירושה, אבל צוואה עדיין חשובה. הדרכים לערוך צוואה תקפה, מי יורש בלי צוואה, עלות צו ירושה ב-2026 וצוואה מחו״ל.'),
+    'guide-renovation': dict(slug='renovation-building-permit-israel',
+        title_en='Renovating in Israel: what needs a building permit (2026)',
+        title_he='שיפוץ דירה: מה דורש היתר בנייה ומה פטור',
+        desc_en='Most building needs a permit. Some works, like pergolas or AC units, are exempt under conditions and must be reported within 45 days. Mamad, balconies, fines.',
+        desc_he='רוב הבנייה דורשת היתר. חלק מהעבודות, כמו פרגולה או מזגן, פטורות בתנאים וצריך לדווח עליהן תוך 45 יום. ממ״ד, סגירת מרפסת וקנסות.'),
+    'guide-mortgage-insurance': dict(slug='mortgage-insurance-israel',
+        title_en='Mortgage insurance in Israel: life and structure cover',
+        title_he='ביטוח משכנתא: לא חייבים לקנות אותו בבנק',
+        desc_en="Banks can require life and structure insurance, but you choose where to buy it and can switch insurer at any time, free. What's covered and how to compare.",
+        desc_he='הבנק יכול לדרוש ביטוח חיים וביטוח מבנה, אבל אתם בוחרים איפה לקנות ואפשר לעבור חברה בכל שלב בלי עמלה. מה מכוסה ואיך משווים.'),
+    'guide-phone': dict(slug='mobile-phone-internet-israel',
+        title_en='Mobile and internet in Israel: switching and your number',
+        title_he='סלולר ואינטרנט: ניוד מספר ומעבר חברה בלי קנס',
+        desc_en='No exit fees on new plans since 2011, keep your number when you switch, fiber vs copper at home, and cancelling so billing stops within 3 business days.',
+        desc_he='בלי קנס יציאה מ-2011, שומרים על המספר כשעוברים, סיבים מול נחושת באינטרנט ביתי, ואיך מבטלים כך שהחיוב נעצר תוך 3 ימי עסקים.'),
+    'guide-car-insurance': dict(slug='car-insurance-israel',
+        title_en='Car insurance in Israel: chova, third party, comprehensive',
+        title_he='ביטוח רכב: חובה, צד ג׳ ומקיף',
+        desc_en='Compulsory insurance (bituach chova) is required by law and covers injury; third party and comprehensive cover property. Pricing and claims history.',
+        desc_he='ביטוח חובה מחויב בחוק ומכסה נזקי גוף, וצד ג׳ ומקיף מכסים רכוש. מה קובע את המחיר ואיך משתמשים בהיסטוריית תביעות מחו״ל.'),
+    'guide-transport': dict(slug='public-transport-rav-kav',
+        title_en='Rav-Kav in Israel: personal profile and transport discounts',
+        title_he='רב-קו אישי: איך מקבלים הנחה בתחבורה ציבורית',
+        desc_en='Pay for buses, trains and light rail with a Rav-Kav or an app. Set up a personal profile to get your discount: seniors, students, children and young adults.',
+        desc_he='משלמים באוטובוס, ברכבת וברכבת הקלה ברב-קו או באפליקציה. מגדירים פרופיל אישי ומקבלים הנחה: אזרחים ותיקים, סטודנטים, ילדים וצעירים.'),
+    'guide-emergency': dict(slug='emergency-numbers-israel',
+        title_en='Emergency numbers in Israel: police 100, ambulance 101',
+        title_he='מספרי חירום בישראל: 100, 101, 102 ועוד',
+        desc_en='Police 100, ambulance 101 (Magen David Adom), fire 102, power cuts 103, Home Front Command 104, municipal hotline 106, and how to call without Hebrew.',
+        desc_he='משטרה 100, מד״א 101, כבאות 102, חברת החשמל 103, פיקוד העורף 104, מוקד עירוני 106, ואיך מתקשרים כשלא מדברים עברית.'),
+    'guide-seniors': dict(slug='old-age-benefit-older-olim',
+        title_en='Old-age pension for olim: the special benefit (2026 amounts)',
+        title_he='קצבת זקנה לעולים: הגמלה המיוחדת והסכומים ב-2026',
+        desc_en='Olim who arrive too late for a regular Bituach Leumi pension may get a special income-tested benefit: ₪1,838 a month for a single person in 2026.',
+        desc_he='עולים שמגיעים מאוחר מדי לקצבת זקנה רגילה עשויים לקבל גמלה מיוחדת לפי מבחן הכנסה: 1,838 ₪ בחודש ליחיד ב-2026. מי זכאי ואיך תובעים.'),
+    'guide-daycare': dict(slug='daycare-subsidy-olim',
+        title_en='Daycare subsidy in Israel for olim parents (2026)',
+        title_he='סבסוד מעונות יום לעולים 2026: מי זכאי וכמה',
+        desc_en='The state subsidises recognised daycares. New olim can get level 3 without an income test for up to 2 years. How the levels work and applying for 2026–27.',
+        desc_he='המדינה מסבסדת מעונות מוכרים. עולים חדשים יכולים לקבל דרגה 3 בלי מבחן הכנסה עד שנתיים. איך נקבעת הדרגה, כללי 2026–27 ואיך מגישים.'),
+    'guide-jobs': dict(slug='finding-work-olim-employment-help',
+        title_en='Finding a job in Israel as an oleh: free employment help',
+        title_he='מחפשים עבודה: מרכזי תעסוקה ושוברי הכשרה לעולים',
+        desc_en="What the Ministry of Aliyah's free employment centres offer olim and returning residents, whether they are open now, and training vouchers up to ₪7,000.",
+        desc_he='מה מציעים מרכזי התעסוקה של משרד העלייה לעולים ולתושבים חוזרים, האם הם פועלים כרגע, ואיך עובדים שוברי ההכשרה של עד 7,000 ₪.'),
+    'guide-olim-mortgage': dict(slug='housing-assistance-olim-buying',
+        title_en='State mortgage for olim: eligibility certificate and points',
+        title_he='משכנתא בזכאות לעולים: תעודת זכאות, ניקוד ותנאים',
+        desc_en='Olim without a home can get a state-backed mortgage within 15 years of aliyah. Points, the 3% interest cap, the ₪70 eligibility certificate, Dira Behanacha.',
+        desc_he='עולים בלי דירה יכולים לקבל משכנתא בזכאות תוך 15 שנה מהעלייה. ניקוד, ריבית עד 3%, תעודת זכאות ב-70 ₪ ודירה בהנחה.'),
+}
+
+for _g, _v in GUIDES.items():
+    for _f in ("title_en", "title_he"):
+        assert len(_v[_f]) <= 62, "%s %s is %d characters (max 62)" % (_g, _f, len(_v[_f]))
+    for _f in ("desc_en", "desc_he"):
+        assert 110 <= len(_v[_f]) <= 158, "%s %s is %d characters (110-158)" % (_g, _f, len(_v[_f]))
+
+# Category order on the guides hub, with a one-line intro per category
+CAT_ORDER = ["arrive", "home", "money", "work", "law", "data"]
+CAT_INTRO = {
+    "arrive": ("The first weeks and months: documents, health, banking, phones, getting around and safety.",
+               "השבועות והחודשים הראשונים: מסמכים, בריאות, בנק, טלפון, תחבורה וביטחון."),
+    "home": ("Renting, buying, building and running a home in Israel.",
+             "שכירות, קנייה, שיפוץ ואחזקה של דירה בישראל."),
+    "money": ("Benefits, allowances and taxes for olim and returning residents.",
+              "קצבאות, הטבות ומסים לעולים ולתושבים חוזרים."),
+    "work": ("Jobs, degrees, professional licences, studies and working for yourself.",
+             "עבודה, הכרה בתואר, רישוי מקצועי, לימודים ועבודה כעצמאים."),
+    "law": ("The laws behind leases, buildings and inheritance.",
+            "החוקים שמאחורי חוזה השכירות, הבניין והירושה."),
+    "data": ("Aliyah numbers and the Hebrew words you'll need.",
+             "נתוני העלייה והמילים בעברית שתצטרכו."),
+}
+# "Start here" on the guides hub, in reading order
+START_HERE = ["guide-first-week", "guide-bank", "guide-health", "guide-sal-klita", "guide-ulpan",
+              "guide-arnona", "guide-rent-assistance"]
+# guide lists on the service pages (the app script in src/index.html fills the same lists)
+PAGE_GUIDES = {
+    "ret-guides": ["guide-returning", "guide-returning-tax", "guide-health", "guide-shaban", "guide-driving",
+                   "guide-car", "guide-shipping", "guide-jobs"],
+    "yh-guides": ["guide-renting", "guide-fair-rental-law", "guide-vaad-bayit", "guide-arnona", "guide-buying",
+                  "guide-purchase-tax", "guide-mortgage", "guide-olim-mortgage", "guide-new-build", "guide-tabu",
+                  "guide-mortgage-insurance", "guide-renovation"],
+    "tax-guides": ["guide-taxes-2026", "guide-returning-tax", "guide-payslip", "guide-us-taxes", "guide-rental-tax",
+                   "guide-betterment-tax", "guide-osek", "guide-arnona", "guide-car", "guide-shipping"],
+    "home-guides": ["guide-first-week", "guide-returning", "guide-renting", "guide-purchase-tax"],
+}
+# "Related guides" at the end of each guide: 4 by topic (clusters from the SEO audit)
+_REL = """
+first-week: bank health sal-klita arnona
+schools: daycare child-allowance renting ulpan
+returning: returning-tax health shipping jobs
+returning-tax: taxes-2026 returning payslip us-taxes
+renting: fair-rental-law vaad-bayit arnona rent-assistance
+fair-rental-law: renting vaad-bayit rent-assistance arnona
+buying: purchase-tax mortgage tabu new-build
+purchase-tax: buying olim-mortgage mortgage betterment-tax
+mortgage: olim-mortgage mortgage-insurance buying purchase-tax
+taxes-2026: returning-tax payslip us-taxes osek
+arnona: first-week renting rent-assistance vaad-bayit
+health: shaban first-week returning emergency
+driving: car car-insurance transport first-week
+shipping: car cash returning pets
+aliyah-numbers: first-week sal-klita ulpan hebrew
+hebrew: ulpan glossary first-week emergency
+glossary: hebrew renting buying tabu
+sal-klita: rent-assistance bank first-week ulpan
+ulpan: hebrew sal-klita degree jobs
+bank: first-week sal-klita cash us-taxes
+passport: first-week sal-klita transport phone
+degree: licensing jobs students ulpan
+licensing: degree jobs work-rights osek
+payslip: taxes-2026 work-rights osek returning-tax
+work-rights: payslip jobs osek licensing
+students: degree ulpan jobs sal-klita
+car: driving car-insurance shipping transport
+rent-assistance: renting sal-klita arnona fair-rental-law
+child-allowance: daycare schools sal-klita health
+vaad-bayit: renting fair-rental-law arnona buying
+rental-tax: betterment-tax taxes-2026 purchase-tax osek
+new-build: buying mortgage tabu purchase-tax
+tabu: buying new-build glossary renovation
+pets: shipping first-week renting returning
+electricity: phone arnona renting vaad-bayit
+safe-room: emergency renovation renting buying
+shaban: health seniors returning first-week
+betterment-tax: rental-tax wills purchase-tax buying
+osek: taxes-2026 payslip us-taxes work-rights
+cash: bank shipping us-taxes taxes-2026
+us-taxes: taxes-2026 returning-tax bank osek
+wills: betterment-tax buying us-taxes returning-tax
+renovation: buying tabu safe-room new-build
+mortgage-insurance: mortgage olim-mortgage buying car-insurance
+phone: electricity bank first-week transport
+car-insurance: car driving mortgage-insurance transport
+transport: driving car students seniors
+emergency: safe-room health first-week phone
+seniors: health shaban transport sal-klita
+daycare: child-allowance schools work-rights sal-klita
+jobs: degree licensing work-rights ulpan
+olim-mortgage: mortgage buying purchase-tax mortgage-insurance
+"""
+RELATED = {}
+for _line in _REL.strip().splitlines():
+    _k, _v = _line.split(":")
+    RELATED["guide-" + _k.strip()] = ["guide-" + x for x in _v.split()]
+assert set(RELATED) == set(GUIDES), set(GUIDES) ^ set(RELATED)
+for _k, _v in RELATED.items():
+    assert len(_v) == 4 and _k not in _v and all(x in GUIDES for x in _v), _k
+
 # keys that stay on the homepage app (interactive): link to /#key
 SPA_ONLY = {"home", "contact-form", "plan"}
+# pages that exist only as static pages (the app has no view for them)
+STATIC_ONLY = {"editorial"}
 
 LANGS = ("en", "he")
 
 
 def p_for(key, lang):
     """Path of a page key in a language."""
+    if key == "home":
+        return "/" if lang == "en" else "/he/"
     if key in PAGES:
         path = PAGES[key][0]
     elif key in GUIDES:
-        path = "/guides/%s/" % GUIDES[key][0]
+        path = "/guides/%s/" % GUIDES[key]["slug"]
     else:
         raise KeyError(key)
     return path if lang == "en" else "/he" + path
@@ -151,7 +500,7 @@ def all_keys():
     return list(PAGES) + list(GUIDES)
 
 
-PATH_TO_KEY = {}
+PATH_TO_KEY = {"/": "home"}
 for _k in all_keys():
     PATH_TO_KEY[p_for(_k, "en")] = _k
 
@@ -221,12 +570,12 @@ def strip_lang(root, lang):
 
 
 def git_date():
-    """Last change of index.html: today if it has uncommitted changes."""
+    """Last change of the source: today if it has uncommitted changes."""
     try:
-        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "index.html"],
-                               cwd=ROOT).returncode != 0
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", SRC_PATH],
+                               cwd=ROOT, capture_output=True).returncode != 0
         if not dirty:
-            out = subprocess.check_output(["git", "log", "-1", "--format=%cs", "--", "index.html"],
+            out = subprocess.check_output(["git", "log", "-1", "--format=%cs", "--", SRC_PATH],
                                           cwd=ROOT, text=True).strip()
             if out:
                 return out
@@ -292,7 +641,7 @@ PUBLISHED = {
 }
 
 # ------------------------------------------------------------- read source --
-SRC = read("index.html")
+SRC = read(SRC_PATH)
 soup = BeautifulSoup(SRC, "html.parser")
 LASTMOD = git_date()
 
@@ -314,7 +663,7 @@ assert set(CATS) >= {"arrive", "home", "money", "law", "data"}, CATS
 VIEWS = {m["id"]: m for m in soup.select("main.view")}
 POSTS = {a["id"]: a for a in soup.select("#posts > article.post")}
 for k in PAGES:
-    assert k == "about" or k in VIEWS, k
+    assert k in ("about", "editorial") or k in VIEWS, k
 for k in GUIDES:
     assert k in POSTS, k
 missing = set(POSTS) - set(GUIDES)
@@ -387,13 +736,13 @@ def map_href(href, lang, cur_key):
     if href.startswith("/"):
         path, _, frag = href.partition("#")
         k = PATH_TO_KEY.get(path)
-        if k:
+        if k and not (k == "home" and frag):
             return p_for(k, lang) + ("#" + frag if frag else "")
         return href
     if href.startswith("#"):
         frag = href[1:]
         if frag in ("", "home", "top"):
-            return "/"
+            return p_for("home", lang)
         if frag == "contact":
             return "/#contact"
         k = ID_PAGE.get(frag)
@@ -425,27 +774,87 @@ def drop_interactive(root):
 
 
 # ------------------------------------------------------------ guide helpers --
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+             "October", "November", "December"]
+MONTHS_HE = ["בינואר", "בפברואר", "במרץ", "באפריל", "במאי", "ביוני", "ביולי", "באוגוסט", "בספטמבר",
+             "באוקטובר", "בנובמבר", "בדצמבר"]
+
+
+def full_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return ("%d %s %d" % (d, MONTHS_EN[m - 1], y)) if lang == "en" else ("%d %s %d" % (d, MONTHS_HE[m - 1], y))
+
+
 def minutes(post):
     b = post.select_one(".body.en")
     w = len(b.get_text().split()) if b else 500
     return max(2, round(w / 200))
 
 
-def guide_meta_p(post, lang):
+def chk_iso(gid):
+    """The 'Checked on' date of a guide (ISO), or None."""
+    chk = POSTS[gid].select_one(".chk")
+    m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", chk.get_text() if chk else "")
+    return "%s-%s-%s" % (m.group(3), m.group(2), m.group(1)) if m else None
+
+
+NO_DISC = {"guide-sal-klita", "guide-child-allowance", "guide-rent-assistance", "guide-seniors"}
+
+
+def needs_disc(gid):
+    """The 'not legal or tax advice' line: only on guides with legal, tax or money content."""
+    chk = POSTS[gid].select_one(".chk .en")
+    if gid in NO_DISC:
+        return False
+    return POSTS[gid]["data-cat"] in ("law", "money") or bool(chk and "advice" in chk.get_text())
+
+
+# dateModified: the later of the 'Checked on' date and the day the guide's text last changed (content hash)
+HASH_FILE = "tools/guide_hashes.json"
+try:
+    _HASHES = json.loads(read(HASH_FILE))
+except (OSError, ValueError):
+    _HASHES = {}
+_HASHES_NEW = {}
+
+
+def guide_dates(key):
+    """(published, modified) for a guide."""
+    pub = PUBLISHED.get(key, LASTMOD)
+    chk = chk_iso(key)
+    h = hashlib.sha1(str(POSTS[key]).encode()).hexdigest()
+    old = _HASHES.get(key)
+    if old and old.get("sha1") == h:
+        changed = old["modified"]
+    elif old:
+        changed = TODAY          # the text changed since the last build
+    else:
+        changed = max(pub, chk or pub)   # first build with hashes: trust the guide's own dates
+    _HASHES_NEW[key] = {"sha1": h, "modified": changed}
+    mod = max(pub, chk or pub, changed)
+    return pub, mod
+
+
+def guide_meta_p(gid, lang):
+    """Category, 'Checked on <full date>', reading time and a link to how guides are checked."""
+    post = POSTS[gid]
     c = CATS[post["data-cat"]]
     m = minutes(post)
-    s = BeautifulSoup("", "html.parser")
-    p = s.new_tag("p", attrs={"class": "meta"})
-    b = s.new_tag("b")
-    if lang == "en":
-        b.string = c[0]
-        p.append(b)
-        p.append("Updated December 2026, %d-minute read" % m)
+    pub, mod = guide_dates(gid)
+    chk_el = post.select_one(".chk ." + lang)
+    iso = chk_iso(gid) or mod
+    if chk_el is not None:
+        # the guide's own line, with the full date ("Checked on 20.12.2026 · General information")
+        txt = html.escape(chk_el.get_text(" ", strip=True))
+        txt = re.sub(r"\d{2}\.\d{2}\.\d{4}", lambda _: '<time datetime="%s">%s</time>' % (iso, full_date(iso, lang)), txt, count=1)
     else:
-        b.string = c[1]
-        p.append(b)
-        p.append("עודכן בדצמבר 2026, %d דקות קריאה" % m)
-    return p
+        txt = ('Checked on <time datetime="%s">%s</time>' if lang == "en" else 'נבדק ב-<time datetime="%s">%s</time>') % (iso, full_date(iso, lang))
+    if mod > iso:
+        txt += (" · updated %s" if lang == "en" else " · עודכן ב-%s") % full_date(mod, lang)
+    rd = ("%d-minute read" % m) if lang == "en" else ("%d דקות קריאה" % m)
+    how = ("How we check our guides" if lang == "en" else "איך אנחנו בודקים את המדריכים")
+    return BeautifulSoup('<p class="meta"><b>%s</b>%s · %s · <a href="%s">%s</a></p>'
+                         % (c[0] if lang == "en" else c[1], txt, rd, p_for("editorial", lang), how), "html.parser")
 
 
 def guide_h1_html(gid, lang):
@@ -479,12 +888,10 @@ def guide_card(gid, lang):
 
 def fill_generated(root, lang):
     """Fill the containers that the homepage script fills at run time."""
-    for ul in root.select("#ret-guides"):
-        ul.clear()
-        ul.append(BeautifulSoup("".join(guide_row(g, lang) for g in ["guide-returning", "guide-returning-tax"]), "html.parser"))
-    for ul in root.select("#home-guides"):
-        ul.clear()
-        ul.append(BeautifulSoup("".join(guide_row(g, lang) for g in ["guide-first-week", "guide-returning", "guide-renting", "guide-purchase-tax"]), "html.parser"))
+    for ul_id, ids in PAGE_GUIDES.items():
+        for ul in root.select("#" + ul_id):
+            ul.clear()
+            ul.append(BeautifulSoup("".join(guide_row(g, lang) for g in ids), "html.parser"))
     for d in root.select("#cards"):
         d.clear()
         d.append(BeautifulSoup("".join(guide_card(g, lang) for g in POSTS), "html.parser"))
@@ -503,9 +910,89 @@ def fill_generated(root, lang):
             for a in AY), "html.parser"))
 
 
+def guides_hub(lang):
+    """/guides/: 'Start here', then one section per category."""
+    en = lang == "en"
+    parts = ['<section class="hub-start" id="start-here" aria-labelledby="start-h"><h2 id="start-h">%s</h2><p class="mute">%s</p>'
+             '<ol class="rows glist hub-ol">%s</ol></section>'
+             % ("Start here" if en else "מתחילים כאן",
+                "Just arrived? Read these in this order." if en else "הגעתם עכשיו? כדאי לקרוא לפי הסדר הזה.",
+                "".join(guide_row(g, lang) for g in START_HERE))]
+    for k in CAT_ORDER:
+        ids = [g for g in POSTS if POSTS[g]["data-cat"] == k]
+        if not ids:
+            continue
+        parts.append('<section class="hub-cat" id="cat-%s" aria-labelledby="cat-%s-h"><h2 id="cat-%s-h">%s</h2><p class="mute">%s</p>'
+                     '<div class="idx">%s</div></section>'
+                     % (k, k, k, CATS[k][0 if en else 1], CAT_INTRO[k][0 if en else 1],
+                        "".join(guide_card(g, lang) for g in ids)))
+    return BeautifulSoup('<div class="hub">%s</div>' % "".join(parts), "html.parser")
+
+
+EDITORIAL = {
+    "en": ("How we write and check our guides",
+           "Our guides explain the practical side of moving to Israel: rights, benefits, taxes, renting and buying. "
+           "This page explains where the information comes from and how we keep it current.",
+           [("Where the facts come from",
+             ["Every guide is based on official and reliable sources: government sites (gov.il), National Insurance "
+              "(Bituach Leumi, btl.gov.il), the Israel Tax Authority, the Bank of Israel, municipalities, the relevant "
+              "ministries and authorities, and Kol Zchut, the rights information site.",
+              "Each guide lists its sources at the end, with links, so you can check them yourself."]),
+            ("How every fact is checked",
+             ["Every amount, date, deadline, phone number and eligibility rule is checked against a source before it "
+              "is published, and amounts carry the year they apply to.",
+              "If a fact can't be verified, it stays out. Where sources disagree, the guide says so and tells you to "
+              "check with the authority instead of giving a number."]),
+            ("Keeping guides current",
+             ["Each guide shows the date it was last checked. Guides are checked again when a law, a rule or a "
+              "yearly amount changes, and many amounts change every January."]),
+            ("General information, not advice",
+             ["The guides are general information. They are not legal, tax or financial advice. For your own case, "
+              "check with a lawyer, an accountant or the relevant authority."]),
+            ("Found a mistake?",
+             ['Tell us on <a href="https://wa.me/972545881225" target="_blank" rel="noopener">WhatsApp</a> or through '
+              'the <a href="/contact/">contact page</a>. We check every report against the source and correct the guide.']),
+            ]),
+    "he": ("איך אנחנו כותבים ובודקים את המדריכים",
+           "המדריכים שלנו מסבירים את הצד המעשי של המעבר לישראל: זכויות, הטבות, מסים, שכירות וקנייה. "
+           "כאן מוסבר מאיפה מגיע המידע ואיך אנחנו שומרים שהוא יהיה עדכני.",
+           [("מאיפה מגיע המידע",
+             ["כל מדריך מבוסס על מקורות רשמיים ואמינים: אתרי הממשלה (gov.il), ביטוח לאומי (btl.gov.il), רשות המסים, "
+              "בנק ישראל, הרשויות המקומיות, המשרדים והרשויות הרלוונטיים, ואתר כל זכות.",
+              "בסוף כל מדריך יש רשימת מקורות עם קישורים, כדי שתוכלו לבדוק בעצמכם."]),
+            ("איך בודקים כל פרט",
+             ["כל סכום, תאריך, מועד אחרון, מספר טלפון ותנאי זכאות נבדקים מול מקור לפני שהם עולים לאתר, ולצד כל סכום "
+              "כתובה השנה שהוא נכון לה.",
+              "מה שאי אפשר לאמת לא נכנס. כשמקורות סותרים זה את זה, אנחנו כותבים את זה ומפנים אתכם לבדוק מול הרשות, "
+              "במקום לתת מספר."]),
+            ("איך המדריכים נשארים עדכניים",
+             ["בכל מדריך כתוב מתי הוא נבדק לאחרונה. מדריך נבדק שוב כשמשתנה חוק, כלל או סכום שנתי, והרבה סכומים "
+              "מתעדכנים בכל ינואר."]),
+            ("מידע כללי, לא ייעוץ",
+             ["המדריכים הם מידע כללי, ולא ייעוץ משפטי, ייעוץ מס או ייעוץ פיננסי. את המקרה שלכם כדאי לבדוק עם עורך "
+              "דין, רואה חשבון או הרשות הרלוונטית."]),
+            ("מצאתם טעות?",
+             ['כתבו לנו ב<a href="https://wa.me/972545881225" target="_blank" rel="noopener">וואטסאפ</a> או דרך '
+              '<a href="/he/contact/">דף יצירת הקשר</a>. אנחנו בודקים כל פנייה מול המקור ומתקנים את המדריך.']),
+            ]),
+}
+
+
+def editorial_main(lang):
+    h1, lead, secs = EDITORIAL[lang]
+    body = "".join("<h2>%s</h2>%s" % (h, "".join("<p>%s</p>" % p for p in ps)) for h, ps in secs)
+    return BeautifulSoup(
+        '<main class="view" id="editorial"><section class="sec phead"><div class="in g12"><div class="c7">'
+        '<h1 class="title">%s</h1></div><div class="c5"><p class="lead">%s</p></div></div></section>'
+        '<section class="sec" style="padding-top:0"><div class="in"><div class="post ed">%s</div></div></section></main>'
+        % (h1, lead, body), "html.parser").main
+
+
 # -------------------------------------------------------------- page bodies --
 def view_main(key, lang):
     """The <main> element for a view page, ready for a static page."""
+    if key == "editorial":
+        return editorial_main(lang)
     if key == "about":
         sec = copy_el(about_sec)
         m = BeautifulSoup('<main class="view" id="about-page"></main>', "html.parser")
@@ -515,6 +1002,10 @@ def view_main(key, lang):
         h = m.find("h2")
         h.name = "h1"
         h["class"] = (h.get("class") or []) + ["title"]
+        # the definition of NestIsrael goes under the heading
+        d = m.select_one(".about-def")
+        if d is not None:
+            h.insert_after(d.extract())
         root = m
     else:
         root = copy_el(VIEWS[key])
@@ -565,7 +1056,16 @@ def view_main(key, lang):
             if "act" not in y["class"]:
                 y["class"].append("act")
     if key == "guides":
-        for el in main.select(".gsearch, #filters, #gempty"):
+        for el in main.select(".gsearch, #filters, #gempty, #gcount"):
+            el.decompose()
+        cards = main.select_one("#cards")
+        prev = cards.find_previous_sibling("h2")
+        if prev is not None and "vh" in (prev.get("class") or []):
+            prev.decompose()
+        cards.replace_with(guides_hub(lang))
+    if key == "home":
+        # interactive bits of the app's home view that do nothing on a static page
+        for el in main.select("#home-ready"):
             el.decompose()
     if key == "contact":
         form = main.select_one("form#form")
@@ -587,14 +1087,38 @@ def view_main(key, lang):
     return main
 
 
+def crumbs_html(items, lang):
+    """Visible breadcrumb: [(name, href or None)]."""
+    lis = []
+    for name, href in items:
+        if href:
+            lis.append('<li><a href="%s">%s</a></li>' % (href, html.escape(name)))
+        else:
+            lis.append('<li aria-current="page">%s</li>' % html.escape(name))
+    return ('<nav class="crumbs" aria-label="%s"><ol>%s</ol></nav>'
+            % ("Breadcrumb" if lang == "en" else "פירורי לחם", "".join(lis)))
+
+
+def guide_crumbs(gid, lang):
+    cat = POSTS[gid]["data-cat"]
+    return [(BRAND if lang == "en" else "ראשי", SITE + p_for("home", lang)),
+            ("Guides" if lang == "en" else "מדריכים", SITE + p_for("guides", lang)),
+            (CATS[cat][0 if lang == "en" else 1], SITE + p_for("guides", lang) + "#cat-" + cat),
+            (lang_text(POSTS[gid].h1, lang), SITE + p_for(gid, lang))]
+
+
 def post_main(gid, lang):
     pv = BeautifulSoup('<main id="postview"><div class="pv"><div id="posts"></div></div></main>', "html.parser")
-    back = copy_el(soup.select_one("#postview a.back"))
-    pv.select_one(".pv").insert(0, back)
+    cr = guide_crumbs(gid, lang)
+    pv.select_one(".pv").insert(0, BeautifulSoup(
+        crumbs_html([(n, u.replace(SITE, "")) for n, u in cr[:-1]] + [(cr[-1][0], None)], lang), "html.parser"))
     art = copy_el(POSTS[gid])
     a = art.article
     del a["hidden"]
-    a.select_one(".lede").insert_after(guide_meta_p(POSTS[gid], lang))
+    # the 'Checked on' line moves into the meta line, with the full date
+    for el in a.select(".chk"):
+        el.decompose()
+    a.select_one(".lede").insert_after(guide_meta_p(gid, lang))
     # outline: a guide whose sections are <h3> with no <h2> above them
     for body in a.select(".body"):
         first = body.find(["h2", "h3"])
@@ -602,20 +1126,18 @@ def post_main(gid, lang):
             for h in body.find_all("h3"):
                 h.name = "h2"
                 h["class"] = (h.get("class") or []) + ["h3r"]
+    # a real heading for the sources (it used to be a CSS label)
+    srcs = a.select_one("ol.srcs")
+    if srcs is not None:
+        srcs.insert_before(BeautifulSoup('<h2 class="srcs-h">%s</h2>' % ("Sources" if lang == "en" else "מקורות"),
+                                         "html.parser"))
     pv.select_one("#posts").append(a)
-    ids = list(POSTS)
-    i = ids.index(gid)
-    nav = BeautifulSoup('<nav class="pn" aria-label="%s"></nav>' % ("More guides" if lang == "en" else "מדריכים נוספים"),
-                        "html.parser")
-    for el_id, other, lbl in (("prev", ids[i - 1] if i > 0 else None, ("Previous guide", "המדריך הקודם")),
-                              ("next", ids[i + 1] if i + 1 < len(ids) else None, ("Next guide", "המדריך הבא"))):
-        if other:
-            nav.nav.append(BeautifulSoup('<a id="%s" href="#%s"><small>%s</small><span>%s</span></a>'
-                                         % (el_id, other, lbl[0] if lang == "en" else lbl[1],
-                                            guide_h1_html(other, lang)), "html.parser"))
-    pv.select_one(".pv").append(nav)
-    disc = soup.select_one("#postview p.disc")          # the legal/tax footnote, last on every guide
-    if disc is not None:
+    rel = ('<nav class="rel" aria-labelledby="rel-h"><h2 id="rel-h">%s</h2><ul class="rows glist">%s</ul></nav>'
+           % ("Related guides" if lang == "en" else "מדריכים קשורים",
+              "".join(guide_row(g, lang) for g in RELATED[gid])))
+    pv.select_one(".pv").append(BeautifulSoup(rel, "html.parser"))
+    disc = soup.select_one("#postview p.disc")          # the legal/tax footnote, only where it applies
+    if disc is not None and needs_disc(gid):
         pv.select_one(".pv").append(copy_el(disc))
     fill_generated(pv, lang)
     return pv.main
@@ -623,33 +1145,25 @@ def post_main(gid, lang):
 
 # ---------------------------------------------------------------- metadata --
 def page_title_desc(key, lang):
+    if key == "home":
+        return HOME_HE[0], HOME_HE[1], lang_text(VIEWS["home"].find("h1"), lang)
     if key in GUIDES:
-        post = POSTS[key]
-        h1 = lang_text(post.h1, lang)
-        lede = lang_text(post.select_one(".lede"), lang)
-        if len(lede) < 110:
-            # add the guide's opening paragraphs or list items, word for word, in whole sentences
-            body = post.select_one(".body." + lang)
-            more = []
-            if body is not None:
-                for el in body.find_all(["p", "li"])[:4]:
-                    more.append(lang_text(el, lang))
-            lede = sent_desc(lede + " " + " ".join(more))
-        t = GUIDES[key][1] if (lang == "en" and GUIDES[key][1]) else h1
-        return t, lede, h1
+        g = GUIDES[key]
+        return g["title_" + lang], g["desc_" + lang], lang_text(POSTS[key].h1, lang)
     path, t_en, d_en = PAGES[key]
+    if key == "editorial":
+        return (t_en, d_en, EDITORIAL["en"][0]) if lang == "en" else (HE_TITLES[key], HE_DESCS[key], EDITORIAL["he"][0])
     if key == "about":
         h1 = lang_text(about_sec.find("h2"), lang)
         if lang == "en":
             return t_en, d_en, h1
-        foot = lang_text(BAND.select_one("footer.foot p"), "he")
-        return HE_TITLES["about"], foot, h1
+        return HE_TITLES["about"], lang_text(about_sec.select_one(".about-def"), "he"), h1
     v = VIEWS[key]
     h1 = lang_text(v.find("h1"), lang)
     if lang == "en":
         return t_en, d_en or v.get("data-desc"), h1
     lead = v.select_one("p.lead")
-    return HE_TITLES.get(key, h1), lang_text(lead, "he"), h1
+    return HE_TITLES.get(key, h1), HE_DESCS.get(key) or lang_text(lead, "he"), h1
 
 
 def clip(s, n=158):
@@ -659,35 +1173,11 @@ def clip(s, n=158):
     cut = s[:n].rsplit(" ", 1)[0].rstrip(",;:.")
     return cut + "…"
 
-def guide_dates(key):
-    """(published, modified) for a guide: modified is the 'Checked on' date on the guide, if later."""
-    pub = PUBLISHED.get(key, LASTMOD)
-    mod = pub
-    chk = POSTS[key].select_one(".chk")
-    m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", chk.get_text() if chk else "")
-    if m:
-        mod = max(pub, "%s-%s-%s" % (m.group(3), m.group(2), m.group(1)))
-    return pub, mod
 
-
-def sent_desc(text, n=158):
-    """Whole sentences that fit in n characters; no ellipsis."""
-    text = " ".join(text.split())
-    parts = re.split(r"(?<=[.!?])\s+", text)
-    out = ""
-    for p in parts:
-        cand = (out + " " + p).strip()
-        if len(cand) > n:
-            if len(out) >= 110:
-                break
-            continue  # skip a sentence that doesn't fit, try the next whole one
-        out = cand
-    return out or clip(text, n)
-
-
-
-def org_node():
-    return json.loads(json.dumps(ORG_LD))
+def org_node(lang="en"):
+    n = json.loads(json.dumps(ORG_LD))
+    n["description"] = ORG_DESC_EN if lang == "en" else ORG_DESC_HE
+    return n
 
 
 def person_node():
@@ -696,7 +1186,7 @@ def person_node():
         "jobTitle": "Founder, licensed real-estate broker in Israel",
         "image": SITE + "/img/assaf.jpg", "url": SITE + "/about/",
         "worksFor": {"@id": SITE + "/#org"}, "knowsLanguage": ["en", "he"],
-        "homeLocation": {"@type": "Place", "name": "Tel Aviv"},
+        "homeLocation": {"@type": "Place", "name": "Tel Aviv-Yafo"},
     }
 
 
@@ -722,26 +1212,44 @@ def faq_node(main, lang, url):
 
 def jsonld(key, lang, title, desc, h1, main):
     url = SITE + p_for(key, lang)
-    crumbs = [{"name": BRAND, "item": SITE + "/"}]
+    home = SITE + p_for("home", lang)
     if key in GUIDES:
-        crumbs.append({"name": "Guides" if lang == "en" else "מדריכים", "item": SITE + p_for("guides", lang)})
-    crumbs.append({"name": h1, "item": url})
+        crumbs = [{"name": n, "item": u} for n, u in guide_crumbs(key, lang)]
+    elif key == "home":
+        crumbs = [{"name": BRAND, "item": home}]
+    else:
+        crumbs = [{"name": BRAND if lang == "en" else "ראשי", "item": home}]
+        if key == "editorial":
+            crumbs.append({"name": "About" if lang == "en" else "עלינו", "item": SITE + p_for("about", lang)})
+        crumbs.append({"name": h1, "item": url})
     bc = {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
           "itemListElement": [dict(c, **{"@type": "ListItem", "position": i + 1}) for i, c in enumerate(crumbs)]}
     page_type = {"contact": "ContactPage", "about": "AboutPage", "guides": "CollectionPage"}.get(key, "WebPage")
     page = {"@type": page_type, "@id": url + "#webpage", "url": url, "name": title, "description": desc,
             "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}, "breadcrumb": {"@id": url + "#breadcrumb"},
             "about": {"@id": SITE + "/#org"}, "dateModified": guide_dates(key)[1] if key in GUIDES else LASTMOD}
-    graph = [org_node(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": BRAND,
-                          "inLanguage": ["en", "he"], "publisher": {"@id": SITE + "/#org"}}, page, bc]
+    graph = [org_node(lang), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": BRAND,
+                              "alternateName": ["Nest Israel", "נסט ישראל"],
+                              "inLanguage": ["en", "he"], "publisher": {"@id": SITE + "/#org"}}, page, bc]
     if key in GUIDES:
+        pub, mod = guide_dates(key)
         page["mainEntity"] = {"@id": url + "#article"}
-        graph.append({"@type": "Article", "@id": url + "#article", "headline": h1[:110], "description": desc,
-                      "inLanguage": lang, "url": url, "mainEntityOfPage": {"@id": url + "#webpage"},
-                      "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
-                      "datePublished": guide_dates(key)[0], "dateModified": guide_dates(key)[1],
-                      "image": SITE + "/img/og.jpg",
-                      "articleSection": CATS[POSTS[key]["data-cat"]][0 if lang == "en" else 1]})
+        page["lastReviewed"] = chk_iso(key) or mod
+        body = main.select_one(".body." + lang)
+        words = len((body or main).get_text(" ").split())
+        cites = []
+        for a_ in main.select("ol.srcs a[href]"):
+            if a_["href"].startswith("http"):
+                cites.append({"@type": "CreativeWork", "name": text_of(a_), "url": a_["href"]})
+        art = {"@type": "Article", "@id": url + "#article", "headline": h1[:110], "description": desc,
+               "inLanguage": lang, "url": url, "mainEntityOfPage": {"@id": url + "#webpage"},
+               "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
+               "datePublished": pub, "dateModified": mod, "image": SITE + "/img/og.jpg",
+               "wordCount": words, "isAccessibleForFree": True,
+               "articleSection": CATS[POSTS[key]["data-cat"]][0 if lang == "en" else 1]}
+        if cites:
+            art["citation"] = cites
+        graph.append(art)
     if key == "about":
         page["mainEntity"] = {"@id": SITE + "/#asaf"}
         graph.append(person_node())
@@ -752,7 +1260,7 @@ def jsonld(key, lang, title, desc, h1, main):
     if key == "guides":
         graph.append({"@type": "ItemList", "@id": url + "#list", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": SITE + p_for(g, lang), "name": lang_text(POSTS[g].h1, lang)}
-            for i, g in enumerate(POSTS)]})
+            for i, g in enumerate([g for k in CAT_ORDER for g in POSTS if POSTS[g]["data-cat"] == k])]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -768,11 +1276,13 @@ def chrome(lang, key):
         strip_lang(part, lang)
         drop_interactive(part)
         fix_links(part, lang, key)
+    # the popup's text is not page content: keep it out of search snippets
+    pop.find(id="lead-pop")["data-nosnippet"] = ""
     # language switch: links to the same page in the other language
     g = hdr.select_one(".lang")
     for b in g.find_all("button"):
         l = b["data-l"]
-        a = hdr.new_tag("a", href=p_for(key, l) if key else ("/" if l == "en" else p_for("guides", "he")))
+        a = hdr.new_tag("a", href=p_for(key, l) if key else p_for("home", l))
         a["lang"] = l
         a["hreflang"] = l
         a["data-l"] = l
@@ -799,7 +1309,18 @@ STATIC_CSS = (".lang a.lsw{color:var(--mute);text-decoration:none;padding:0 4px;
               # same look as the <h3> these were promoted from
               ".post .body h2.h3r{font-size:clamp(20px,1.7vw,24px);line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:0}"
               ".post .rules h2.h3r{font-size:21px;margin-bottom:8px}"
-              "html[lang=he] .post .body h2.h3r{line-height:1.3;letter-spacing:-.01em}")
+              "html[lang=he] .post .body h2.h3r{line-height:1.3;letter-spacing:-.01em}"
+              # breadcrumbs, meta line, related guides, guides hub, editorial page
+              ".crumbs ol{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--mute)}"
+              ".crumbs li+li::before{content:'›';margin:0 8px;opacity:.6}"
+              ".crumbs a{color:var(--mute)}.crumbs [aria-current]{color:var(--ink)}"
+              ".post .meta a{color:var(--mute)}"
+              ".rel{margin-top:56px}.rel h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 8px}"
+              ".hub-start,.hub-cat{margin:0 0 64px;scroll-margin-top:110px}.hub h2{margin:0 0 6px}.hub>section>p.mute{margin:0 0 18px}"
+              ".hub-ol{counter-reset:hs}.hub-ol>li{counter-increment:hs}"
+              ".hub-ol>li>a .m::before{content:counter(hs) '. ';font-weight:600;color:var(--ink)}"
+              ".post.ed{max-width:72ch;font-size:18px;line-height:1.7}.post.ed h2{margin:40px 0 12px;font-size:clamp(22px,2.2vw,28px)}"
+              ".post.ed p{margin:0 0 14px}")
 
 STATIC_JS = ("(function(){var d=document,l=d.documentElement.lang;try{localStorage.setItem('kg-lang',l)}catch(e){}"
              "var b=d.getElementById('menu-b'),m=d.getElementById('msheet'),x=d.getElementById('menu-x');"
@@ -813,8 +1334,19 @@ STATIC_JS = ("(function(){var d=document,l=d.documentElement.lang;try{localStora
              "(function(){var D=document.getElementById('doors');if(!D||!('IntersectionObserver' in window))return;function go(){var b=D.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;D.querySelectorAll('.door').forEach(function(d){var r=d.getBoundingClientRect();d.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');d.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});D.classList.add('one')}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(go,2400)}},{threshold:.6});io.observe(D)})();")
 
 
-def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", robots="index,follow,max-image-preview:large"):
-    full_title = "%s | %s" % (title, BRAND)
+def fonts_for(lang):
+    """Google Fonts URL with only the families a page in this language uses.
+    English: Instrument Sans (text), Heebo (Hebrew words on English pages), Marcellus (logo), Cormorant (headings).
+    Hebrew: Heebo (text, also Latin), Marcellus (logo), Frank Ruhl Libre (headings)."""
+    fams = re.findall(r"family=([^&]+)", FONTS)
+    keep = (("Instrument", "Heebo", "Marcellus", "Cormorant") if lang == "en" else ("Heebo", "Marcellus", "Frank"))
+    out = [f for f in fams if f.startswith(keep)]
+    return "https://fonts.googleapis.com/css2?" + "&".join("family=" + f for f in out) + "&display=swap"
+
+
+def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", robots="index,follow,max-image-preview:large",
+              full_title=None):
+    full_title = full_title or "%s | %s" % (title, BRAND)
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (h, u) for h, u in alternates)
     return """<head>
 <meta charset="utf-8">
@@ -829,7 +1361,7 @@ def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", r
 {ogurl}<meta property="og:image" content="{site}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NestIsrael, relocation concierge and guides for moving to Israel, beside an illustration of a white Bauhaus building in Tel Aviv">
+<meta property="og:image:alt" content="{ogalt}">
 <meta property="og:locale" content="{loc}">
 <meta property="og:locale:alternate" content="{loc2}">
 <meta name="twitter:card" content="summary_large_image">
@@ -845,8 +1377,10 @@ def head_html(lang, title, desc, canonical, alternates, ld, og_type="website", r
         t=html.escape(full_title, quote=True), d=html.escape(desc, quote=True), robots=robots,
         canon=('<link rel="canonical" href="%s">\n' % canonical) if canonical else "",
         alt=alt, ogt=og_type, ogurl=('<meta property="og:url" content="%s">\n' % canonical) if canonical else "",
+        ogalt=("NestIsrael, relocation concierge and guides for moving to Israel, beside an illustration of a white Bauhaus building"
+               if lang == "en" else "NestIsrael, ליווי ומדריכים למעבר לישראל, לצד איור של בניין באוהאוס לבן"),
         site=SITE, loc="en_US" if lang == "en" else "he_IL", loc2="he_IL" if lang == "en" else "en_US",
-        icon=ICON, fonts=FONTS, cv=CSS_V, scss=STATIC_CSS,
+        icon=ICON, fonts=fonts_for(lang), cv=CSS_V, scss=STATIC_CSS,
         ld=('<script type="application/ld+json">%s</script>\n' % ld.replace("</", "<\\/")) if ld else "")
 
 
@@ -870,8 +1404,9 @@ def page_html(lang, key, main, title, desc, ld, og_type="website", canonical=Tru
     else:
         alternates, canon = [], None
     head = head_html(lang, title, desc, canon if canonical else None, alternates if canonical else [], ld, og_type,
-                     robots or "index,follow,max-image-preview:large")
-    return ("<!DOCTYPE html>\n<!-- Generated by tools/build_pages.py from index.html. Do not edit by hand. -->\n"
+                     robots or "index,follow,max-image-preview:large",
+                     full_title=title if key == "home" else None)
+    return ("<!DOCTYPE html>\n<!-- Generated by tools/build_pages.py from src/index.html. Do not edit by hand. -->\n"
             '<html lang="{l}" dir="{d}">\n{head}\n<body>\n{skip}\n{sprite}\n{hdr}\n{ms}\n{main}\n{band}\n{pop}\n{bbar}\n'
             "<script>{js}</script>\n<script>\n{lead_js}\n</script>\n</body>\n</html>\n").format(
         l=lang, d="rtl" if lang == "he" else "ltr", head=head, skip=skip, sprite=sprite, hdr=hdr, ms=ms,
@@ -879,8 +1414,23 @@ def page_html(lang, key, main, title, desc, ld, og_type="website", canonical=Tru
 
 
 # ------------------------------------------------------------- llms (text) --
-def md_text(el):
-    """Very small HTML -> Markdown-ish text for llms-full.txt."""
+def md_table(t):
+    rows = []
+    for tr in t.find_all("tr"):
+        cells = [text_of(c).replace("|", "/") for c in tr.find_all(["th", "td"])]
+        if cells:
+            rows.append(cells)
+    if not rows:
+        return ""
+    n = max(len(r) for r in rows)
+    rows = [r + [""] * (n - len(r)) for r in rows]
+    out = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * n]
+    out += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+    return "\n\n" + "\n".join(out) + "\n\n"
+
+
+def md_text(el, base=1):
+    """Small HTML -> Markdown for llms-full.txt. Headings are shifted so h1 -> '#' * (1 + base)."""
     out = []
 
     def walk(n):
@@ -894,12 +1444,18 @@ def md_text(el):
         if "hrow" in (n.get("class") or []) or n.name == "bdi":
             out.append(" " + text_of(n) + " ")
             return
+        if n.name == "table":
+            out.append(md_table(n))
+            return
         if n.name in ("h1", "h2", "h3", "h4"):
-            out.append("\n\n" + "#" * (int(n.name[1]) + 1) + " " + text_of(n) + "\n\n")
+            out.append("\n\n" + "#" * min(6, int(n.name[1]) + base) + " " + text_of(n) + "\n\n")
+            return
+        if n.name == "summary":
+            out.append("\n\n### " + text_of(n) + "\n\n")
             return
         if n.name == "li":
             out.append("\n- ")
-        if n.name in ("p", "div", "section", "ul", "ol", "table", "details", "summary", "tr", "figure"):
+        if n.name in ("p", "div", "section", "ul", "ol", "details", "figure"):
             out.append("\n")
         if n.name == "a" and n.get("href", "").startswith(("http", "/")):
             t = text_of(n)
@@ -907,11 +1463,9 @@ def md_text(el):
             if t:
                 out.append("[%s](%s)" % (t, href))
             return
-        if n.name in ("td", "th"):
-            out.append(" | ")
         for c in n.children:
             walk(c)
-        if n.name in ("p", "div", "li", "tr", "summary"):
+        if n.name in ("p", "div", "li"):
             out.append("\n")
 
     walk(el)
@@ -919,14 +1473,48 @@ def md_text(el):
     s = re.sub(r"[ \t]+", " ", s)
     s = re.sub(r" *\n *", "\n", s)
     s = re.sub(r"\n{3,}", "\n\n", s)
+    # list items one per line, not separated by blank lines
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(r"(\n- [^\n]*)\n\n(?=- )", r"\1\n", s)
     return s.strip()
+
+
+def md_guide(gid, lang, main):
+    """One guide as Markdown: one H1, a Category/Checked line, the text, FAQ as ### and #### Sources."""
+    art = copy_el(main.select_one("article.post"))
+    for el in art.select("h1, .lede, .meta, .srcs-h, ol.srcs"):
+        el.decompose()
+    pub, mod = guide_dates(gid)
+    cat = CATS[POSTS[gid]["data-cat"]][0 if lang == "en" else 1]
+    lines = ["# " + lang_text(POSTS[gid].h1, lang), "",
+             "URL: %s%s" % (SITE, p_for(gid, lang)),
+             ("Category: %s · Checked on: %s · Updated: %s" if lang == "en" else "קטגוריה: %s · נבדק: %s · עודכן: %s")
+             % (cat, chk_iso(gid) or mod, mod), "",
+             "> " + lang_text(POSTS[gid].select_one(".lede"), lang), "",
+             md_text(art, base=0)]
+    src = main.select("ol.srcs li a[href]")
+    if src:
+        lines += ["", "#### Sources" if lang == "en" else "#### מקורות", ""]
+        lines += ["- [%s](%s)" % (text_of(a), a["href"]) for a in src]
+    return "\n".join(lines)
+
+
+def md_view(key, lang, main):
+    m = copy_el(main)
+    h1 = m.find("h1")
+    title = text_of(h1) if h1 else key
+    if h1:
+        h1.decompose()
+    return "# %s\n\nURL: %s%s\n\n%s" % (title, SITE, p_for(key, lang), md_text(m, base=0))
 
 
 # -------------------------------------------------------------------- build --
 def build():
-    write("assets/site.css", "/* Generated by tools/build_pages.py from index.html + refine.css. Do not edit. */\n" + CSS)
+    write("assets/site.css", "/* Generated by tools/build_pages.py from src/index.html + refine.css. Do not edit. */\n" + CSS)
     urls = []  # (key, lang)
-    full_txt = []
+    full_txt = {"en": [], "he": []}
     summaries = {}
     for key in all_keys():
         for lang in LANGS:
@@ -946,10 +1534,16 @@ def build():
             out = p_for(key, lang).strip("/") + "/index.html"
             write(out, doc)
             urls.append((key, lang))
-            if lang == "en":
-                summaries[key] = (title, desc)
-                txt = md_text(BeautifulSoup(doc, "html.parser").find(id=main["id"]) or main)
-                full_txt.append("\n\n---\n\n# %s\nURL: %s%s\n\n%s" % (title, SITE, p_for(key, "en"), txt))
+            summaries[(key, lang)] = (title, desc)
+            built = BeautifulSoup(doc, "html.parser").find(id=main["id"]) or main
+            full_txt[lang].append(md_guide(key, lang, built) if key in GUIDES else md_view(key, lang, built))
+
+    # the Hebrew home page (the English home page is the app, index.html)
+    main = view_main("home", "he")
+    title, desc, h1 = page_title_desc("home", "he")
+    tmp = copy_el(main)
+    strip_lang(tmp, "he")
+    write("he/index.html", page_html("he", "home", main, title, desc, jsonld("home", "he", title, desc, h1, tmp)))
 
     # 404 page (any unknown URL on GitHub Pages)
     nf = BeautifulSoup(
@@ -966,14 +1560,16 @@ def build():
                                 canonical=False, robots="noindex"))
 
     # sitemap
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-          "<url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (SITE, LASTMOD)]
-    for key, lang in urls:
-        alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (h, SITE, p_for(key, l))
+    def alts(key):
+        return "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (h, SITE, p_for(key, l))
                        for h, l in (("en", "en"), ("he", "he"), ("x-default", "en")))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for lang in LANGS:
+        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE, p_for("home", lang), LASTMOD, alts("home")))
+    for key, lang in urls:
         lm = guide_dates(key)[1] if key in GUIDES else LASTMOD
-        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE, p_for(key, lang), lm, alts))
+        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE, p_for(key, lang), lm, alts(key)))
     priv = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "privacy.html"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip() or LASTMOD
     sm.append("<url><loc>%s/privacy.html</loc><lastmod>%s</lastmod></url>" % (SITE, priv))
@@ -984,72 +1580,85 @@ def build():
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
 
-    # robots.txt
+    # robots.txt (src/ holds the editable copy of the homepage: not for search)
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
             "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Googlebot", "Bingbot",
             "Applebot", "Applebot-Extended", "CCBot", "meta-externalagent", "DuckAssistBot", "MistralAI-User"]
-    rb = ["# nestisrael.com: everything public may be crawled, including by AI search and assistants."]
-    for b in bots:
-        rb += ["", "User-agent: %s" % b, "Allow: /"]
-    rb += ["", "User-agent: *", "Allow: /", "", "Sitemap: %s/sitemap.xml" % SITE]
+    rb = ["# nestisrael.com: everything public may be crawled, including by AI search and assistants.",
+          "# /src/ and /tools/ hold the site's source files, not pages."]
+    for b in bots + ["*"]:
+        rb += ["", "User-agent: %s" % b, "Allow: /", "Disallow: /src/", "Disallow: /tools/"]
+    rb += ["", "Sitemap: %s/sitemap.xml" % SITE]
     write("robots.txt", "\n".join(rb) + "\n")
 
     # llms.txt
-    foot = BAND.select_one("footer.foot p")
+    def_en = lang_text(BAND.select_one("footer.foot .foot-def"), "en")
     lines = ["# NestIsrael", "",
-             "> " + ORG_LD["description"], "",
-             lang_text(foot, "en"), "",
-             "Website: %s/ (English and Hebrew). Free 20-minute intro call: %s/#contact. WhatsApp: %s." % (SITE, SITE, PHONE),
-             "Address: %s, %s, Israel." % (ORG_LD["address"]["streetAddress"], ORG_LD["address"]["addressLocality"]),
+             "> " + def_en, "",
+             "Website: %s/ (English) and %s/he/ (Hebrew). Free 20-minute intro call: %s/#contact. WhatsApp: %s."
+             % (SITE, SITE, SITE, PHONE),
+             "Address: %s, %s, Israel. Serves all of Israel." % (ORG_LD["address"]["streetAddress"], ORG_LD["address"]["addressLocality"]),
+             "Also known as: Nest Israel, נסט ישראל.",
              "",
-             "## Key facts", ""]
-    for li in KEY_FACTS():
-        lines.append("- " + li)
+             "## Editorial policy", "",
+             "Guides are based on official sources (gov.il, Bituach Leumi, the Israel Tax Authority, the Bank of Israel, "
+             "municipalities, Kol Zchut), list their sources, and show the date each was last checked. They are general "
+             "information, not legal or tax advice. Details: %s%s" % (SITE, p_for("editorial", "en")),
+             "", "## Services and prices", ""]
+    services, faq = KEY_FACTS()
+    lines += ["- " + f for f in services]
+    lines += ["", "## FAQ", ""]
+    lines += ["- " + f for f in faq]
     lines += ["", "## Pages", ""]
     for k in PAGES:
-        t, d = summaries[k]
+        t, d = summaries[(k, "en")]
         lines.append("- [%s](%s%s): %s" % (t, SITE, p_for(k, "en"), d))
     lines += ["", "## Guides", ""]
     for k in GUIDES:
-        t, d = summaries[k]
-        lines.append("- [%s](%s%s): %s" % (lang_text(POSTS[k].h1, "en"), SITE, p_for(k, "en"), d))
-    lines += ["", "## Hebrew", "",
-              "Every page above also exists in Hebrew under %s/he/ (for example %s%s)." % (SITE, SITE, p_for("guides", "he")),
-              "", "## Optional", "",
-              "- [Full text of all pages](%s/llms-full.txt)" % SITE,
+        lines.append("- [%s](%s%s): %s" % (GUIDES[k]["title_en"], SITE, p_for(k, "en"), GUIDES[k]["desc_en"]))
+    lines += ["", "## Hebrew guides (מדריכים בעברית)", "",
+              "- [דף הבית](%s/he/)" % SITE,
+              "- [כל המדריכים](%s%s)" % (SITE, p_for("guides", "he"))]
+    for k in GUIDES:
+        lines.append("- [%s](%s%s): %s" % (GUIDES[k]["title_he"], SITE, p_for(k, "he"), GUIDES[k]["desc_he"]))
+    lines += ["", "## Optional", "",
+              "- [Full text of all pages, English](%s/llms-full.txt)" % SITE,
+              "- [Full text of all pages, Hebrew](%s/llms-full-he.txt)" % SITE,
               "- [Privacy policy](%s/privacy.html)" % SITE,
               "- [Accessibility statement](%s/accessibility.html)" % SITE]
     write("llms.txt", "\n".join(lines) + "\n")
-    write("llms-full.txt", "# NestIsrael: full text of the website (English)\n\n> "
-          + ORG_LD["description"] + "\n" + "".join(full_txt) + "\n")
+    write("llms-full.txt", "# NestIsrael: full text of the website (English)\n\n> " + def_en
+          + "\n\n" + "\n\n---\n\n".join(full_txt["en"]) + "\n")
+    def_he = lang_text(BAND.select_one("footer.foot .foot-def"), "he")
+    write("llms-full-he.txt", "# NestIsrael: כל הטקסט באתר (עברית)\n\n> " + def_he
+          + "\n\n" + "\n\n---\n\n".join(full_txt["he"]) + "\n")
 
+    if _HASHES_NEW != _HASHES:
+        write(HASH_FILE, json.dumps(_HASHES_NEW, indent=1, sort_keys=True) + "\n")
     update_index()
-    print("built %d pages, lastmod %s" % (len(urls), LASTMOD))
-
-
-def ORG_SUMMARY_EL():
-    return VIEWS["home"].select_one(".hero p.lead")
+    print("built %d pages + he/index.html, lastmod %s" % (len(urls), LASTMOD))
 
 
 def KEY_FACTS():
-    """Facts quoted from the site (homepage package cards, home services, FAQ)."""
-    facts = []
+    """(services and prices, FAQ): quoted from the site (homepage package cards, home services, FAQ)."""
+    services, faq = [], []
     pk = VIEWS["home"].select_one("#home-pk")
     for c in pk.select(".tcard"):
-        facts.append("%s (%s): %s. %s." % (lang_text(c.h3, "en"), lang_text(c.select_one("p.mute"), "en"),
-                                          lang_text(c.select_one(".tprice"), "en"),
-                                          lang_text(c.select_one("p.small"), "en")))
+        services.append("%s (%s): %s. %s." % (lang_text(c.h3, "en"), lang_text(c.select_one("p.mute"), "en"),
+                                             lang_text(c.select_one(".tprice"), "en"),
+                                             lang_text(c.select_one("p.small"), "en")))
     for r in pk.select(".hrow"):
         s = r.find_all("span", recursive=False)
-        facts.append("%s: %s." % (lang_text(s[0], "en"), lang_text(s[1], "en")))
+        services.append("%s: %s." % (lang_text(s[0], "en"), lang_text(s[1], "en")))
+    services.append(lang_text(VIEWS["how"].select_one("#how-we-work .lines p"), "en"))
+    services.append(lang_text(pk.select_one(".pfoot p"), "en"))
     for d in VIEWS["packages"].select(".faq details")[:5]:
         c = copy_el(d.find("p"))
         for a in c.find_all("a"):
             a.decompose()
-        facts.append("%s %s" % (lang_text(d.summary, "en"), lang_text(c, "en")))
-    facts.append(lang_text(VIEWS["how"].select_one("#how-we-work .lines p"), "en"))
-    facts.append(lang_text(pk.select_one(".pfoot p"), "en"))
-    return [re.sub(r"\s+([,.])", r"\1", f) for f in facts]
+        faq.append("%s %s" % (lang_text(d.summary, "en"), lang_text(c, "en")))
+    clean = lambda l: [re.sub(r"\s+([,.])", r"\1", f) for f in l]
+    return clean(services), clean(faq)
 
 
 # ------------------------------------------------------- index.html update --
@@ -1058,26 +1667,59 @@ MARK_A = "<!-- static-paths:start (generated by tools/build_pages.py) -->"
 MARK_B = "<!-- static-paths:end -->"
 
 
+def lean_index(s):
+    """The public index.html: the app from src/index.html without the guide texts.
+
+    Each <article class="post"> keeps its h1 and lede (the cards, rows, search and Ask Nest use them) and gets
+    data-min (reading time), data-lean (the app loads the text from the guide's page) and data-disc (show the
+    legal/tax footnote). The glossary has no body text (its table is filled by the script) and stays whole.
+    """
+    def one(m):
+        art = m.group(0)
+        gid = m.group(1)
+        post = POSTS[gid]
+        attrs = ' data-min="%d"' % minutes(post) + (' data-disc="1"' if needs_disc(gid) else "")
+        if '<div class="body' not in art:
+            return art.replace('id="%s"' % gid, 'id="%s"%s' % (gid, attrs), 1)
+        h1 = re.search(r"<h1>.*?</h1>", art, re.S).group(0)
+        lede = re.search(r'<p class="lede">.*?</p>', art, re.S).group(0)
+        tag = re.match(r"<article[^>]*>", art).group(0)
+        tag = tag.replace('id="%s"' % gid, 'id="%s"%s data-lean="1"' % (gid, attrs), 1)
+        return "%s\n%s\n%s\n</article>" % (tag, h1, lede)
+    out, n = re.subn(r'<article class="post" id="([^"]+)"[^>]*>.*?</article>', one, s, flags=re.S)
+    assert n == len(POSTS), (n, len(POSTS))
+    out = out.replace("<!-- static-paths:start", "<!-- Generated by tools/build_pages.py from src/index.html: edit src/index.html, not this file. -->\n<!-- static-paths:start", 1)
+    return out
+
+
 def update_index():
-    """Give the homepage real links to the static pages, keeping hash routing.
+    """Give the homepage real links to the static pages, and write the public index.html.
 
     - every <a href="#key"> for a page key becomes <a href="/path/">
     - a small script (between the markers) maps those paths back to #key on
-      click, so the app still routes by hash exactly as before
+      click, so the app still routes by hash; guide and editorial links load
+      their own page (in Hebrew when the app is in Hebrew), and an old
+      /#guide-... link is sent to the guide's page
     - the three places where the script builds guide links use the same map
+    - src/index.html keeps the full guides; index.html gets lean_index()
     """
-    s = read("index.html")
+    s = read(SRC_PATH)
     orig = s
     en_map = {k: p_for(k, "en") for k in all_keys()}
+    real_pages = [k for k in en_map if k in GUIDES or k in STATIC_ONLY]
     # CTAs to #contact keep opening the booking form on the homepage
-    link_map = {k: v for k, v in en_map.items() if k not in INDEX_KEEP_HASH}
-    block = (MARK_A + "\n<script>window.NESTP=%s;\n"
+    link_map = {k: v for k, v in en_map.items() if k not in INDEX_KEEP_HASH and k not in STATIC_ONLY}
+    block = (MARK_A + "\n<script>window.NESTP=%s;window.NESTX=%s;\n"
+             "(function(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}"
+             "if(/^guide-/.test(h)&&NESTP[h]){var l='en';try{l=localStorage.getItem('kg-lang')||'en'}catch(e){}"
+             "location.replace((l==='he'?'/he':'')+NESTP[h]);}})();\n"
              "document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;"
              "var a=e.target.closest&&e.target.closest('a[href^=\"/\"]');if(!a||a.target||a.hasAttribute('download'))return;"
              "var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;var k=null;"
              "for(var x in NESTP){if(NESTP[x]===u.pathname){k=x;break;}}if(!k)return;"
+             "if(NESTX.indexOf(k)>=0){if(document.documentElement.lang==='he'){e.preventDefault();location.href='/he'+u.pathname+u.hash;}return;}"
              "e.preventDefault();var h='#'+(u.hash?u.hash.slice(1):k);if(window.Nest&&Nest.go)Nest.go(h);else location.hash=h;});</script>\n"
-             + MARK_B) % json.dumps(en_map, separators=(",", ":"))
+             + MARK_B) % (json.dumps(en_map, separators=(",", ":")), json.dumps(real_pages, separators=(",", ":")))
     if MARK_A in s:
         s = re.sub(re.escape(MARK_A) + r".*?" + re.escape(MARK_B), lambda m: block, s, count=1, flags=re.S)
     else:
@@ -1086,7 +1728,6 @@ def update_index():
         s = s.replace(anchor, block + "\n" + anchor, 1)
 
     # static <a href="#key"> in the markup (not inside <script>)
-    head_end = s.index("</head>")
     body_start = s.index("<body")
     script_start = s.index(MARK_A)
     part = s[body_start:script_start]
@@ -1111,8 +1752,16 @@ def update_index():
         assert s.count(old) == 1, "expected exactly one: %s" % old
         s = s.replace(old, new, 1)
     if s != orig:
-        write("index.html", s)
-        print("index.html: links and path map updated")
+        write(SRC_PATH, s)
+        print("%s: links and path map updated" % SRC_PATH)
+    pub = lean_index(s)
+    try:
+        cur = read("index.html")
+    except OSError:
+        cur = None
+    if pub != cur:
+        write("index.html", pub)
+        print("index.html written (%d KB, source %d KB)" % (len(pub.encode()) // 1024, len(s.encode()) // 1024))
 
 
 if __name__ == "__main__":

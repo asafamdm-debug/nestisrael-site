@@ -1,60 +1,99 @@
 # nestisrael.com: everything public may be crawled, including by AI search and assistants.
+# /src/ and /tools/ hold the site's source files, not pages.
 
 User-agent: GPTBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Applebot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: CCBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: MistralAI-User
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 Sitemap: https://nestisrael.com/sitemap.xml
