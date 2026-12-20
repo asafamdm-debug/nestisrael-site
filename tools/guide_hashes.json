@@ -1,27 +1,27 @@
 {
  "guide-aliyah-numbers": {
   "modified": "2026-12-20",
-  "sha1": "04d3d9e69edf8b3325c8a5f074c86e25cd5d7ab3"
+  "sha1": "5d072ac3b54872a813102353bb3328b4f24e2f52"
  },
  "guide-arnona": {
   "modified": "2026-12-20",
-  "sha1": "4cf5d5040b643ce40cdf4fd062ae888df9aec382"
+  "sha1": "417993cf5ad6f76903271fc785c6242b1879b241"
  },
  "guide-bank": {
   "modified": "2026-12-20",
-  "sha1": "16d1bc6d97583afa8ee5df137d55e3438c5a9871"
+  "sha1": "e22bedb0bc1ab35074fb919dc671fd24387efa10"
  },
  "guide-betterment-tax": {
   "modified": "2026-12-20",
-  "sha1": "3e99af4fee410b8fad4abf588d26c400376480fb"
+  "sha1": "d21458ce7639eda516f21788946af1a203a8f107"
  },
  "guide-buying": {
   "modified": "2026-12-20",
-  "sha1": "5d4065edc7b9d694ef8cbbdeb634e00d539e38b0"
+  "sha1": "a8c874c8f2235bc6401c7d1e1deaafd489025813"
  },
  "guide-car": {
   "modified": "2026-12-20",
-  "sha1": "2df0b0aef36bfb943d5591643db5e55bc9d6d196"
+  "sha1": "818a3040596188005f919dc5c156c9c3bc0c8365"
  },
  "guide-car-insurance": {
   "modified": "2026-12-20",
@@ -45,7 +45,7 @@
  },
  "guide-driving": {
   "modified": "2026-12-20",
-  "sha1": "8775f422d3ab9ba2044a50956e1a3c15daa5639f"
+  "sha1": "517fe9d684aa1f59dc91b5ed093405a8c244e4f9"
  },
  "guide-electricity": {
   "modified": "2026-12-20",
@@ -57,7 +57,7 @@
  },
  "guide-fair-rental-law": {
   "modified": "2026-12-20",
-  "sha1": "467951b1a032eb69710d465585a4217b8d56ff33"
+  "sha1": "140ddaafbcff37edfab67e064e84c8606e8c0826"
  },
  "guide-first-week": {
   "modified": "2026-12-20",
@@ -77,7 +77,7 @@
  },
  "guide-jobs": {
   "modified": "2026-12-20",
-  "sha1": "0cff4a6ece9b5d6b17e5fb067389b6ffa18d4830"
+  "sha1": "381c54636f9de8717146f250b5d3c4e7ec747ef4"
  },
  "guide-licensing": {
   "modified": "2026-12-20",
@@ -85,11 +85,11 @@
  },
  "guide-mortgage": {
   "modified": "2026-12-20",
-  "sha1": "6ddff6a082714061bc498e3bc762596376edd528"
+  "sha1": "148c0df3feca471fe873d6219e6d1f0896467d2c"
  },
  "guide-mortgage-insurance": {
   "modified": "2026-12-20",
-  "sha1": "cf4986206fc93638e0bdccab3339769156771d1c"
+  "sha1": "9d1631af50135d8551ff2e5a4c437f1cac279021"
  },
  "guide-new-build": {
   "modified": "2026-12-20",
@@ -113,7 +113,7 @@
  },
  "guide-pets": {
   "modified": "2026-12-20",
-  "sha1": "944665fd28bf394d4092173ca8c1c297e1cf4e57"
+  "sha1": "f7fed96a7a48898679d2089f9b1cdc25015a39b6"
  },
  "guide-phone": {
   "modified": "2026-12-20",
@@ -129,23 +129,23 @@
  },
  "guide-rent-assistance": {
   "modified": "2026-12-20",
-  "sha1": "00c759a15e463d2ef7ab6f1c33820c8ef9d8d2ef"
+  "sha1": "5481570ec56b2a119acc8ad0dde04bc10b51a467"
  },
  "guide-rental-tax": {
   "modified": "2026-12-20",
-  "sha1": "6110b9eb618185f65efc3314b19b741cd07a48b6"
+  "sha1": "560550dd3d507bac626a356b7e4559720286d972"
  },
  "guide-renting": {
   "modified": "2026-12-20",
-  "sha1": "429f5ee40a23456167d5e7bbbded8f4ca688eef0"
+  "sha1": "728b236124c11e5a8bcdb8ef35e2ca830377a7c6"
  },
  "guide-returning": {
   "modified": "2026-12-20",
-  "sha1": "ce2ed52e9bbe223c7498bcf15c5cbacf4e706675"
+  "sha1": "fa911129d217431e66010691085e9a8b3e9307a4"
  },
  "guide-returning-tax": {
   "modified": "2026-12-20",
-  "sha1": "57ded3cec6ab1809942e3dc6a3ffedd416f3f3f9"
+  "sha1": "8823bbe5bd1e8f2608592b7923cb6f86f1148325"
  },
  "guide-safe-room": {
   "modified": "2026-12-20",
@@ -177,15 +177,15 @@
  },
  "guide-tabu": {
   "modified": "2026-12-20",
-  "sha1": "9912fab33dde11ac82cf1aeb92b8e4ea0923749b"
+  "sha1": "e2fa2ee33bd154fc85f0e543839f6d71cbdfc739"
  },
  "guide-taxes-2026": {
   "modified": "2026-12-20",
-  "sha1": "4066dc47d8bbbf03b66868706ea7e99c2a75ed10"
+  "sha1": "7e3404d4cd9d63f63089e1cdf84f763b2a0910ba"
  },
  "guide-transport": {
   "modified": "2026-12-20",
-  "sha1": "edba1af4dbc473c8ac96cc6e0d8025a18c1b97ca"
+  "sha1": "57d6b841f4233799ae2f5d7e8f332af499a00c0d"
  },
  "guide-ulpan": {
   "modified": "2026-12-20",
@@ -197,14 +197,14 @@
  },
  "guide-vaad-bayit": {
   "modified": "2026-12-20",
-  "sha1": "d6c61096f68ae371c9604f4fa49b9b861e691559"
+  "sha1": "88d7274d1483e391ea11bd720df83a23a95bdd24"
  },
  "guide-wills": {
   "modified": "2026-12-20",
-  "sha1": "cbc8a56cc28ca62aa12ee7fae36f90e32101eb03"
+  "sha1": "76d260b0ee34efbba7f47eed740add470a700fe7"
  },
  "guide-work-rights": {
   "modified": "2026-12-20",
-  "sha1": "9ae080348d08f5500d029f702ca17672c808c6d5"
+  "sha1": "9177084bc4431744e6005ec4390fe83e2958baa4"
  }
 }
