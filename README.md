@@ -62,4 +62,5 @@ are in `PAGE_GUIDES` (the app script in `src/index.html` has the same lists).
 
 Do not edit the generated folders or `index.html` by hand; they are
 overwritten on every run. `robots.txt` keeps `/src/` and `/tools/` out of
-search.
+search. `_config.yml` keeps both folders off the published site (GitHub Pages);
+do not add a `.nojekyll` file, it would publish them again.

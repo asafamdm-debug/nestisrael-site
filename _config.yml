@@ -1,0 +1,7 @@
+# GitHub Pages: copy every file to the site as is, except the ones listed here.
+# The build tools and the editable source stay in the repo but are not published.
+# Do not add a .nojekyll file: it switches this list off and publishes the whole repo.
+exclude:
+  - tools
+  - src
+  - README.md
