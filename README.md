@@ -15,6 +15,7 @@ as its own static page, generated from `src/index.html`:
 |---|---|---|
 | Home | `/` (the app) | `/he/` (static) |
 | Views | `/packages/`, `/your-home/`, `/tax-benefits/`, `/how-it-works/`, `/about/`, `/about/editorial/`, `/returning-residents/`, `/guides/`, `/contact/` | same under `/he/` |
+| Guide categories | `/guides/<category>/` (6 pages, `HUBS` in `tools/build_pages.py`) | `/he/guides/<category>/` |
 | Guides | `/guides/<slug>/` (52 guides) | `/he/guides/<slug>/` |
 
 The public `index.html` is generated too: it is the app from `src/index.html`
@@ -38,6 +39,8 @@ Then commit everything it changed. The script (needs `beautifulsoup4`):
   a link to `/about/editorial/`, a "Sources" heading, four "Related guides"
   (`RELATED`), and the legal/tax footnote only on law and money guides and on
   guides whose "Checked on" line says "not legal or tax advice"
+- guides about a home (`HOME_LINKS`) also link to `/your-home/` and `/packages/`
+  under "Related guides"
 - copies the free guide popup (`#lead-pop` and its script) from the source
   into every page, so the PDF guide can be requested there too
 - writes `index.html`, `he/index.html`, `assets/site.css` (the homepage CSS +

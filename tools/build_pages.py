@@ -12,6 +12,7 @@ Run from the repo root after any copy edit to src/index.html:
     python3 tools/build_pages.py
 
 It (re)writes:
+  - one hub page per guide category (HUBS), e.g. guides/renting-and-buying/
   - one folder per page, e.g. guides/health-fund-bituach-leumi/index.html,
     and the Hebrew version under he/ (he/guides/.../index.html), plus the
     Hebrew home page he/index.html and the editorial page about/editorial/
@@ -398,6 +399,104 @@ CAT_INTRO = {
     "data": ("Aliyah numbers and the Hebrew words you'll need.",
              "נתוני העלייה והמילים בעברית שתצטרכו."),
 }
+# One hub page per category: /guides/<slug>/ and /he/guides/<slug>/, in this order on "Other topics".
+# title/desc: <title> (up to ~60 characters) and meta description (110-158); h1; intro: 2-3 sentences, only facts
+# that a guide in the category (or in "more") already states. "more": guides filed under another category that
+# belong to the topic too, shown in a second list with its own heading.
+HUBS = {
+    "home": dict(slug="renting-and-buying",
+        title_en="Renting and buying a home in Israel: guides for olim",
+        title_he="שכירות וקניית דירה בישראל: כל המדריכים לעולים",
+        desc_en="Our guides to renting or buying a home in Israel: leases, purchase tax, mortgages, nesach tabu, buying from a developer, building fees and renovation.",
+        desc_he="כל המדריכים שלנו לשכירות ולקנייה של דירה בישראל: חוזה, מס רכישה, משכנתא, נסח טאבו, דירה מקבלן, ועד בית, ביטוח משכנתא ושיפוץ.",
+        h1_en="Renting and buying a home in Israel",
+        h1_he="שכירות וקנייה של דירה בישראל",
+        intro_en="Most leases in Israel are for one year with an option to extend, and you owe a broker a fee only if you signed a written order. "
+                 "Buying as an oleh comes down to six steps, from a mortgage approval in principle to registration. "
+                 "These guides cover both, and what comes with the home: taxes, insurance, building fees and renovation.",
+        intro_he="חוזה שכירות בישראל הוא בדרך כלל לשנה עם אופציה להארכה, ולמתווך משלמים רק אם חתמתם על הזמנה בכתב. "
+                 "קניית דירה לעולים עוברת שישה שלבים, מאישור עקרוני למשכנתא ועד הרישום בטאבו. "
+                 "כאן תמצאו מדריכים לשני המסלולים, וגם למה שמגיע עם הדירה: מסים, ביטוח, ועד בית ושיפוץ.",
+        more=["guide-fair-rental-law", "guide-vaad-bayit", "guide-arnona", "guide-rent-assistance", "guide-mortgage",
+              "guide-olim-mortgage", "guide-rental-tax", "guide-betterment-tax"],
+        more_en="More on your home: law, money and tax", more_he="עוד על הדירה: חוק, כסף ומס"),
+    "arrive": dict(slug="arriving-in-israel",
+        title_en="Arriving in Israel: guides for your first months",
+        title_he="מגיעים לישראל: מדריכים לחודשים הראשונים",
+        desc_en="Guides for your first weeks and months in Israel: documents, bank account, health fund, ulpan, schools, driving licence, shipping, phones and transport.",
+        desc_he="מדריכים לשבועות ולחודשים הראשונים בישראל: מסמכים, חשבון בנק, קופת חולים, אולפן, בתי ספר, רישיון נהיגה, משלוח תכולה, טלפון ותחבורה.",
+        h1_en="Arriving in Israel: the first weeks and months",
+        h1_he="מגיעים לישראל: השבועות והחודשים הראשונים",
+        intro_en="Some dates start running when you land. You can drive on a foreign licence for one year from the day you enter, "
+                 "and after three months in Israel you must use an Israeli travel document at the border. "
+                 "These guides go through documents, health, banking, schools, phones, getting around and safety.",
+        intro_he="יש מועדים שמתחילים לרוץ כבר מהנחיתה. ברישיון נהיגה זר מותר לנהוג שנה מיום הכניסה לארץ, "
+                 "ואחרי שלושה חודשים בארץ עוברים את הגבול רק עם מסמך נסיעה ישראלי. "
+                 "המדריכים כאן עוברים על מסמכים, בריאות, בנק, בתי ספר, טלפון, תחבורה וביטחון."),
+    "money": dict(slug="money-and-tax",
+        title_en="Money and tax in Israel: guides for olim",
+        title_he="כסף ומסים בישראל: מדריכים לעולים ולתושבים חוזרים",
+        desc_en="Guides to benefits and taxes for olim and returning residents: sal klita, arnona, rental assistance, child allowance, mortgages, income tax and US taxes.",
+        desc_he="מדריכים להטבות ולמסים לעולים ולתושבים חוזרים: סל קליטה, ארנונה, סיוע בשכר דירה, קצבת ילדים, משכנתא, מס הכנסה ומסים בארה״ב.",
+        h1_en="Money and tax for olim and returning residents",
+        h1_he="כסף ומסים לעולים ולתושבים חוזרים",
+        intro_en="New olim and veteran returning residents pay no Israeli tax on foreign income for ten years, "
+                 "but anyone who became a resident from 1 January 2026 must report it. "
+                 "These guides cover the taxes, and the benefits and allowances you can claim.",
+        intro_he="עולים חדשים ותושבים חוזרים ותיקים לא משלמים מס בישראל על הכנסות מחו״ל במשך עשר שנים, "
+                 "אבל מי שנעשה תושב מ-1 בינואר 2026 חייב לדווח עליהן. "
+                 "המדריכים כאן מסבירים את המסים, ואת ההטבות והקצבאות שאפשר לקבל."),
+    "work": dict(slug="work-and-study",
+        title_en="Work and study in Israel: guides for olim",
+        title_he="עבודה ולימודים בישראל: מדריכים לעולים",
+        desc_en="Guides to working and studying in Israel: finding a job, foreign degree recognition, professional licences, employee rights, tuition help and self-employment.",
+        desc_he="מדריכים לעבודה וללימודים בישראל: חיפוש עבודה, הכרה בתואר מחו״ל, רישוי מקצועי, זכויות עובדים, מימון שכר לימוד ועבודה כעצמאים.",
+        h1_en="Work and study in Israel",
+        h1_he="עבודה ולימודים בישראל",
+        intro_en="If your job needs a licence, you need an Israeli one. Olim who arrived from 1 January 2025 apply to the Ministry of "
+                 "Aliyah and Integration to have a foreign degree evaluated; olim who arrived earlier stay with the Ministry of Education. "
+                 "These guides also cover finding work, your rights as an employee, tuition help and working for yourself.",
+        intro_he="אם המקצוע שלכם דורש רישיון, צריך רישיון ישראלי. עולים שהגיעו מ-1 בינואר 2025 מגישים בקשה לשקילת תואר מחו״ל למשרד "
+                 "העלייה והקליטה, ומי שעלה לפני כן ממשיך מול משרד החינוך. "
+                 "יש כאן גם מדריכים לחיפוש עבודה, לזכויות העובדים, לסיוע בשכר לימוד ולעבודה כעצמאים."),
+    "law": dict(slug="laws",
+        title_en="Israeli laws on renting, buildings and inheritance",
+        title_he="חוקים שכדאי להכיר: שכירות, ועד בית וירושה",
+        desc_en="Plain guides to the Israeli laws olim meet at home: tenant rights under the Fair Rental Law, who pays which va'ad bayit costs, and wills and inheritance.",
+        desc_he="מדריכים בשפה פשוטה לחוקים שפוגשים בבית: זכויות השוכר לפי חוק שכירות הוגנת, מה משלמים לוועד הבית ומי משלם, וצוואה וירושה.",
+        h1_en="The laws behind your lease, your building and your will",
+        h1_he="החוקים שמאחורי חוזה השכירות, הבניין והירושה",
+        intro_en="The Fair Rental Law, passed in July 2017, gives tenants rights that a lease cannot take away, and the law also lists which building "
+                 "payments a landlord can pass on to a tenant. Israel has no inheritance tax, but a will still matters.",
+        intro_he="חוק שכירות הוגנת, שנחקק ביולי 2017, נותן לשוכרים זכויות ששום חוזה לא יכול לשלול, והחוק גם מפרט אילו תשלומים לבניין "
+                 "המשכיר יכול להעביר לשוכר. בישראל אין מס ירושה, אבל צוואה עדיין חשובה."),
+    "data": dict(slug="numbers-and-words",
+        title_en="Aliyah numbers and Hebrew words for olim",
+        title_he="נתוני עלייה ומילון עברית לעולים",
+        desc_en="How many people made aliyah in 2025 and where they came from, 32 Hebrew words for your first week, and 22 terms you'll hear when you look for a home.",
+        desc_he="כמה אנשים עלו לישראל ב-2025 ומאיפה הגיעו, 32 מילים בעברית לשבוע הראשון, ו-22 מונחים ששומעים במעבר, בחיפוש דירה, בבנק ובמשרדי הממשלה.",
+        h1_en="Aliyah in numbers, and the Hebrew words you'll need",
+        h1_he="העלייה במספרים, והמילים בעברית שתצטרכו",
+        intro_en="In 2025, 22,522 people made aliyah to Israel, about 10,000 fewer than in 2024. "
+                 "Here are the numbers by year, country and age, 32 Hebrew words for your first week, "
+                 "and 22 terms that come up when you move and look for a home.",
+        intro_he="ב-2025 עלו לישראל 22,522 איש, כ-10,000 פחות מאשר ב-2024. "
+                 "כאן תמצאו את הנתונים לפי שנה, מדינה וגיל, 32 מילים בעברית לשבוע הראשון, "
+                 "ו-22 מונחים ששומעים במעבר ובחיפוש דירה."),
+}
+assert set(HUBS) == set(CAT_ORDER)
+HUB_KEY = {"hub-" + k: k for k in HUBS}   # page key -> category
+for _k, _c in HUB_KEY.items():
+    PAGES[_k] = ("/guides/%s/" % HUBS[_c]["slug"], HUBS[_c]["title_en"], HUBS[_c]["desc_en"])
+    HE_TITLES[_k], HE_DESCS[_k] = HUBS[_c]["title_he"], HUBS[_c]["desc_he"]
+    assert HUBS[_c]["slug"] not in {g["slug"] for g in GUIDES.values()}
+    for _l in ("en", "he"):
+        assert len(HUBS[_c]["title_" + _l]) <= 60 and 110 <= len(HUBS[_c]["desc_" + _l]) <= 158, \
+            (_k, _l, len(HUBS[_c]["title_" + _l]), len(HUBS[_c]["desc_" + _l]))
+# guides about a home: they also link to the "your home" page and the packages page, under "Related guides"
+HOME_LINKS = ["guide-" + x for x in ("renting buying purchase-tax mortgage new-build tabu rental-tax vaad-bayit "
+                                     "mortgage-insurance renovation betterment-tax olim-mortgage").split()]
+assert all(x in GUIDES for x in HOME_LINKS)
 # "Start here" on the guides hub, in reading order
 START_HERE = ["guide-first-week", "guide-bank", "guide-health", "guide-sal-klita", "guide-ulpan",
               "guide-arnona", "guide-rent-assistance"]
@@ -478,7 +577,7 @@ for _k, _v in RELATED.items():
 # keys that stay on the homepage app (interactive): link to /#key
 SPA_ONLY = {"home", "contact-form", "plan"}
 # pages that exist only as static pages (the app has no view for them)
-STATIC_ONLY = {"editorial"}
+STATIC_ONLY = {"editorial"} | set(HUB_KEY)
 
 LANGS = ("en", "he")
 
@@ -663,7 +762,7 @@ assert set(CATS) >= {"arrive", "home", "money", "law", "data"}, CATS
 VIEWS = {m["id"]: m for m in soup.select("main.view")}
 POSTS = {a["id"]: a for a in soup.select("#posts > article.post")}
 for k in PAGES:
-    assert k in ("about", "editorial") or k in VIEWS, k
+    assert k in ("about", "editorial") or k in HUB_KEY or k in VIEWS, k
 for k in GUIDES:
     assert k in POSTS, k
 missing = set(POSTS) - set(GUIDES)
@@ -924,9 +1023,45 @@ def guides_hub(lang):
             continue
         parts.append('<section class="hub-cat" id="cat-%s" aria-labelledby="cat-%s-h"><h2 id="cat-%s-h">%s</h2><p class="mute">%s</p>'
                      '<div class="idx">%s</div></section>'
-                     % (k, k, k, CATS[k][0 if en else 1], CAT_INTRO[k][0 if en else 1],
+                     % (k, k, k, '<a href="%s">%s</a>' % (p_for("hub-" + k, lang), CATS[k][0 if en else 1]),
+                        CAT_INTRO[k][0 if en else 1],
                         "".join(guide_card(g, lang) for g in ids)))
     return BeautifulSoup('<div class="hub">%s</div>' % "".join(parts), "html.parser")
+
+
+def hub_guides(cat):
+    """All guides on a category's hub page: the category's own, then the "more" list."""
+    return [g for g in POSTS if POSTS[g]["data-cat"] == cat] + HUBS[cat].get("more", [])
+
+
+def hub_main(key, lang):
+    """/guides/<category>/: breadcrumb, intro, the category's guides, and links to the other categories."""
+    cat = HUB_KEY[key]
+    h, en, i = HUBS[cat], lang == "en", 0 if lang == "en" else 1
+    more = h.get("more", [])
+    assert all(g in POSTS and POSTS[g]["data-cat"] != cat for g in more), key
+    cr = [(n, u.replace(SITE, "")) for n, u in hub_crumbs(key, lang)]
+    secs = [("Guides" if en else "המדריכים", [g for g in POSTS if POSTS[g]["data-cat"] == cat])]
+    if more:
+        secs.append((h["more_" + lang], more))
+    body = "".join('<section class="hub-cat"><h2>%s</h2><div class="idx">%s</div></section>'
+                   % (t, "".join(guide_card(g, lang) for g in ids)) for t, ids in secs)
+    others = "".join('<li><a href="%s"><h3>%s</h3><p>%s</p></a></li>'
+                     % (p_for("hub-" + c, lang), CATS[c][i], CAT_INTRO[c][i]) for c in HUBS if c != cat)
+    svc = ('<p class="hub-svc">%s</p>' % home_links(lang)) if cat == "home" else ""
+    return BeautifulSoup(
+        '<main class="view" id="%s"><section class="sec phead"><div class="in">%s<div class="g12"><div class="c7">'
+        '<h1 class="title">%s</h1></div><div class="c5"><p class="lead">%s</p></div></div></div></section>'
+        '<section class="sec" style="padding-top:0"><div class="in"><div class="hub">%s%s'
+        '<section class="hub-cat"><h2>%s</h2><ul class="rows glist">%s</ul></section></div></div></section></main>'
+        % (key, crumbs_html(cr[:-1] + [(cr[-1][0], None)], lang), h["h1_" + lang], h["intro_" + lang], body, svc,
+           "Other topics" if en else "נושאים נוספים", others), "html.parser").main
+
+
+def home_links(lang):
+    """Links to the 'your home' and packages pages, labelled with those pages' own headings."""
+    return " · ".join('<a href="%s">%s</a>' % (p_for(k, lang), html.escape(lang_text(VIEWS[k].h1, lang)))
+                      for k in ("yourhome", "packages"))
 
 
 EDITORIAL = {
@@ -993,6 +1128,8 @@ def view_main(key, lang):
     """The <main> element for a view page, ready for a static page."""
     if key == "editorial":
         return editorial_main(lang)
+    if key in HUB_KEY:
+        return hub_main(key, lang)
     if key == "about":
         sec = copy_el(about_sec)
         m = BeautifulSoup('<main class="view" id="about-page"></main>', "html.parser")
@@ -1103,8 +1240,14 @@ def guide_crumbs(gid, lang):
     cat = POSTS[gid]["data-cat"]
     return [(BRAND if lang == "en" else "ראשי", SITE + p_for("home", lang)),
             ("Guides" if lang == "en" else "מדריכים", SITE + p_for("guides", lang)),
-            (CATS[cat][0 if lang == "en" else 1], SITE + p_for("guides", lang) + "#cat-" + cat),
+            (CATS[cat][0 if lang == "en" else 1], SITE + p_for("hub-" + cat, lang)),
             (lang_text(POSTS[gid].h1, lang), SITE + p_for(gid, lang))]
+
+
+def hub_crumbs(key, lang):
+    return [(BRAND if lang == "en" else "ראשי", SITE + p_for("home", lang)),
+            ("Guides" if lang == "en" else "מדריכים", SITE + p_for("guides", lang)),
+            (CATS[HUB_KEY[key]][0 if lang == "en" else 1], SITE + p_for(key, lang))]
 
 
 def post_main(gid, lang):
@@ -1132,9 +1275,11 @@ def post_main(gid, lang):
         srcs.insert_before(BeautifulSoup('<h2 class="srcs-h">%s</h2>' % ("Sources" if lang == "en" else "מקורות"),
                                          "html.parser"))
     pv.select_one("#posts").append(a)
-    rel = ('<nav class="rel" aria-labelledby="rel-h"><h2 id="rel-h">%s</h2><ul class="rows glist">%s</ul></nav>'
+    more = [home_links(lang)] if gid in HOME_LINKS else []
+    rel = ('<nav class="rel" aria-labelledby="rel-h"><h2 id="rel-h">%s</h2><ul class="rows glist">%s</ul>%s</nav>'
            % ("Related guides" if lang == "en" else "מדריכים קשורים",
-              "".join(guide_row(g, lang) for g in RELATED[gid])))
+              "".join(guide_row(g, lang) for g in RELATED[gid]),
+              "".join('<p class="hub-svc">%s</p>' % x for x in more)))
     pv.select_one(".pv").append(BeautifulSoup(rel, "html.parser"))
     disc = soup.select_one("#postview p.disc")          # the legal/tax footnote, only where it applies
     if disc is not None and needs_disc(gid):
@@ -1151,6 +1296,9 @@ def page_title_desc(key, lang):
         g = GUIDES[key]
         return g["title_" + lang], g["desc_" + lang], lang_text(POSTS[key].h1, lang)
     path, t_en, d_en = PAGES[key]
+    if key in HUB_KEY:
+        return (t_en if lang == "en" else HE_TITLES[key], d_en if lang == "en" else HE_DESCS[key],
+                HUBS[HUB_KEY[key]]["h1_" + lang])
     if key == "editorial":
         return (t_en, d_en, EDITORIAL["en"][0]) if lang == "en" else (HE_TITLES[key], HE_DESCS[key], EDITORIAL["he"][0])
     if key == "about":
@@ -1215,6 +1363,8 @@ def jsonld(key, lang, title, desc, h1, main):
     home = SITE + p_for("home", lang)
     if key in GUIDES:
         crumbs = [{"name": n, "item": u} for n, u in guide_crumbs(key, lang)]
+    elif key in HUB_KEY:
+        crumbs = [{"name": n, "item": u} for n, u in hub_crumbs(key, lang)]
     elif key == "home":
         crumbs = [{"name": BRAND, "item": home}]
     else:
@@ -1224,7 +1374,8 @@ def jsonld(key, lang, title, desc, h1, main):
         crumbs.append({"name": h1, "item": url})
     bc = {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
           "itemListElement": [dict(c, **{"@type": "ListItem", "position": i + 1}) for i, c in enumerate(crumbs)]}
-    page_type = {"contact": "ContactPage", "about": "AboutPage", "guides": "CollectionPage"}.get(key, "WebPage")
+    page_type = {"contact": "ContactPage", "about": "AboutPage", "guides": "CollectionPage"}.get(
+        key, "CollectionPage" if key in HUB_KEY else "WebPage")
     page = {"@type": page_type, "@id": url + "#webpage", "url": url, "name": title, "description": desc,
             "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}, "breadcrumb": {"@id": url + "#breadcrumb"},
             "about": {"@id": SITE + "/#org"}, "dateModified": guide_dates(key)[1] if key in GUIDES else LASTMOD}
@@ -1257,10 +1408,12 @@ def jsonld(key, lang, title, desc, h1, main):
         f = faq_node(main, lang, url)
         if f:
             graph.append(f)
-    if key == "guides":
+    if key == "guides" or key in HUB_KEY:
+        page["mainEntity"] = {"@id": url + "#list"}
         graph.append({"@type": "ItemList", "@id": url + "#list", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": SITE + p_for(g, lang), "name": lang_text(POSTS[g].h1, lang)}
-            for i, g in enumerate([g for k in CAT_ORDER for g in POSTS if POSTS[g]["data-cat"] == k])]})
+            for i, g in enumerate(hub_guides(HUB_KEY[key]) if key in HUB_KEY else
+                                  [g for k in CAT_ORDER for g in POSTS if POSTS[g]["data-cat"] == k])]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -1293,7 +1446,7 @@ def chrome(lang, key):
             a.append(c.extract())
         b.replace_with(a)
     # mark the current section in the nav
-    navkey = "guides" if key in GUIDES else key
+    navkey = "guides" if key in GUIDES or key in HUB_KEY else key
     for a in hdr.select("[data-nav]") + ms.select("[data-nav]"):
         if a["data-nav"] == navkey:
             a["class"] = (a.get("class") or []) + ["on"]
@@ -1317,6 +1470,9 @@ STATIC_CSS = (".lang a.lsw{color:var(--mute);text-decoration:none;padding:0 4px;
               ".post .meta a{color:var(--mute)}"
               ".rel{margin-top:56px}.rel h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 8px}"
               ".hub-start,.hub-cat{margin:0 0 64px;scroll-margin-top:110px}.hub h2{margin:0 0 6px}.hub>section>p.mute{margin:0 0 18px}"
+              ".hub h2>a{color:inherit;text-decoration:none}.hub h2>a:hover{text-decoration:underline}"
+              ".hub h2+.idx{margin-top:18px}"
+              ".hub-svc{margin:20px 0 0;color:var(--mute)}.hub>.hub-svc{margin:-32px 0 64px}.hub-svc a{color:var(--ink)}"
               ".hub-ol{counter-reset:hs}.hub-ol>li{counter-increment:hs}"
               ".hub-ol>li>a .m::before{content:counter(hs) '. ';font-weight:600;color:var(--ink)}"
               ".post.ed{max-width:72ch;font-size:18px;line-height:1.7}.post.ed h2{margin:40px 0 12px;font-size:clamp(22px,2.2vw,28px)}"
