@@ -26,6 +26,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;line-height:1.15}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="/assets/pixel.js" defer></script>
 </head>
 <body>
 
@@ -367,7 +368,7 @@ const STORE="nest-q",DB="https://hotxskgybpbmuspzqrzp.supabase.co/rest/v1/nest_q
 async function sendA(e){if(e)e.preventDefault();if(busy)return;if(!(A.name&&A.contact)){$("cpok").textContent=t(T.miss);return}
  busy=true;$("wa").textContent=t(T.sending);$("cpok").textContent="";const acts=todo();const m=KIND=="intro"&&acts[0]?String(acts[0]).match(/\((\d)\/6\)/):null;
  try{const r=await fetch(DB,{method:"POST",headers:{apikey:DBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:KIND,lang:L,name:String(A.name).slice(0,200),contact:String(A.contact).slice(0,200),lead_score:m?+m[1]:null,actions:acts,answers:A,summary:text().slice(0,20000)})});
-  if(!r.ok)throw 0;$("cpok").textContent=t(T.sentok);$("wa").hidden=true;$("edit").hidden=true;$("copy").hidden=true;$("rev").querySelectorAll("[data-sec]").forEach(b=>b.hidden=true);A={};try{localStorage.removeItem(STORE)}catch(x){}}
+  if(!r.ok)throw 0;if(window.NestPixel)NestPixel.track("ConsultQuestionnaire",{content_name:KIND,lang:L});$("cpok").textContent=t(T.sentok);$("wa").hidden=true;$("edit").hidden=true;$("copy").hidden=true;$("rev").querySelectorAll("[data-sec]").forEach(b=>b.hidden=true);A={};try{localStorage.removeItem(STORE)}catch(x){}}
  catch(x){$("cpok").textContent=t(T.sentfail);$("wa").textContent=t(T.wa)}busy=false}
 $("wa").addEventListener("click",sendA);$("wa").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")sendA(e)});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("cpok").textContent=t(T.copied)}catch(e){$("cpok").textContent=t(T.cpfail)}});

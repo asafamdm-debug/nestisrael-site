@@ -18,13 +18,17 @@ p{margin:0 0 18px}ul{margin:0 0 28px;padding:0;list-style:none}li{padding:14px 0
 .b:hover{background:#234539}.b:focus-visible,a:focus-visible{outline:3px solid #D98F6A;outline-offset:3px}
 .g{display:inline-block;margin-top:18px;color:#1F3F4A;padding:8px 0}
 small{display:block;margin-top:30px;color:#54696F;font-size:14.5px}
-</style></head><body>
+</style><script src="/assets/pixel.js" defer></script>
+</head><body>
 <img src="cover.jpg" alt="Birds flying towards a small town on a hill at sunrise">
-<main><h1>Moving to Israel? Don’t do it alone.</h1>
+<main><h1 id="h">Moving to Israel? Don’t do it alone.</h1>
 <p>Flying Home is a free Facebook group for people planning aliyah, and for Israelis coming home.</p>
 <ul><li><b>Meet people landing the same month</b>Say where you’re coming from and when you hope to arrive.</li>
 <li><b>Ask anything</b>Housing, paperwork, schools, taxes, shipping and the first weeks.</li>
 <li><b>Get the free 2026 guide</b>Benefits, bills and deadlines in one place. No email needed.</li></ul>
 <a class="b" href="https://www.facebook.com/groups/2595784150940114">Join the group on Facebook</a>
 <a class="g" href="https://nestisrael.com/guide/New-Oleh-Guide-2026-EN.pdf">Read the free guide (PDF)</a>
-<small>Started by Asaf from NestIsrael, a relocation service. General information, not legal or tax advice.</small></main></body></html>
+<small>Started by Asaf from NestIsrael, a relocation service. General information, not legal or tax advice.</small></main><script>/* A/B test of the headline: A = original, B = same-month angle */
+(function(){function go(){var v=NestPixel.ab('fh_headline',['A','B']);if(v==='B')document.getElementById('h').textContent='Landing in Israel this year? Meet people landing the same month.';NestPixel.track('Experiment',{experiment:'fh_headline',variant:v});}
+if(window.NestPixel)go();else addEventListener('DOMContentLoaded',go);})();</script>
+</body></html>
