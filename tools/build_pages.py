@@ -374,7 +374,11 @@ GUIDES = {
         title_en='State mortgage for olim: eligibility certificate and points',
         title_he='משכנתא בזכאות לעולים: תעודת זכאות, ניקוד ותנאים',
         desc_en='Olim without a home can get a state-backed mortgage within 15 years of aliyah. Points, the 3% interest cap, the ₪70 eligibility certificate, Dira Behanacha.',
-        desc_he='עולים בלי דירה יכולים לקבל משכנתא בזכאות תוך 15 שנה מהעלייה. ניקוד, ריבית עד 3%, תעודת זכאות ב-70 ₪ ודירה בהנחה.'),
+        desc_he='עולים בלי דירה יכולים לקבל משכנתא בזכאות תוך 15 שנה מהעלייה. ניקוד, ריבית עד 3%, תעודת זכאות ב-70 ₪ ודירה בהנחה.'),    'guide-tel-aviv': dict(slug='tel-aviv-neighbourhoods-olim',
+        title_en='Tel Aviv neighbourhoods for olim: where to live',
+        title_he='שכונות בתל אביב לעולים: איפה גרות משפחות ואיפה צעירים',
+        desc_en="Where families and young adults live in Tel Aviv-Yafo, quarter by quarter from the city's own data, plus 2026 rents by rooms and how school zones work.",
+        desc_he='איפה גרות משפחות ואיפה צעירים בתל אביב-יפו, רובע אחרי רובע לפי נתוני העירייה, שכר הדירה ב-2026 לפי חדרים, ואיך נקבע אזור הרישום לבית הספר.'),
 }
 
 for _g, _v in GUIDES.items():
@@ -495,7 +499,7 @@ for _k, _c in HUB_KEY.items():
             (_k, _l, len(HUBS[_c]["title_" + _l]), len(HUBS[_c]["desc_" + _l]))
 # guides about a home: they also link to the "your home" page and the packages page, under "Related guides"
 HOME_LINKS = ["guide-" + x for x in ("renting buying purchase-tax mortgage new-build tabu rental-tax vaad-bayit "
-                                     "mortgage-insurance renovation betterment-tax olim-mortgage").split()]
+                                     "mortgage-insurance renovation betterment-tax olim-mortgage tel-aviv").split()]
 assert all(x in GUIDES for x in HOME_LINKS)
 # "Start here" on the guides hub, in reading order
 START_HERE = ["guide-first-week", "guide-bank", "guide-health", "guide-sal-klita", "guide-ulpan",
@@ -565,6 +569,7 @@ seniors: health shaban transport sal-klita
 daycare: child-allowance schools work-rights sal-klita
 jobs: degree licensing work-rights ulpan
 olim-mortgage: mortgage buying purchase-tax mortgage-insurance
+tel-aviv: renting schools arnona buying
 """
 RELATED = {}
 for _line in _REL.strip().splitlines():
@@ -736,7 +741,8 @@ PUBLISHED = {
 "guide-seniors": "2026-12-20",
 "guide-daycare": "2026-12-20",
 "guide-jobs": "2026-12-20",
-"guide-olim-mortgage": "2026-12-20"
+"guide-olim-mortgage": "2026-12-20",
+"guide-tel-aviv": "2026-12-22"
 }
 
 # ------------------------------------------------------------- read source --

@@ -102,6 +102,7 @@ Guides are based on official sources (gov.il, Bituach Leumi, the Israel Tax Auth
 - [Daycare subsidy in Israel for olim parents (2026)](https://nestisrael.com/guides/daycare-subsidy-olim/): The state subsidises recognised daycares. New olim can get level 3 without an income test for up to 2 years. How the levels work and applying for 2026–27.
 - [Finding a job in Israel as an oleh: free employment help](https://nestisrael.com/guides/finding-work-olim-employment-help/): What the Ministry of Aliyah's free employment centres offer olim and returning residents, whether they are open now, and training vouchers up to ₪7,000.
 - [State mortgage for olim: eligibility certificate and points](https://nestisrael.com/guides/housing-assistance-olim-buying/): Olim without a home can get a state-backed mortgage within 15 years of aliyah. Points, the 3% interest cap, the ₪70 eligibility certificate, Dira Behanacha.
+- [Tel Aviv neighbourhoods for olim: where to live](https://nestisrael.com/guides/tel-aviv-neighbourhoods-olim/): Where families and young adults live in Tel Aviv-Yafo, quarter by quarter from the city's own data, plus 2026 rents by rooms and how school zones work.
 
 ## Hebrew guides (מדריכים בעברית)
 
@@ -159,6 +160,7 @@ Guides are based on official sources (gov.il, Bituach Leumi, the Israel Tax Auth
 - [סבסוד מעונות יום לעולים 2026: מי זכאי וכמה](https://nestisrael.com/he/guides/daycare-subsidy-olim/): המדינה מסבסדת מעונות מוכרים. עולים חדשים יכולים לקבל דרגה 3 בלי מבחן הכנסה עד שנתיים. איך נקבעת הדרגה, כללי 2026–27 ואיך מגישים.
 - [מחפשים עבודה: מרכזי תעסוקה ושוברי הכשרה לעולים](https://nestisrael.com/he/guides/finding-work-olim-employment-help/): מה מציעים מרכזי התעסוקה של משרד העלייה לעולים ולתושבים חוזרים, האם הם פועלים כרגע, ואיך עובדים שוברי ההכשרה של עד 7,000 ₪.
 - [משכנתא בזכאות לעולים: תעודת זכאות, ניקוד ותנאים](https://nestisrael.com/he/guides/housing-assistance-olim-buying/): עולים בלי דירה יכולים לקבל משכנתא בזכאות תוך 15 שנה מהעלייה. ניקוד, ריבית עד 3%, תעודת זכאות ב-70 ₪ ודירה בהנחה.
+- [שכונות בתל אביב לעולים: איפה גרות משפחות ואיפה צעירים](https://nestisrael.com/he/guides/tel-aviv-neighbourhoods-olim/): איפה גרות משפחות ואיפה צעירים בתל אביב-יפו, רובע אחרי רובע לפי נתוני העירייה, שכר הדירה ב-2026 לפי חדרים, ואיך נקבע אזור הרישום לבית הספר.
 
 ## Optional
 
