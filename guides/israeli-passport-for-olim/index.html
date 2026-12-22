@@ -215,8 +215,8 @@
 <p class="lead-tag"><span class="en">You’re signed up</span></p>
 <h2 id="lead-done-h" tabindex="-1"><span class="en">Your guide is ready</span></h2>
 <p class="lead-p"><span class="en">Download it now. Our tips will arrive by email.</span></p>
-<a class="btn lead-dl" download="" href="/guide/NestIsrael-Olim-Guide-2026-EN.pdf" id="lead-dl"><span class="en">Download the guide (PDF)</span></a>
-<p class="lead-fine"><a download="" href="/guide/NestIsrael-Olim-Guide-2026-HE.pdf" id="lead-dl2"><span class="en">Also in Hebrew</span></a></p>
+<a class="btn lead-dl" download="" href="/guide/NestIsrael-Olim-Guide-2027-EN.pdf" id="lead-dl"><span class="en">Download the guide (PDF)</span></a>
+<p class="lead-fine"><a download="" href="/guide/NestIsrael-Olim-Guide-2027-HE.pdf" id="lead-dl2"><span class="en">Also in Hebrew</span></a></p>
 <p class="lead-p lead-next"><span class="en">Want someone to do it with you?</span> <a href="/#contact" id="lead-call"><span class="en">Book a free intro call</span></a></p>
 </div></div></div></div>
 <div class="bbar" id="bbar"><a class="btn" href="/#contact"><span class="en">Book a free intro call</span></a></div>
@@ -231,8 +231,8 @@ const s1=document.getElementById('lead-step1'),s2=document.getElementById('lead-
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const base=()=>window.NESTR?'/':'';
 const setLinks=()=>{const he=document.documentElement.lang==='he';
-  document.getElementById('lead-dl').href=base()+'guide/NestIsrael-Olim-Guide-2026-'+(he?'HE':'EN')+'.pdf';
-  document.getElementById('lead-dl2').href=base()+'guide/NestIsrael-Olim-Guide-2026-'+(he?'EN':'HE')+'.pdf';};
+  document.getElementById('lead-dl').href=base()+'guide/NestIsrael-Olim-Guide-2027-'+(he?'HE':'EN')+'.pdf';
+  document.getElementById('lead-dl2').href=base()+'guide/NestIsrael-Olim-Guide-2027-'+(he?'EN':'HE')+'.pdf';};
 let last=null,auto=false;
 const open=(isAuto)=>{if(!pop.hidden)return;auto=!!isAuto;last=document.activeElement;setLinks();
   const done=get('nest-lead')==='in';s1.hidden=done;s2.hidden=!done;

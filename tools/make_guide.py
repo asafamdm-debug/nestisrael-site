@@ -282,7 +282,7 @@ def stamp(raw, final, title, lang):
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
-    for lang, name in [("en", "NestIsrael-Olim-Guide-2026-EN.pdf"), ("he", "NestIsrael-Olim-Guide-2026-HE.pdf")]:
+    for lang, name in [("en", "NestIsrael-Olim-Guide-2027-EN.pdf"), ("he", "NestIsrael-Olim-Guide-2027-HE.pdf")]:
         hp = build(lang)
         pg = b.new_page()
         pg.goto(hp.resolve().as_uri()); pg.wait_for_timeout(400)

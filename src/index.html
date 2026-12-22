@@ -12958,8 +12958,8 @@ body.an-open{overflow:hidden}
 <p class="lead-tag"><span class="en">You’re signed up</span><span class="he">נרשמתם</span></p>
 <h2 tabindex="-1" id="lead-done-h"><span class="en">Your guide is ready</span><span class="he">המדריך מוכן</span></h2>
 <p class="lead-p"><span class="en">Download it now. Our tips will arrive by email.</span><span class="he">אפשר להוריד אותו עכשיו. הטיפים יגיעו אליכם במייל.</span></p>
-<a class="btn lead-dl" id="lead-dl" href="guide/NestIsrael-Olim-Guide-2026-EN.pdf" download><span class="en">Download the guide (PDF)</span><span class="he">להורדת המדריך (PDF)</span></a>
-<p class="lead-fine"><a id="lead-dl2" href="guide/NestIsrael-Olim-Guide-2026-HE.pdf" download><span class="en">Also in Hebrew</span><span class="he">גם באנגלית</span></a></p>
+<a class="btn lead-dl" id="lead-dl" href="guide/NestIsrael-Olim-Guide-2027-EN.pdf" download><span class="en">Download the guide (PDF)</span><span class="he">להורדת המדריך (PDF)</span></a>
+<p class="lead-fine"><a id="lead-dl2" href="guide/NestIsrael-Olim-Guide-2027-HE.pdf" download><span class="en">Also in Hebrew</span><span class="he">גם באנגלית</span></a></p>
 <p class="lead-p lead-next"><span class="en">Want someone to do it with you?</span><span class="he">רוצים שמישהו יעשה את הדברים יחד איתכם?</span> <a href="#contact" id="lead-call"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a></p>
 </div></div></div></div>
 <div class="bbar" id="bbar"><a class="btn" href="#contact"><span class="en">Book a free intro call</span><span class="he">קבעו שיחת היכרות חינם</span></a><button type="button" class="btn ghost" data-open-ask><span class="en">Ask</span><span class="he">שאלו</span></button></div>
@@ -13631,8 +13631,8 @@ const s1=document.getElementById('lead-step1'),s2=document.getElementById('lead-
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const base=()=>window.NESTR?'/':'';
 const setLinks=()=>{const he=document.documentElement.lang==='he';
-  document.getElementById('lead-dl').href=base()+'guide/NestIsrael-Olim-Guide-2026-'+(he?'HE':'EN')+'.pdf';
-  document.getElementById('lead-dl2').href=base()+'guide/NestIsrael-Olim-Guide-2026-'+(he?'EN':'HE')+'.pdf';};
+  document.getElementById('lead-dl').href=base()+'guide/NestIsrael-Olim-Guide-2027-'+(he?'HE':'EN')+'.pdf';
+  document.getElementById('lead-dl2').href=base()+'guide/NestIsrael-Olim-Guide-2027-'+(he?'EN':'HE')+'.pdf';};
 let last=null,auto=false;
 const open=(isAuto)=>{if(!pop.hidden)return;auto=!!isAuto;last=document.activeElement;setLinks();
   const done=get('nest-lead')==='in';s1.hidden=done;s2.hidden=!done;
