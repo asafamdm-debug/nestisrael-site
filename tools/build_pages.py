@@ -313,7 +313,7 @@ GUIDES = {
     'guide-cash': dict(slug='bringing-money-to-israel-cash',
         title_en='How much cash can you bring into Israel? (2026 rules)',
         title_he='כמה כסף מותר להכניס לישראל: מתי חייבים להצהיר',
-        desc_en='Declare ₪50,000 or more at airports (₪12,000 at land crossings), with cash and cheques added together, even when split across a family. Form 84 and penalties.',
+        desc_en='Declare ₪50,000 or more at airports (₪12,000 at land crossings), with cash and checks added together, even when split across a family. Form 84 and penalties.',
         desc_he='מצהירים על 50,000 ₪ ומעלה בשדה התעופה (12,000 ₪ במעברים יבשתיים), מזומן והמחאות יחד, גם כשהמשפחה מחלקת. טופס 84 והקנסות.'),
     'guide-us-taxes': dict(slug='us-taxes-americans-in-israel',
         title_en='US taxes for Americans in Israel 2026: FEIE, FTC and FBAR',
@@ -338,7 +338,7 @@ GUIDES = {
     'guide-phone': dict(slug='mobile-phone-internet-israel',
         title_en='Mobile and internet in Israel: switching and your number',
         title_he='סלולר ואינטרנט: ניוד מספר ומעבר חברה בלי קנס',
-        desc_en='No exit fees on new plans since 2011, keep your number when you switch, fiber vs copper at home, and cancelling so billing stops within 3 business days.',
+        desc_en='No exit fees on new plans since 2011, keep your number when you switch, fiber vs copper at home, and canceling so billing stops within 3 business days.',
         desc_he='בלי קנס יציאה מ-2011, שומרים על המספר כשעוברים, סיבים מול נחושת באינטרנט ביתי, ואיך מבטלים כך שהחיוב נעצר תוך 3 ימי עסקים.'),
     'guide-car-insurance': dict(slug='car-insurance-israel',
         title_en='Car insurance in Israel: chova, third party, comprehensive',
@@ -363,19 +363,19 @@ GUIDES = {
     'guide-daycare': dict(slug='daycare-subsidy-olim',
         title_en='Daycare subsidy in Israel for olim parents (2026)',
         title_he='סבסוד מעונות יום לעולים 2026: מי זכאי וכמה',
-        desc_en='The state subsidises recognised daycares. New olim can get level 3 without an income test for up to 2 years. How the levels work and applying for 2026–27.',
+        desc_en='The state subsidizes recognized daycares. New olim can get level 3 without an income test for up to 2 years. How the levels work and applying for 2026–27.',
         desc_he='המדינה מסבסדת מעונות מוכרים. עולים חדשים יכולים לקבל דרגה 3 בלי מבחן הכנסה עד שנתיים. איך נקבעת הדרגה, כללי 2026–27 ואיך מגישים.'),
     'guide-jobs': dict(slug='finding-work-olim-employment-help',
         title_en='Finding a job in Israel as an oleh: free employment help',
         title_he='מחפשים עבודה: מרכזי תעסוקה ושוברי הכשרה לעולים',
-        desc_en="What the Ministry of Aliyah's free employment centres offer olim and returning residents, whether they are open now, and training vouchers up to ₪7,000.",
+        desc_en="What the Ministry of Aliyah's free employment centers offer olim and returning residents, whether they are open now, and training vouchers up to ₪7,000.",
         desc_he='מה מציעים מרכזי התעסוקה של משרד העלייה לעולים ולתושבים חוזרים, האם הם פועלים כרגע, ואיך עובדים שוברי ההכשרה של עד 7,000 ₪.'),
     'guide-olim-mortgage': dict(slug='housing-assistance-olim-buying',
         title_en='State mortgage for olim: eligibility certificate and points',
         title_he='משכנתא בזכאות לעולים: תעודת זכאות, ניקוד ותנאים',
         desc_en='Olim without a home can get a state-backed mortgage within 15 years of aliyah. Points, the 3% interest cap, the ₪70 eligibility certificate, Dira Behanacha.',
         desc_he='עולים בלי דירה יכולים לקבל משכנתא בזכאות תוך 15 שנה מהעלייה. ניקוד, ריבית עד 3%, תעודת זכאות ב-70 ₪ ודירה בהנחה.'),    'guide-tel-aviv': dict(slug='tel-aviv-neighbourhoods-olim',
-        title_en='Tel Aviv neighbourhoods for olim: where to live',
+        title_en='Tel Aviv neighborhoods for olim: where to live',
         title_he='שכונות בתל אביב לעולים: איפה גרות משפחות ואיפה צעירים',
         desc_en="Where families and young adults live in Tel Aviv-Yafo, quarter by quarter from the city's own data, plus 2026 rents by rooms and how school zones work.",
         desc_he='איפה גרות משפחות ואיפה צעירים בתל אביב-יפו, רובע אחרי רובע לפי נתוני העירייה, שכר הדירה ב-2026 לפי חדרים, ואיך נקבע אזור הרישום לבית הספר.'),
@@ -396,7 +396,7 @@ CAT_INTRO = {
              "שכירות, קנייה, שיפוץ ואחזקה של דירה בישראל."),
     "money": ("Benefits, allowances and taxes for olim and returning residents.",
               "קצבאות, הטבות ומסים לעולים ולתושבים חוזרים."),
-    "work": ("Jobs, degrees, professional licences, studies and working for yourself.",
+    "work": ("Jobs, degrees, professional licenses, studies and working for yourself.",
              "עבודה, הכרה בתואר, רישוי מקצועי, לימודים ועבודה כעצמאים."),
     "law": ("The laws behind leases, buildings and inheritance.",
             "החוקים שמאחורי חוזה השכירות, הבניין והירושה."),
@@ -427,11 +427,11 @@ HUBS = {
     "arrive": dict(slug="arriving-in-israel",
         title_en="Arriving in Israel: guides for your first months",
         title_he="מגיעים לישראל: מדריכים לחודשים הראשונים",
-        desc_en="Guides for your first weeks and months in Israel: documents, bank account, health fund, ulpan, schools, driving licence, shipping, phones and transport.",
+        desc_en="Guides for your first weeks and months in Israel: documents, bank account, health fund, ulpan, schools, driver’s license, shipping, phones and transport.",
         desc_he="מדריכים לשבועות ולחודשים הראשונים בישראל: מסמכים, חשבון בנק, קופת חולים, אולפן, בתי ספר, רישיון נהיגה, משלוח תכולה, טלפון ותחבורה.",
         h1_en="Arriving in Israel: the first weeks and months",
         h1_he="מגיעים לישראל: השבועות והחודשים הראשונים",
-        intro_en="Some dates start running when you land. You can drive on a foreign licence for one year from the day you enter, "
+        intro_en="Some dates start running when you land. You can drive on a foreign license for one year from the day you enter, "
                  "and after three months in Israel you must use an Israeli travel document at the border. "
                  "These guides go through documents, health, banking, schools, phones, getting around and safety.",
         intro_he="יש מועדים שמתחילים לרוץ כבר מהנחיתה. ברישיון נהיגה זר מותר לנהוג שנה מיום הכניסה לארץ, "
@@ -453,11 +453,11 @@ HUBS = {
     "work": dict(slug="work-and-study",
         title_en="Work and study in Israel: guides for olim",
         title_he="עבודה ולימודים בישראל: מדריכים לעולים",
-        desc_en="Guides to working and studying in Israel: finding a job, foreign degree recognition, professional licences, employee rights, tuition help and self-employment.",
+        desc_en="Guides to working and studying in Israel: finding a job, foreign degree recognition, professional licenses, employee rights, tuition help and self-employment.",
         desc_he="מדריכים לעבודה וללימודים בישראל: חיפוש עבודה, הכרה בתואר מחו״ל, רישוי מקצועי, זכויות עובדים, מימון שכר לימוד ועבודה כעצמאים.",
         h1_en="Work and study in Israel",
         h1_he="עבודה ולימודים בישראל",
-        intro_en="If your job needs a licence, you need an Israeli one. Olim who arrived from 1 January 2025 apply to the Ministry of "
+        intro_en="If your job needs a license, you need an Israeli one. Olim who arrived from 1 January 2025 apply to the Ministry of "
                  "Aliyah and Integration to have a foreign degree evaluated; olim who arrived earlier stay with the Ministry of Education. "
                  "These guides also cover finding work, your rights as an employee, tuition help and working for yourself.",
         intro_he="אם המקצוע שלכם דורש רישיון, צריך רישיון ישראלי. עולים שהגיעו מ-1 בינואר 2025 מגישים בקשה לשקילת תואר מחו״ל למשרד "
@@ -1216,10 +1216,11 @@ def view_main(key, lang):
         a = cta.a
         a["class"] = ["btn"]
         a["href"] = "#contact"  # -> /#contact (the booking form on the homepage)
-        note = copy_el(BAND.select_one("p.note"))
+        note = BAND.select_one("p.note")
         box = BeautifulSoup('<div class="cform"><div class="acts"></div></div>', "html.parser")
         box.select_one(".acts").append(a)
-        box.div.append(note)
+        if note is not None:  # the band no longer has a note
+            box.div.append(copy_el(note))
         form.replace_with(box)
     for b in main.select("button.wcard, button.lchip"):
         b.name = "div"

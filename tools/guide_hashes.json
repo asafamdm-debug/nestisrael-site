@@ -1,51 +1,51 @@
 {
  "guide-aliyah-numbers": {
   "modified": "2026-12-20",
-  "sha1": "5d072ac3b54872a813102353bb3328b4f24e2f52"
+  "sha1": "3a3cb602d0ccc418fd202d4ad19792beb8d42739"
  },
  "guide-arnona": {
   "modified": "2026-12-20",
-  "sha1": "417993cf5ad6f76903271fc785c6242b1879b241"
+  "sha1": "86a1b2df9181e05b2e954371dbad878efd15da37"
  },
  "guide-bank": {
   "modified": "2026-12-20",
-  "sha1": "e22bedb0bc1ab35074fb919dc671fd24387efa10"
+  "sha1": "64df0b6fee7afd0d8b9dc347f933206eac6c8509"
  },
  "guide-betterment-tax": {
   "modified": "2026-12-20",
-  "sha1": "d21458ce7639eda516f21788946af1a203a8f107"
+  "sha1": "d7dac69affcc61ea4e7cf9f7293f204d3ad66b53"
  },
  "guide-buying": {
   "modified": "2026-12-20",
-  "sha1": "a8c874c8f2235bc6401c7d1e1deaafd489025813"
+  "sha1": "8b1bf513d9e31346c3504654944df4c49c777c0d"
  },
  "guide-car": {
   "modified": "2026-12-20",
-  "sha1": "818a3040596188005f919dc5c156c9c3bc0c8365"
+  "sha1": "00d659f91f8fd1b3b85cb8b0ff9af00200be21f0"
  },
  "guide-car-insurance": {
   "modified": "2026-12-20",
-  "sha1": "c6a2bc530b9d82680b9d7bcf924dc7ab7d4540ae"
+  "sha1": "3d47a7ff35b0e26ed3a59bb854f738baefd01543"
  },
  "guide-cash": {
   "modified": "2026-12-20",
-  "sha1": "315d12a603e375dc3614cb8df2ce5e6882bd5644"
+  "sha1": "7d540793ec60aecaa39a7835c6851771fdfd1835"
  },
  "guide-child-allowance": {
   "modified": "2026-12-20",
-  "sha1": "3d820253d26ec3ac853564de59e7e8d436e9d1ff"
+  "sha1": "d42b9b95af83a18be0e06323b0eb1c5725a3c8e4"
  },
  "guide-daycare": {
   "modified": "2026-12-20",
-  "sha1": "8ddd896e6f389daca9c24eb321a7968b66e96385"
+  "sha1": "03cba4cac3091ee8dfa1ecca19d4cf4f42571f39"
  },
  "guide-degree": {
   "modified": "2026-12-20",
-  "sha1": "7ac44daa04fc3e69b7739e066932274cc1780c1d"
+  "sha1": "e1a36e41f0520f62e732415c8b64f56974c25850"
  },
  "guide-driving": {
   "modified": "2026-12-20",
-  "sha1": "517fe9d684aa1f59dc91b5ed093405a8c244e4f9"
+  "sha1": "920194251eb7be3837035b50987492c847d07d8e"
  },
  "guide-electricity": {
   "modified": "2026-12-20",
@@ -53,15 +53,15 @@
  },
  "guide-emergency": {
   "modified": "2026-12-20",
-  "sha1": "1c46585a3b52dd9e7b718e9a927bb5c22eed9418"
+  "sha1": "298900b2441ba9b0421096454759bc7becd9ae84"
  },
  "guide-fair-rental-law": {
   "modified": "2026-12-20",
-  "sha1": "140ddaafbcff37edfab67e064e84c8606e8c0826"
+  "sha1": "a4e294bd1d65bf5d383fc221f76f6090454ee6a6"
  },
  "guide-first-week": {
   "modified": "2026-12-20",
-  "sha1": "91eda2c8c66cb9d92237be8423b7ed6c121b7507"
+  "sha1": "dd6d2b54c41f1c17c95701d307733ff491f46f26"
  },
  "guide-glossary": {
   "modified": "2026-12-14",
@@ -69,7 +69,7 @@
  },
  "guide-health": {
   "modified": "2026-12-20",
-  "sha1": "ad478b1a1b6c746e21f663f5b556f0079f4b1893"
+  "sha1": "d012b20d81deb410c49575929e4db88b4755e78b"
  },
  "guide-hebrew": {
   "modified": "2026-12-21",
@@ -77,11 +77,11 @@
  },
  "guide-jobs": {
   "modified": "2026-12-20",
-  "sha1": "381c54636f9de8717146f250b5d3c4e7ec747ef4"
+  "sha1": "567f8c3ff2636e26be2cbf00b1b989b4576339be"
  },
  "guide-licensing": {
   "modified": "2026-12-20",
-  "sha1": "280f44edbcfaff574ceb3c6d33a2a2d1da90ea8b"
+  "sha1": "4ce12782cce4b6a9c55c623c04576885d60769c9"
  },
  "guide-mortgage": {
   "modified": "2026-12-20",
@@ -89,23 +89,23 @@
  },
  "guide-mortgage-insurance": {
   "modified": "2026-12-20",
-  "sha1": "9d1631af50135d8551ff2e5a4c437f1cac279021"
+  "sha1": "a2b72db50e133031030da1fc9ee0de2be59e6bec"
  },
  "guide-new-build": {
   "modified": "2026-12-20",
-  "sha1": "4d55b8b848dcf109c024bb26f0130d265cce9c92"
+  "sha1": "587305887e79500762cc1cb186deb495225b0e95"
  },
  "guide-olim-mortgage": {
   "modified": "2026-12-20",
-  "sha1": "d755479d0a6e92b1ef27a0326b24369a6130f9fa"
+  "sha1": "6b24794c4ca46fd705bd7e1478160349a04694bc"
  },
  "guide-osek": {
   "modified": "2026-12-20",
-  "sha1": "3a37c891666caf1c208c4769407b80313041e121"
+  "sha1": "be7cd603faace908fd72798354bfad25058d9d50"
  },
  "guide-passport": {
   "modified": "2026-12-20",
-  "sha1": "141bcd3200d5d8646bce976a6ded351797182219"
+  "sha1": "3120510d5260353c9a7c3d98b0a4b0d33b24de54"
  },
  "guide-payslip": {
   "modified": "2026-12-20",
@@ -113,11 +113,11 @@
  },
  "guide-pets": {
   "modified": "2026-12-20",
-  "sha1": "f7fed96a7a48898679d2089f9b1cdc25015a39b6"
+  "sha1": "059830cb2dc1e30c15b4257d3badd36cc207a20b"
  },
  "guide-phone": {
   "modified": "2026-12-20",
-  "sha1": "2c042a0c0fcbd0b5d3d806c4f6448a9c9d0b5cee"
+  "sha1": "0c7d0be9936dba20e44d9a032339ef5650e9a9d7"
  },
  "guide-purchase-tax": {
   "modified": "2026-12-20",
@@ -125,90 +125,90 @@
  },
  "guide-renovation": {
   "modified": "2026-12-20",
-  "sha1": "0ac99eed5d3b0f43c056eaa53e65af99d3dac398"
+  "sha1": "aa8d9b38ac7fa63495aebe283b5d9917a72d7fef"
  },
  "guide-rent-assistance": {
   "modified": "2026-12-20",
-  "sha1": "5481570ec56b2a119acc8ad0dde04bc10b51a467"
+  "sha1": "947c2b77b260397ba1a01812a6a386521b2dd928"
  },
  "guide-rental-tax": {
   "modified": "2026-12-21",
-  "sha1": "0ee54346aac7e3148af7fa151c78ba35ccd390dc"
+  "sha1": "c43214c76da3a478e90add46b97bf2daa9d9cf08"
  },
  "guide-renting": {
   "modified": "2026-12-20",
-  "sha1": "728b236124c11e5a8bcdb8ef35e2ca830377a7c6"
+  "sha1": "6c7d6ee2a781b587e7f786a83fc5ce30d6d041e1"
  },
  "guide-returning": {
   "modified": "2026-12-20",
-  "sha1": "fa911129d217431e66010691085e9a8b3e9307a4"
+  "sha1": "9960c25740fe647a47ef164f91f570ae97e774e6"
  },
  "guide-returning-tax": {
   "modified": "2026-12-21",
-  "sha1": "02704b9f21c99cd03b70f2039e67d1ab4b5edbbd"
+  "sha1": "47ee6de20b76e229575a0c26c81e0cc83b11ab92"
  },
  "guide-safe-room": {
   "modified": "2026-12-20",
-  "sha1": "a08dd1970c9478cb4ee159f1078197a83b3b062f"
+  "sha1": "b389cb62763846b067aa547a8c94a7c63805b0d7"
  },
  "guide-sal-klita": {
   "modified": "2026-12-20",
-  "sha1": "c75dbe3bf3465df94186d27740f902cb3fafea07"
+  "sha1": "9b02d3c338508b69472430aab41762b3131da205"
  },
  "guide-schools": {
   "modified": "2026-12-20",
-  "sha1": "6b34cff1ef80fb582dfb5b7a58b03b8240626b4e"
+  "sha1": "4c0e418c80806d24bb4b9fe0d884fecd56089926"
  },
  "guide-seniors": {
   "modified": "2026-12-20",
-  "sha1": "8ed303db1dcdd6efc593d391b7ef015e21df444a"
+  "sha1": "fbaa5f0b3f94d49e200afcdc1cb6118abb0626b5"
  },
  "guide-shaban": {
   "modified": "2026-12-20",
-  "sha1": "f8cc512ea8f57a95106c0586b7837bfa0df90f40"
+  "sha1": "96850e15b8e2f995f8c5505c4c19b35a2bc11339"
  },
  "guide-shipping": {
   "modified": "2026-12-20",
-  "sha1": "7c6dc0703a647beb039a377bc0cb6e55b34077fc"
+  "sha1": "a7592887ddefc3c96bf0ff4dc34a675a049ee53a"
  },
  "guide-students": {
   "modified": "2026-12-20",
-  "sha1": "3483eca4fce71f6e58cd02777a3d8c3dab313147"
+  "sha1": "f40769350a0b80c46b1479342d3a163deaf5cc13"
  },
  "guide-tabu": {
   "modified": "2026-12-20",
-  "sha1": "e2fa2ee33bd154fc85f0e543839f6d71cbdfc739"
+  "sha1": "56daebb165ec2cccc502cf6b326541cdb60abeb6"
  },
  "guide-taxes-2026": {
   "modified": "2026-12-20",
-  "sha1": "7e3404d4cd9d63f63089e1cdf84f763b2a0910ba"
+  "sha1": "9d4620078e523986c15cf03c7c50ea0b2c3e9c93"
  },
  "guide-tel-aviv": {
   "modified": "2026-12-22",
-  "sha1": "09b0f979c02b72e63de139ddd60db5e9eae84616"
+  "sha1": "fdcd967ecb7d0faf66ee0e6e7ea363b57c7df6cc"
  },
  "guide-transport": {
   "modified": "2026-12-20",
-  "sha1": "57d6b841f4233799ae2f5d7e8f332af499a00c0d"
+  "sha1": "02082ccf2e029ae5262cd7b9c2c190062fc8d68e"
  },
  "guide-ulpan": {
   "modified": "2026-12-20",
-  "sha1": "25a8f85fec9857f815e74ea568cd97097ce5ecae"
+  "sha1": "a209da6a4bb6f3821a2d76a2be868b7faffda6cb"
  },
  "guide-us-taxes": {
   "modified": "2026-12-20",
-  "sha1": "5a8fa9cc3e10b652fd463f2c7fa5ca987133a9e0"
+  "sha1": "26357c7e7ddcb99fdc76a51f43165819674fcba1"
  },
  "guide-vaad-bayit": {
   "modified": "2026-12-21",
-  "sha1": "d3531fc2cacf70d38a7478f4af5c4d1c30008118"
+  "sha1": "80003d20283055fde82bccf91e8693afaf830a7a"
  },
  "guide-wills": {
   "modified": "2026-12-20",
-  "sha1": "76d260b0ee34efbba7f47eed740add470a700fe7"
+  "sha1": "4fca177492693defa51757c7e75067877162375f"
  },
  "guide-work-rights": {
   "modified": "2026-12-20",
-  "sha1": "9177084bc4431744e6005ec4390fe83e2958baa4"
+  "sha1": "d976f8d89d86b71ed060ff39adaf1179ec921b92"
  }
 }

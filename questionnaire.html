@@ -235,7 +235,7 @@ const S=[
   ["homeSize","text",["Size of your current home (rooms)","גודל הבית הנוכחי (חדרים)"],null,null,a=>a.ship==="container"||a.ship==="air"],
   ["storage","choice",["Need storage in Israel?","צריך אחסון בישראל?"],null,YN],
   ["pets","text",["Pets moving with you (type and number)","חיות מחמד שעוברות איתכם (סוג ומספר)"]],
-  ["licence","choice",["Driver’s licence held for at least 5 years?","רישיון נהיגה כבר 5 שנים לפחות?"],null,[["yes","Yes","כן"],["no","Less than 5 years","פחות מ־5 שנים"],["none","No licence","אין רישיון"]]],
+  ["licence","choice",["Driver’s license held for at least 5 years?","רישיון נהיגה כבר 5 שנים לפחות?"],null,[["yes","Yes","כן"],["no","Less than 5 years","פחות מ־5 שנים"],["none","No license","אין רישיון"]]],
   ["car","choice",["Planning to buy or bring a car?","מתכננים לקנות או להביא רכב?"],null,[["buy","Buy in Israel","לקנות בישראל"],["bring","Bring one","להביא"],["no","No","לא"]]]
  ]],
  ["bank",["Bank and first steps","בנק וצעדים ראשונים"],["Case manager","מנהל התיק"],["The first things to open, in the right order.","הדברים הראשונים לפתוח, בסדר הנכון."],[
@@ -302,10 +302,10 @@ function flags(){const f=[],he=L=="he",F=(who,en,hb)=>f.push([who,he?hb:en]);
  if(A.homePlan=="rent"||A.homePlan=="rentbuy")F(he?"מתווך":"Broker","Rental guarantees are capped at 3 months’ rent or a third of the lease; olim rental assistance starts in month 7.","הערבויות בשכירות מוגבלות ל־3 חודשי שכירות או לשליש מהחוזה; סיוע בשכר דירה לעולים מתחיל בחודש השביעי.");
  if(A.path=="oleh")F(he?"מנהל התיק":"Case manager","Arnona: ask for the olim discount, up to 90% on 100 m² for 12 of the first 24 months.","ארנונה: לבקש את ההנחה לעולים, עד 90% על 100 מ״ר ל־12 מתוך 24 החודשים הראשונים.");
  if(A.ship=="container"||A.ship=="air")F(he?"חברת הובלה":"Movers",A.path=="back"?"Returning residents: household goods tax-free in up to two shipments within nine months.":"Olim: up to three tax-free shipments within three years. Time the container for after the keys.",A.path=="back"?"תושבים חוזרים: חפצי בית בלי מסים בעד שני משלוחים תוך תשעה חודשים.":"עולים: עד שלושה משלוחים בלי מס תוך שלוש שנים. לתזמן את המכולה לאחרי המפתח.");
- if(A.licence=="no")F(he?"מנהל התיק":"Case manager","Licence held under 5 years: a practical driving test is needed. Driving on a foreign licence is allowed for one year.","רישיון פחות מ־5 שנים: צריך מבחן מעשי. מותר לנהוג ברישיון זר שנה אחת.");
+ if(A.licence=="no")F(he?"מנהל התיק":"Case manager","License held under 5 years: a practical driving test is needed. Driving on a foreign license is allowed for one year.","רישיון פחות מ־5 שנים: צריך מבחן מעשי. מותר לנהוג ברישיון זר שנה אחת.");
  if(A.who=="family")F(he?"יועץ חינוך":"Education advisor","Shortlist schools near the homes you are considering, and the registration steps.","רשימת בתי ספר ליד הדירות שאתם שוקלים, ושלבי הרישום.");
  if(A.custody=="yes")F(he?"עורך דין":"Lawyer","Children’s move needs the other parent’s consent – plan the documents early.","המעבר של הילדים דורש הסכמה של ההורה השני – להכין את המסמכים מוקדם.");
- if(A.licensedJob=="yes")F(he?"יועץ תעסוקה":"Employment advisor","Licensed profession: recognition of the licence in Israel takes time – start early.","מקצוע עם רישיון: ההכרה ברישיון בישראל לוקחת זמן – להתחיל מוקדם.");
+ if(A.licensedJob=="yes")F(he?"יועץ תעסוקה":"Employment advisor","Licensed profession: recognition of the license in Israel takes time – start early.","מקצוע עם רישיון: ההכרה ברישיון בישראל לוקחת זמן – להתחיל מוקדם.");
  if(A.unclear=="yes")F(he?"עורך דין":"Lawyer","Status or documents still open – review them first, before any dates are fixed.","מעמד או מסמכים עדיין פתוחים – לבדוק אותם קודם, לפני שקובעים תאריכים.");
  if(A.passports&&A.passports!="yes")F(he?"מנהל התיק":"Case manager","Passports should be valid for at least a year after landing – renew any that won’t be, while you’re still abroad.","הדרכונים צריכים להיות בתוקף לפחות שנה אחרי הנחיתה – לחדש עוד בחו״ל את מה שלא יהיה.");
  if((A.ages||[]).includes("9-17"))F(he?"יועץ חינוך":"Education advisor","Children aged 9 to 17 often find the move hardest – we’ll compare English programs with full integration, and plan school visits before you land.","ילדים בני 9 עד 17 מתקשים לרוב יותר במעבר – נשווה בין תוכניות באנגלית לשילוב מלא, ונתכנן ביקורים בבתי ספר לפני הנחיתה.");
@@ -332,12 +332,12 @@ function todo(){const o=[],he=L=="he",D=(en,hb)=>o.push(he?hb:en),has=(k,v)=>(A[
  if(A.privateIns=="yes")D("Connect them with the insurance agent.","לחבר לסוכן הביטוח.");
  if(A.who=="family")D("Schools and kindergartens: shortlist near the homes and handle registration"+(A.startSchool?", start "+A.startSchool:"")+".","גנים ובתי ספר: רשימה ליד הדירות וטיפול ברישום"+(A.startSchool?", התחלה ב־"+A.startSchool:"")+".");
  if(A.support=="yes")D("Education advisor: a child needs learning support.","יועץ חינוך: ילד צריך תמיכה בלימודים.");
- if(A.licensedJob=="yes")D("Employment advisor: start recognition of the professional licence early.","יועץ תעסוקה: להתחיל מוקדם הכרה ברישיון המקצועי.");
+ if(A.licensedJob=="yes")D("Employment advisor: start recognition of the professional license early.","יועץ תעסוקה: להתחיל מוקדם הכרה ברישיון המקצועי.");
  if(A.ulpan&&A.ulpan!="no")D("Help register for ulpan.","לעזור ברישום לאולפן.");
  if(A.ship=="container")D("Coordinate the container to Israel with the shipping company, timed for after the keys.","לתאם מכולה לארץ מול חברת השילוח, שתגיע אחרי המפתח.");
  if(A.ship=="air")D("Coordinate the small shipment with the shipping company.","לתאם את המשלוח הקטן מול חברת השילוח.");
  if(A.storage=="yes")D("Arrange storage in Israel.","לסדר אחסון בארץ.");
- if(A.licence=="no"||A.licence=="none")D("Driving licence: plan the driving test.","רישיון נהיגה: לתכנן מבחן נהיגה.");
+ if(A.licence=="no"||A.licence=="none")D("Driver’s license: plan the driving test.","רישיון נהיגה: לתכנן מבחן נהיגה.");
  if(A.car=="buy"||A.car=="bring")D(A.car=="buy"?"Help buying a car in Israel.":"Bringing a car: check with the movers.",A.car=="buy"?"לעזור בקניית רכב בארץ.":"הבאת רכב: לבדוק מול חברת ההובלה.");
  if(A.ilBank=="no")D("Open an Israeli bank account.","לפתוח חשבון בנק ישראלי.");
  if(A.ilPhone=="no")D("Get an Israeli phone number.","להוציא מספר טלפון ישראלי.");
