@@ -379,6 +379,11 @@ GUIDES = {
         title_he='שכונות בתל אביב לעולים: איפה גרות משפחות ואיפה צעירים',
         desc_en="Where families and young adults live in Tel Aviv-Yafo, quarter by quarter from the city's own data, plus 2026 rents by rooms and how school zones work.",
         desc_he='איפה גרות משפחות ואיפה צעירים בתל אביב-יפו, רובע אחרי רובע לפי נתוני העירייה, שכר הדירה ב-2026 לפי חדרים, ואיך נקבע אזור הרישום לבית הספר.'),
+    'guide-cost-of-living': dict(slug='cost-of-living-israel',
+        title_en='Cost of living in Israel: a monthly budget',
+        title_he='יוקר המחיה בישראל: תקציב חודשי למשפחה וליחיד',
+        desc_en='What an Israeli household spends a month, average rent by city in 2026, and the official prices of electricity, water, buses and health insurance.',
+        desc_he='כמה מוציא משק בית בישראל בחודש, שכר דירה ממוצע לפי עיר ב-2026, והמחירים הרשמיים של חשמל, מים, תחבורה ציבורית וביטוח בריאות.'),
 }
 
 for _g, _v in GUIDES.items():
@@ -570,6 +575,7 @@ daycare: child-allowance schools work-rights sal-klita
 jobs: degree licensing work-rights ulpan
 olim-mortgage: mortgage buying purchase-tax mortgage-insurance
 tel-aviv: renting schools arnona buying
+cost-of-living: renting electricity transport arnona
 """
 RELATED = {}
 for _line in _REL.strip().splitlines():
@@ -742,7 +748,8 @@ PUBLISHED = {
 "guide-daycare": "2026-12-20",
 "guide-jobs": "2026-12-20",
 "guide-olim-mortgage": "2026-12-20",
-"guide-tel-aviv": "2026-12-22"
+"guide-tel-aviv": "2026-12-22",
+"guide-cost-of-living": "2026-12-24"
 }
 
 # ------------------------------------------------------------- read source --
