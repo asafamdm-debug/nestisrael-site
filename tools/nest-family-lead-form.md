@@ -1,6 +1,7 @@
 # Nest Family: form inside Facebook and Instagram (Meta instant form), English
 
-Form name (internal): Nest Family call, Dec 2026. Type: Higher intent.
+Form name (internal): Nest Family call, Dec 2026 v2 (live since 24.12.2026). Type: Higher intent. Flexible form: off.
+Live version has 3 questions for everyone. Question 3b (Nest Solo) was left out: on desktop Facebook shows all questions at once and ignores the conditions, so families would have been asked about Nest Solo too. The contact details headline is not available in Meta's form.
 
 Intro headline: Plan your family's move to Israel
 Intro text: Answer 3 short questions, then pick a time for a free 20-minute call, in English or Hebrew.
@@ -13,9 +14,8 @@ Intro text: Answer 3 short questions, then pick a time for a free 20-minute call
 2. Who is moving?
    - A family with children
    - A couple
-   - Just me  -> goes to 3b (if Meta's conditional questions are not available, use question 3 for everyone)
+   - Just me
 3. Nest Family starts at US$3,490 for 3 months, VAT included. Would you like to talk about it?
-3b. Nest Solo starts at US$990 for 1 month, VAT included. Would you like to talk about it?
    - Yes
    - Yes, and I have questions about the price
    - No, not for me  -> closes the form

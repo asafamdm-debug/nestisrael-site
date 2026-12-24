@@ -1,4 +1,5 @@
 # Nest Family ads, English, US / Canada / UK families
+Live since 24.12.2026 in the Meta campaign "Nest Family - form - Dec26" (120253218669820623); the button opens the form in nest-family-lead-form.md, not the page.
 Landing page: https://nestisrael.com/family/ · Button: Book now · Reviewed by content advisor 23.12.2026
 Placements: Facebook and Instagram feed (4:5 image), Stories and Reels (9:16 image). No square crop, no Audience Network.
 UTM: utm_source=facebook&utm_medium=paid&utm_campaign=nest-family-jan27&utm_content=family_a | family_b
