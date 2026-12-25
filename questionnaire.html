@@ -347,8 +347,8 @@ function todo(){const o=[],he=L=="he",D=(en,hb)=>o.push(he?hb:en),has=(k,v)=>(A[
  if(A.open&&A.open.length)D("Prepare answers for the meeting on: "+opt("think","open",A.open)+".","להכין לפגישה תשובות על: "+opt("think","open",A.open)+".");
  if(A.top3)D("Prepare answers to their three main questions (below).","להכין תשובות לשלוש השאלות המרכזיות שלהם (למטה).");
  return o}
-function text(){const lines=[(L=="he"?"שאלון לפני פגישת ייעוץ – NestIsrael":"NestIsrael – pre-consultation questionnaire"),""];
- const td=todo();if(td.length){lines.push("■ "+(L=="he"?"מה עושים עבורם":"What we need to do for them"));td.forEach((x,i)=>lines.push((i+1)+". "+x));lines.push("")}
+function text(office){const lines=[(L=="he"?"שאלון לפני פגישת ייעוץ – NestIsrael":"NestIsrael – pre-consultation questionnaire"),""];
+ const td=office?todo():[];if(td.length){lines.push("■ "+(L=="he"?"מה עושים עבורם":"What we need to do for them"));td.forEach((x,i)=>lines.push((i+1)+". "+x));lines.push("")}
  vis().forEach(s=>{const qs=s[4].filter(qVis).filter(q=>A[q[0]]&&(!Array.isArray(A[q[0]])||A[q[0]].length));if(!qs.length)return;
   lines.push("■ "+t(s[1]));qs.forEach(q=>{let v=A[q[0]];if(q[4]){const m=x=>{const o=q[4].find(o=>o[0]==x);return o?optL(o):x};v=Array.isArray(v)?v.map(m).join(", "):m(v)}lines.push("- "+t(q[2])+": "+v)});lines.push("")});
  return lines.join("\n").trim()}
@@ -367,7 +367,7 @@ function summary(){prune();const fl=flags();$("sum").hidden=false;document.query
 const STORE="nest-q",DB="https://hotxskgybpbmuspzqrzp.supabase.co/rest/v1/nest_questionnaires",DBK="sb_publishable_Pzzqg8DVvv9_-9E-bqj9Sw_TQQKst_5",KIND="consult";let busy=false;
 async function sendA(e){if(e)e.preventDefault();if(busy)return;if(!(A.name&&A.contact)){$("cpok").textContent=t(T.miss);return}
  busy=true;$("wa").textContent=t(T.sending);$("cpok").textContent="";const acts=todo();const m=KIND=="intro"&&acts[0]?String(acts[0]).match(/\((\d)\/6\)/):null;
- try{const r=await fetch(DB,{method:"POST",headers:{apikey:DBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:KIND,lang:L,name:String(A.name).slice(0,200),contact:String(A.contact).slice(0,200),lead_score:m?+m[1]:null,actions:acts,answers:A,summary:text().slice(0,20000)})});
+ try{const r=await fetch(DB,{method:"POST",headers:{apikey:DBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:KIND,lang:L,name:String(A.name).slice(0,200),contact:String(A.contact).slice(0,200),lead_score:m?+m[1]:null,actions:acts,answers:A,summary:text(true).slice(0,20000)})});
   if(!r.ok)throw 0;if(window.NestPixel)NestPixel.track("ConsultQuestionnaire",{content_name:KIND,lang:L});$("cpok").textContent=t(T.sentok);$("wa").hidden=true;$("edit").hidden=true;$("copy").hidden=true;$("rev").querySelectorAll("[data-sec]").forEach(b=>b.hidden=true);A={};try{localStorage.removeItem(STORE)}catch(x){}}
  catch(x){$("cpok").textContent=t(T.sentfail);$("wa").textContent=t(T.wa)}busy=false}
 $("wa").addEventListener("click",sendA);$("wa").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")sendA(e)});

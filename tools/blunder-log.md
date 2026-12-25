@@ -2,6 +2,13 @@
 
 Changes made by the blunder agent. The old text is kept in full so a change can be undone.
 
+## 2026-12-25
+
+- **"Copy answers" button on both questionnaires**, https://nestisrael.com/intro-questionnaire.html and https://nestisrael.com/questionnaire.html (English and Hebrew). Why: the text the client copied included our internal office block, with a lead rating and sales tasks. It was not visible on the screen, only in the pasted text. Reviewed by a separate content editor. The version sent to the office (Supabase) is unchanged and still includes the block.
+  - Old copied text, between the title line and the answers: the heading "What we need to do for them" / "מה עושים עבורם" and the numbered list from `todo()`. Example, intro call: "1. Early stage (1/6) 2. Ask them to bring everyone who decides to the call. 3. Offer the paid consultation ($149, credited) as a first step. 4. Answer their main question on the call (below)." / "1. שלב מוקדם (1/6) 2. לבקש שכל מי שמחליט יצטרף לשיחה. 3. להציע את פגישת הייעוץ ($149, מזוכה) כצעד ראשון. 4. לענות בשיחה על השאלה העיקרית שלהם (למטה)."
+  - New copied text: the title line and the client's own answers only.
+  - Old code: `function text(){`, `const td=todo();`, `summary:text().slice(0,20000)`. New code: `function text(office){`, `const td=office?todo():[];`, `summary:text(true).slice(0,20000)`.
+
 ## 2026-12-24
 
 - **Your home page**, search and share description (also in `llms.txt` and the app), https://nestisrael.com/your-home/ . Old: "Our specialty: renting or buying a home in Israel. Market research, recent deals, schools and neighbourhoods, then a licensed broker who negotiates for you." New: "Our specialty: renting or buying a home in Israel. Market research, recent deals, schools and neighborhoods, then a licensed broker who negotiates for you." Why: British spelling. Reviewed by a separate content editor.
