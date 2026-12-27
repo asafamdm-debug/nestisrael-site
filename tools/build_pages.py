@@ -384,6 +384,11 @@ GUIDES = {
         title_he='יוקר המחיה בישראל: תקציב חודשי למשפחה וליחיד',
         desc_en='What an Israeli household spends a month, average rent by city in 2026, and the official prices of electricity, water, buses and health insurance.',
         desc_he='כמה מוציא משק בית בישראל בחודש, שכר דירה ממוצע לפי עיר ב-2026, והמחירים הרשמיים של חשמל, מים, תחבורה ציבורית וביטוח בריאות.'),
+    'guide-rent-vs-buy': dict(slug='renting-vs-buying-israel-olim',
+        title_en='Renting or buying a home in Israel as a new oleh',
+        title_he='לשכור או לקנות דירה בישראל: מדריך לעולים חדשים',
+        desc_en='Renting or buying as a new oleh: the equity a bank needs before and after aliyah, olim benefits with time limits, and what buying does to rental assistance.',
+        desc_he='לשכור או לקנות כעולים חדשים: כמה הון עצמי צריך לפני העלייה ואחריה, ההטבות לעולים שהזמן שלהן מוגבל, ומה קורה לסיוע בשכר דירה כשקונים.'),
 }
 
 for _g, _v in GUIDES.items():
@@ -504,7 +509,7 @@ for _k, _c in HUB_KEY.items():
             (_k, _l, len(HUBS[_c]["title_" + _l]), len(HUBS[_c]["desc_" + _l]))
 # guides about a home: they also link to the "your home" page and the packages page, under "Related guides"
 HOME_LINKS = ["guide-" + x for x in ("renting buying purchase-tax mortgage new-build tabu rental-tax vaad-bayit "
-                                     "mortgage-insurance renovation betterment-tax olim-mortgage tel-aviv").split()]
+                                     "mortgage-insurance renovation betterment-tax olim-mortgage tel-aviv rent-vs-buy").split()]
 assert all(x in GUIDES for x in HOME_LINKS)
 # "Start here" on the guides hub, in reading order
 START_HERE = ["guide-first-week", "guide-bank", "guide-health", "guide-sal-klita", "guide-ulpan",
@@ -576,6 +581,7 @@ jobs: degree licensing work-rights ulpan
 olim-mortgage: mortgage buying purchase-tax mortgage-insurance
 tel-aviv: renting schools arnona buying
 cost-of-living: renting electricity transport arnona
+rent-vs-buy: renting buying purchase-tax olim-mortgage
 """
 RELATED = {}
 for _line in _REL.strip().splitlines():
@@ -749,7 +755,8 @@ PUBLISHED = {
 "guide-jobs": "2026-12-20",
 "guide-olim-mortgage": "2026-12-20",
 "guide-tel-aviv": "2026-12-22",
-"guide-cost-of-living": "2026-12-24"
+"guide-cost-of-living": "2026-12-24",
+"guide-rent-vs-buy": "2026-12-27"
 }
 
 # ------------------------------------------------------------- read source --
