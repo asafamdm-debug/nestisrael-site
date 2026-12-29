@@ -2,6 +2,17 @@
 
 Changes made by the blunder agent. The old text is kept in full so a change can be undone.
 
+## 2026-12-29
+
+- **"How ready is your move?" check on the home page**, label in the results list, https://nestisrael.com/ . Old: "Converting your licence". New: "Converting your driver's license". Why: British spelling or usage. Reviewed by a separate content editor.
+- **Ask Nest knowledge text** (app script in `src/index.html`), https://nestisrael.com/ . Why: British spelling or usage. Reviewed by a separate content editor.
+  - Old: "converting their driving licence: what to bring and the steps in order;" New: "converting their driver's license: what to bring and the steps in order;"
+  - Old: "Driving: a foreign licence can be used for 1 year from arrival." New: "Driving: a foreign license can be used for 1 year from arrival."
+  - Old: "Converting your foreign driver's licence". New: "Converting your foreign driver's license".
+  - Old: "Tel Aviv neighbourhoods for olim: where families and young adults live". New: "Tel Aviv neighborhoods for olim: where families and young adults live".
+- **Rental income tax guide**, https://nestisrael.com/guides/rental-income-tax-israel/ . Old: "So an owner who let the flat for three years without reporting can't fix it all from abroad online." New: "So an owner who rented out the apartment for three years without reporting can't fix it all from abroad online." Why: British spelling or usage. Reviewed by a separate content editor. The guide's "updated" date was not changed.
+- **Buying a home before aliyah guide**, https://nestisrael.com/guides/buying-a-home-before-aliyah/ . Old: "If the apartment will be let until you arrive, our guide to renting out your apartment sets out how the rent is taxed." New: "If the apartment will be rented out until you arrive, our guide to renting out your apartment sets out how the rent is taxed." Why: British spelling or usage. Reviewed by a separate content editor.
+
 ## 2026-12-25
 
 - **"Copy answers" button on both questionnaires**, https://nestisrael.com/intro-questionnaire.html and https://nestisrael.com/questionnaire.html (English and Hebrew). Why: the text the client copied included our internal office block, with a lead rating and sales tasks. It was not visible on the screen, only in the pasted text. Reviewed by a separate content editor. The version sent to the office (Supabase) is unchanged and still includes the block.

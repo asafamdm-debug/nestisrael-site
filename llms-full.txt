@@ -6530,7 +6530,7 @@ This bites mostly for people with more than one property or an expensive one, be
 
 Yes, you pay tax in Israel on rent from an apartment in Israel, wherever you live. The routes above are the starting point, but whether all three are open to you, and how your country's tax treaty with Israel treats the same income, is a question for an accountant before the first January deadline.
 
-The practical difference is reporting. Owners who aren't Israeli residents can report rental income online only for the current tax year; earlier years need a visit to a Tax Authority office. So an owner who let the flat for three years without reporting can't fix it all from abroad online. Report each year as it comes.
+The practical difference is reporting. Owners who aren't Israeli residents can report rental income online only for the current tax year; earlier years need a visit to a Tax Authority office. So an owner who rented out the apartment for three years without reporting can't fix it all from abroad online. Report each year as it comes.
 
 If you moved abroad and rent out the home you used to live in, keep the lease saying the use is residential, keep the bank statements showing the rent, and keep the purchase contract somewhere you can find it; you'll need it for the file and again when you sell.
 
@@ -10761,7 +10761,7 @@ For the checks before you sign, see our guides to the [land registry extract (ne
 
 ## If you rent it out or sell before you move
 
-If the apartment will be let until you arrive, our guide to [renting out your apartment](https://nestisrael.com/guides/rental-income-tax-israel/) sets out how the rent is taxed.
+If the apartment will be rented out until you arrive, our guide to [renting out your apartment](https://nestisrael.com/guides/rental-income-tax-israel/) sets out how the rent is taxed.
 
 If plans change and you sell while still a foreign resident, the single-home exemption from betterment tax needs the apartment to be your only home in Israel, held for at least 18 months since it became a home. You also need a certificate from the tax authority in your country saying you don't own a home there. See [betterment tax and the single-home exemption](https://nestisrael.com/guides/betterment-tax-selling-home/).
 
