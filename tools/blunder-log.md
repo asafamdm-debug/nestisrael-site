@@ -2,6 +2,57 @@
 
 Changes made by the blunder agent. The old text is kept in full so a change can be undone.
 
+## 2026-12-30
+
+- **Leftover British usage** (flat, lift, let, tick), English pages, addresses below. Why: American usage is the house style. Reviewed by a separate content editor. Meaning, numbers and guide "updated" dates were not changed. "Lift" stays in the shipping guide, where it means a container of household goods.
+  - https://nestisrael.com/guides/first-week-in-israel/
+    - Old: "A family that lands in January, rents a flat in February and only thinks about arnona the following winter hasn't lost the right, because the window is two years." New: "A family that lands in January, rents an apartment in February and only thinks about arnona the following winter hasn't lost the right, because the window is two years."
+  - https://nestisrael.com/guides/schools-for-olim/
+    - Old: "Pick the school and the flat together, because in practice you can't separate them." New: "Pick the school and the apartment together, because in practice you can't separate them."
+  - https://nestisrael.com/guides/returning-residents-tax/
+    - Old: "Rent from a flat you still own in London is separately exempt for ten years as foreign income, but from 2026 you have to report it." New: "Rent from an apartment you still own in London is separately exempt for ten years as foreign income, but from 2026 you have to report it."
+  - https://nestisrael.com/guides/renting-an-apartment-in-israel/
+    - Old: "Ongoing upkeep: cleaning, lighting, the lift." New: "Ongoing upkeep: cleaning, lighting, the elevator."
+    - Old: "Va'ad bayit varies a lot between buildings, from a small sum in a walk-up to much more in a tower with a lift and a cleaner." New: "Va'ad bayit varies a lot between buildings, from a small sum in a walk-up to much more in a tower with an elevator and a cleaner."
+  - https://nestisrael.com/guides/arnona-discount-olim/
+    - Old: "So a bigger home pays more, and the same size of flat can cost quite differently in two neighboring towns, or in two parts of the same one." New: "So a bigger home pays more, and the same size of apartment can cost quite differently in two neighboring towns, or in two parts of the same one."
+    - Old: "Altogether you pay roughly a quarter of what the flat would cost without the discount." New: "Altogether you pay roughly a quarter of what the apartment would cost without the discount."
+    - Old: "In an 80 square meter flat the whole area is covered and you pay about 10%." New: "In an 80 square meter home the whole area is covered and you pay about 10%."
+    - Old: "Plenty of olim spend the first months in temporary housing, with family or in a short let where the arnona is in someone else's name." New: "Plenty of olim spend the first months in temporary housing, with family or in a short-term rental where the arnona is in someone else's name."
+    - Old: "Assuming a short let counts." New: "Assuming a short-term rental counts."
+  - https://nestisrael.com/guides/shipping-belongings-customs/
+    - Old: "If they're still looking for a flat in August, the container waits at the port and the storage bill grows every day." New: "If they're still looking for an apartment in August, the container waits at the port and the storage bill grows every day."
+  - https://nestisrael.com/guides/ulpan-learning-hebrew/
+    - Old: "The first months go on the flat, work and the children's school, and then the deadline has passed." New: "The first months go on the apartment, work and the children's school, and then the deadline has passed."
+  - https://nestisrael.com/guides/opening-a-bank-account/
+    - Old: "The clerk can hand you the form but can't tell you which box to tick, so if you're unsure, ask an accountant before you sign rather than guessing at the counter." New: "The clerk can hand you the form but can't tell you which box to check, so if you're unsure, ask an accountant before you sign rather than guessing at the counter."
+  - https://nestisrael.com/guides/rental-assistance-olim/
+    - Old: "A share in an inherited flat, a co-owned apartment, a plot: if anything like that applies and you're not sure, ask the service center before you build a budget around the payment." New: "A share in an inherited home, a co-owned apartment, a plot: if anything like that applies and you're not sure, ask the service center before you build a budget around the payment."
+  - https://nestisrael.com/guides/vaad-bayit-tenant-payments/
+    - Old: "The va'ad bayit (often typed vaad bayit) is the committee that runs a shared apartment building in Israel and collects a monthly fee for cleaning, lighting, the lift and other upkeep." New: "The va'ad bayit (often typed vaad bayit) is the committee that runs a shared apartment building in Israel and collects a monthly fee for cleaning, lighting, the elevator and other upkeep."
+    - Old: "It represents all the owners in the building and runs the shared parts: the stairwell, the roof, the lift, the garden, the shelter." New: "It represents all the owners in the building and runs the shared parts: the stairwell, the roof, the elevator, the garden, the shelter."
+    - Old: "Day to day, the va'ad opens a bank account in its own name, collects the fee, hires cleaners, gardeners and the lift company, and keeps the invoices and receipts." New: "Day to day, the va'ad opens a bank account in its own name, collects the fee, hires cleaners, gardeners and the elevator company, and keeps the invoices and receipts."
+    - Old: "Buildings with a lift, a garden, a pool or a concierge usually charge more than a small walk-up, which is why two apartments at the same rent can have very different va'ad bills." New: "Buildings with an elevator, a garden, a pool or a concierge usually charge more than a small walk-up, which is why two apartments at the same rent can have very different va'ad bills."
+    - Old: "Running and repairing the lift" New: "Running and repairing the elevator"
+    - Old: "Before you sign: ask what it covers (cleaning, lift, garden, heating) and whether a special payment or renovation has been decided or is planned." New: "Before you sign: ask what it covers (cleaning, elevator, garden, heating) and whether a special payment or renovation has been decided or is planned."
+    - Old: "The Fair Rental Law lets a landlord ask the tenant to pay for regular upkeep: cleaning, common-area electricity, the lift." New: "The Fair Rental Law lets a landlord ask the tenant to pay for regular upkeep: cleaning, common-area electricity, the elevator."
+    - Old: "A building with a lift, a garden or a management company usually costs more, so ask before signing." New: "A building with an elevator, a garden or a management company usually costs more, so ask before signing."
+  - https://nestisrael.com/guides/rental-income-tax-israel/
+    - Old: "This matters to olim who kept or bought an apartment, returning residents, and owners who live abroad and let their Israeli flat." New: "This matters to olim who kept or bought an apartment, returning residents, and owners who live abroad and rent out their Israeli home."
+    - Old: "The ceiling covers combined rent from all your residential apartments, whether let as homes or to a business, and it also counts a spouse who lives with you and your children under 18." New: "The ceiling covers combined rent from all your residential apartments, whether rented out as homes or to a business, and it also counts a spouse who lives with you and your children under 18."
+    - Old: "If the apartment you let is your only residential apartment and you rent another home in Israel to live in, you can deduct the rent you pay from the rent you receive on the 10% route, up to ₪90,000 a year and no more than your rental income, and pay 10% on what's left." New: "If the apartment you rent out is your only residential apartment and you rent another home in Israel to live in, you can deduct the rent you pay from the rent you receive on the 10% route, up to ₪90,000 a year and no more than your rental income, and pay 10% on what's left."
+    - Old: "Before you let the apartment: write in the lease that it's for residential use only, and keep a copy." New: "Before you rent out the apartment: write in the lease that it's for residential use only, and keep a copy."
+    - Old: "If you let your home after moving to a care home, a separate exemption covers rent up to half of what you pay the home that year." New: "If you rent out your home after moving to a care home, a separate exemption covers rent up to half of what you pay the home that year."
+    - Old: "The apartment has to be let as a home to an individual." New: "The apartment has to be rented out as a home to an individual."
+  - https://nestisrael.com/guides/betterment-tax-selling-home/
+    - Old: "The same goes for a share of up to half in an apartment you inherited, and for an apartment let under protected tenancy (dayarut mugenet) since before 1 January 1997." New: "The same goes for a share of up to half in an apartment you inherited, and for an apartment rented out under protected tenancy (dayarut mugenet) since before 1 January 1997."
+  - https://nestisrael.com/guides/purchase-tax/
+    - Old: "Three kinds of property don't count against you: a share of up to a third in another apartment, a share of up to half in an inherited apartment, and an apartment let under protected tenancy (dayarut mugenet) before 1 January 1997." New: "Three kinds of property don't count against you: a share of up to a third in another apartment, a share of up to half in an inherited apartment, and an apartment rented out under protected tenancy (dayarut mugenet) before 1 January 1997."
+  - https://nestisrael.com/guides/housing-assistance-olim-buying/
+    - Old: "A share in a parent's flat that you never thought of as yours can still count." New: "A share in a parent's apartment that you never thought of as yours can still count."
+  - Guide sign-up form on every page and https://nestisrael.com/start/
+    - Old: "Tick the box so we can send you the guide." New: "Check the box so we can send you the guide."
+
 ## 2026-12-29
 
 - **"How ready is your move?" check on the home page**, label in the results list, https://nestisrael.com/ . Old: "Converting your licence". New: "Converting your driver's license". Why: British spelling or usage. Reviewed by a separate content editor.

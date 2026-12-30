@@ -5,15 +5,15 @@
  },
  "guide-arnona": {
   "modified": "2026-12-20",
-  "sha1": "86a1b2df9181e05b2e954371dbad878efd15da37"
+  "sha1": "db5760061721775e3175488f03871633cbb821b8"
  },
  "guide-bank": {
   "modified": "2026-12-20",
-  "sha1": "64df0b6fee7afd0d8b9dc347f933206eac6c8509"
+  "sha1": "79d9688af4c8ee7a7213541bf0e7670627263d5e"
  },
  "guide-betterment-tax": {
   "modified": "2026-12-20",
-  "sha1": "d7dac69affcc61ea4e7cf9f7293f204d3ad66b53"
+  "sha1": "1dcf048eba17aa49b07dabfd4e0f7f2cf387499c"
  },
  "guide-buy-before-aliyah": {
   "modified": "2026-12-29",
@@ -69,7 +69,7 @@
  },
  "guide-first-week": {
   "modified": "2026-12-20",
-  "sha1": "dd6d2b54c41f1c17c95701d307733ff491f46f26"
+  "sha1": "ddfec214fe5a8d7deda45bf50e2aaf378a34353c"
  },
  "guide-glossary": {
   "modified": "2026-12-14",
@@ -105,7 +105,7 @@
  },
  "guide-olim-mortgage": {
   "modified": "2026-12-20",
-  "sha1": "6b24794c4ca46fd705bd7e1478160349a04694bc"
+  "sha1": "f7a399ff1fc834be06086dfc96d41d777308c494"
  },
  "guide-osek": {
   "modified": "2026-12-20",
@@ -129,7 +129,7 @@
  },
  "guide-purchase-tax": {
   "modified": "2026-12-20",
-  "sha1": "4d83bc826e65020b6761d7698c2109649b108f6a"
+  "sha1": "8c44e243f7bedaec2fa9f983c61933f04d4e4d1d"
  },
  "guide-renovation": {
   "modified": "2026-12-20",
@@ -137,7 +137,7 @@
  },
  "guide-rent-assistance": {
   "modified": "2026-12-20",
-  "sha1": "947c2b77b260397ba1a01812a6a386521b2dd928"
+  "sha1": "886a141e71d94e9408b9f807c7d365e1a679bf01"
  },
  "guide-rent-vs-buy": {
   "modified": "2026-12-27",
@@ -145,11 +145,11 @@
  },
  "guide-rental-tax": {
   "modified": "2026-12-21",
-  "sha1": "9cf2536f07a57269e13bc1206fac4ad8bd74751b"
+  "sha1": "045adbf0bb4a5e1d58c4f8d313e44b09823a7aa7"
  },
  "guide-renting": {
   "modified": "2026-12-20",
-  "sha1": "6c7d6ee2a781b587e7f786a83fc5ce30d6d041e1"
+  "sha1": "4b85aefaaa8f7e8b49d0463f430cdcc7ac65518f"
  },
  "guide-returning": {
   "modified": "2026-12-20",
@@ -157,7 +157,7 @@
  },
  "guide-returning-tax": {
   "modified": "2026-12-21",
-  "sha1": "47ee6de20b76e229575a0c26c81e0cc83b11ab92"
+  "sha1": "e52b213510ee92ab4543fb007afe9c2bed402a3f"
  },
  "guide-safe-room": {
   "modified": "2026-12-20",
@@ -169,7 +169,7 @@
  },
  "guide-schools": {
   "modified": "2026-12-20",
-  "sha1": "4c0e418c80806d24bb4b9fe0d884fecd56089926"
+  "sha1": "e345ed84d75e38e1d5e236a4f06f42a72c399c51"
  },
  "guide-seniors": {
   "modified": "2026-12-20",
@@ -181,7 +181,7 @@
  },
  "guide-shipping": {
   "modified": "2026-12-20",
-  "sha1": "a7592887ddefc3c96bf0ff4dc34a675a049ee53a"
+  "sha1": "f06e233a06aa3dde2af858cb3ff7ae64c358a9b0"
  },
  "guide-students": {
   "modified": "2026-12-20",
@@ -205,7 +205,7 @@
  },
  "guide-ulpan": {
   "modified": "2026-12-20",
-  "sha1": "a209da6a4bb6f3821a2d76a2be868b7faffda6cb"
+  "sha1": "f2500a6d61f8ee66b8e48afaf9432e3b21b2b94b"
  },
  "guide-us-taxes": {
   "modified": "2026-12-20",
@@ -213,7 +213,7 @@
  },
  "guide-vaad-bayit": {
   "modified": "2026-12-21",
-  "sha1": "80003d20283055fde82bccf91e8693afaf830a7a"
+  "sha1": "59130cfbedd463724b82f69c1948d44f6c98286c"
  },
  "guide-wills": {
   "modified": "2026-12-20",

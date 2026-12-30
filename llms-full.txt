@@ -1221,7 +1221,7 @@ On the first day in any new home, find the nearest protected space and set up al
 
 As soon as you have an address, put the arnona account in your name and ask for the olim discount. Under the Ministry's 2026 guide it's up to 90% on up to 100 square meters of your home, for 12 months, and you have two years from aliyah to claim it. Each municipality decides whether to grant it and how much, so you apply to its collection department or on its website, with your Teudat Oleh. Our [arnona guide](https://nestisrael.com/guides/arnona-discount-olim/) walks through the application.
 
-A small example of why timing matters here. A family that lands in January, rents a flat in February and only thinks about arnona the following winter hasn't lost the right, because the window is two years. But they've paid full arnona for months they didn't need to, and getting it back depends on the municipality.
+A small example of why timing matters here. A family that lands in January, rents an apartment in February and only thinks about arnona the following winter hasn't lost the right, because the window is two years. But they've paid full arnona for months they didn't need to, and getting it back depends on the municipality.
 
 Renting comes with help too. The absorption basket covers part of the rent in the first months. After that, olim who arrived from 1 March 2024 and don't own a home get rental assistance from the Ministry of Construction and Housing from the 7th month after aliyah until the 30th. It's usually paid automatically into your bank account. The amounts and exceptions are in our [rental assistance guide](https://nestisrael.com/guides/rental-assistance-olim/).
 
@@ -1359,7 +1359,7 @@ School and kindergarten registration in Israel goes through your city's Educatio
 
 ## Choosing where to live: the address decides the school
 
-Pick the school and the flat together, because in practice you can't separate them. Your address sets your registration zone, and the zone usually decides the kindergarten or school your child goes to. The city prefers the nearest institution. For elementary school that generally means a school within 2 km of home, or within 3 km from grade 5 up.
+Pick the school and the apartment together, because in practice you can't separate them. Your address sets your registration zone, and the zone usually decides the kindergarten or school your child goes to. The city prefers the nearest institution. For elementary school that generally means a school within 2 km of home, or within 3 km from grade 5 up.
 
 So the order matters. Families who sign a lease first and look at schools second often find the zone is already fixed. If you can, visit a few kindergartens and schools before you commit to a neighborhood, and ask the city which zone a given street falls in. Our guide to [renting an apartment in Israel](https://nestisrael.com/guides/renting-an-apartment-in-israel/) covers the lease itself, which you'll also need as proof of address when you register.
 
@@ -1915,7 +1915,7 @@ And a warning about leaving. If you stop being an Israeli resident in 2028 or 20
 
 ### A worked example
 
-Say you return on 1 July 2026 after twelve years in London and take a job in Israel at ₪40,000 a month. Your 2026 salary is about ₪240,000, under your pro-rated cap of about ₪300,000, so it may all be exempt. If you aren't required to file a return, coordination covers about ₪150,000 of it during the year, and you claim the rest in a refund request after the year ends. In 2027 and 2028 your ₪480,000 salary is under the ₪1,000,000 cap. In 2029 the first ₪350,000 is exempt and the rest is taxed; in 2030 only ₪150,000 is. Rent from a flat you still own in London is separately exempt for ten years as foreign income, but from 2026 you have to report it.
+Say you return on 1 July 2026 after twelve years in London and take a job in Israel at ₪40,000 a month. Your 2026 salary is about ₪240,000, under your pro-rated cap of about ₪300,000, so it may all be exempt. If you aren't required to file a return, coordination covers about ₪150,000 of it during the year, and you claim the rest in a refund request after the year ends. In 2027 and 2028 your ₪480,000 salary is under the ₪1,000,000 cap. In 2029 the first ₪350,000 is exempt and the rest is taxed; in 2030 only ₪150,000 is. Rent from an apartment you still own in London is separately exempt for ten years as foreign income, but from 2026 you have to report it.
 
 ## How to claim the Israeli-income exemption
 
@@ -2071,14 +2071,14 @@ The rent is only part of the monthly bill. Before you fall for an apartment, add
 | Rent | Tenant | The amount, dates and method are in the lease. Index linkage or a mid-lease increase applies only if the lease says so. |
 | Arnona | Tenant (the occupier) | Depends on the town and the size of the apartment. Olim can get a discount once registered. |
 | Water, electricity, gas | Tenant | By consumption. Move the accounts into your name in the first week. |
-| Regular va'ad bayit | Tenant | Ongoing upkeep: cleaning, lighting, the lift. |
+| Regular va'ad bayit | Tenant | Ongoing upkeep: cleaning, lighting, the elevator. |
 | Special building payments (e.g. renovation) | Landlord | Can't be passed to you. |
 | Building insurance | Landlord | Can't be passed to you. |
 | The landlord's own broker | Landlord | You pay a broker only under an order you signed. |
 | Guarantees | Tenant provides them | Capped when they cost you money. Returned within 60 days after the lease ends and debts are paid. |
 | Repairs | Landlord for defects you didn't cause; tenant for small defects and damage from unreasonable use | 30 days to fix after you report, 3 days if urgent. |
 
-Arnona is the line people underestimate. The rate depends on the town and the apartment's size, and the olim discount is applied only after you register as the holder, so read [how the arnona discount for olim works](https://nestisrael.com/guides/arnona-discount-olim/) before you sign. Va'ad bayit varies a lot between buildings, from a small sum in a walk-up to much more in a tower with a lift and a cleaner. Ask the exact monthly amount and what it covers; the split is explained in [what a tenant pays the va'ad bayit](https://nestisrael.com/guides/vaad-bayit-tenant-payments/).
+Arnona is the line people underestimate. The rate depends on the town and the apartment's size, and the olim discount is applied only after you register as the holder, so read [how the arnona discount for olim works](https://nestisrael.com/guides/arnona-discount-olim/) before you sign. Va'ad bayit varies a lot between buildings, from a small sum in a walk-up to much more in a tower with an elevator and a cleaner. Ask the exact monthly amount and what it covers; the split is explained in [what a tenant pays the va'ad bayit](https://nestisrael.com/guides/vaad-bayit-tenant-payments/).
 
 Then there are one-off costs in the first month: the broker fee if you used one, the cost of the guarantees (a bank guarantee has a fee), and the move itself.
 
@@ -2677,7 +2677,7 @@ The brackets used to move every January. They don't any more: they're frozen fro
 
 ### What counts as a single home
 
-The single-home brackets are for an individual Israeli resident whose only home is the one being bought. Three kinds of property don't count against you: a share of up to a third in another apartment, a share of up to half in an inherited apartment, and an apartment let under protected tenancy (dayarut mugenet) before 1 January 1997.
+The single-home brackets are for an individual Israeli resident whose only home is the one being bought. Three kinds of property don't count against you: a share of up to a third in another apartment, a share of up to half in an inherited apartment, and an apartment rented out under protected tenancy (dayarut mugenet) before 1 January 1997.
 
 Already own a home? The new one still counts as your only home if you sell the old one in time. As a rule that's within 24 months of the purchase, or within 12 months of getting the keys when you buy new from a developer. For purchases from 1 June 2023 to 31 May 2025 the period was 18 months, and several war-time extensions cover purchases from 2024 to May 2026. With that many overlapping dates, have your lawyer confirm the one that applies to your contract.
 
@@ -3237,7 +3237,7 @@ Every local authority in Israel (city, local council or regional council) charge
 
 It's priced per square meter. The size of the property is multiplied by a rate that each local authority sets every year in its arnona order (tzav ha'arnona). The rate depends on the type of property and often on the zone of the town. National regulations set a minimum and maximum rate, updated each year, and each authority picks its own within that range.
 
-So a bigger home pays more, and the same size of flat can cost quite differently in two neighboring towns, or in two parts of the same one. There's no national figure worth quoting. To find yours, ask the arnona department of your local authority for the current rate and how your property is classified, or ask the landlord or seller to show you last year's bill before you sign.
+So a bigger home pays more, and the same size of apartment can cost quite differently in two neighboring towns, or in two parts of the same one. There's no national figure worth quoting. To find yours, ask the arnona department of your local authority for the current rate and how your property is classified, or ask the landlord or seller to show you last year's bill before you sign.
 
 Most authorities let you pay in installments, for example every two months, or by standing order (hora'at keva), and some give up to 2% off for a standing order. You can also pay the whole year in one go, which avoids the index-linked increases during the year.
 
@@ -3255,7 +3255,7 @@ The discount is set in national regulations, but each local authority decides th
 
 ### A worked example
 
-Your apartment is 120 square meters and your town gives the full 90%. The discount covers 100 square meters, so on those you pay 10% of the normal charge. The other 20 square meters are billed in full. Altogether you pay roughly a quarter of what the flat would cost without the discount. In an 80 square meter flat the whole area is covered and you pay about 10%.
+Your apartment is 120 square meters and your town gives the full 90%. The discount covers 100 square meters, so on those you pay 10% of the normal charge. The other 20 square meters are billed in full. Altogether you pay roughly a quarter of what the apartment would cost without the discount. In an 80 square meter home the whole area is covered and you pay about 10%.
 
 ## Who gets the olim arnona discount
 
@@ -3269,7 +3269,7 @@ Olim under the Law of Return, and oleh citizens (ezrach oleh) who got their stat
 
 The 24-month window runs from your registration as an oleh, used or not. Don't apply, and the months simply pass.
 
-Plenty of olim spend the first months in temporary housing, with family or in a short let where the arnona is in someone else's name. Then it usually makes sense to start the discount when you move into your long-term home and the account is in your name. Just check the 12 months still fit before month 24 ends. Start the discount at the beginning of month 15 and only 10 months are left in the window (months 15 to 24).
+Plenty of olim spend the first months in temporary housing, with family or in a short-term rental where the arnona is in someone else's name. Then it usually makes sense to start the discount when you move into your long-term home and the account is in your name. Just check the 12 months still fit before month 24 ends. Start the discount at the beginning of month 15 and only 10 months are left in the window (months 15 to 24).
 
 A family that lands in July, stays with relatives until October and signs a lease in November is in month 5 when the account goes into their name. The full 12 months fit, with room to spare. The same family signing in the following September would be in month 15, with only 10 months left, and would lose 2 months of the discount.
 
@@ -3318,7 +3318,7 @@ The most common one we see is waiting. The 24-month window runs from registratio
 - Leaving the account in the landlord's or previous tenant's name. No discount on an account that isn't yours, and debts in the wrong name are hard to untangle.
 - Not updating the address on your ID. Many municipalities check it before approving.
 - Moving towns without the letter. The new municipality may hold up the discount without it.
-- Assuming a short let counts. If arnona is included in a short-term rent, the account isn't yours and the discount isn't working for you.
+- Assuming a short-term rental counts. If arnona is included in a short-term rent, the account isn't yours and the discount isn't working for you.
 - Stopping payment while an objection is pending. The debt keeps growing, with interest and indexation.
 
 For the rest of your first steps, see [your first week in Israel](https://nestisrael.com/guides/first-week-in-israel/) and [renting an apartment](https://nestisrael.com/guides/renting-an-apartment-in-israel/).
@@ -3783,7 +3783,7 @@ Separate from household goods, every traveler has personal allowances for the gr
 
 The rule that shapes everything: the container should land after you have a home. Customs asks for a lease or purchase contract when you release the goods, and a container that arrives before your lease starts sits in storage at your expense.
 
-Take a family that ships in June and lands in July. If they're still looking for a flat in August, the container waits at the port and the storage bill grows every day. The families who get it right either sign a lease quickly (see [renting an apartment in Israel](https://nestisrael.com/guides/renting-an-apartment-in-israel/)) or ship later, once they have an address. If you're buying rather than renting, the purchase contract does the same job; see [buying a home in Israel](https://nestisrael.com/guides/buying-a-home-in-israel/).
+Take a family that ships in June and lands in July. If they're still looking for an apartment in August, the container waits at the port and the storage bill grows every day. The families who get it right either sign a lease quickly (see [renting an apartment in Israel](https://nestisrael.com/guides/renting-an-apartment-in-israel/)) or ship later, once they have an address. If you're buying rather than renting, the purchase contract does the same job; see [buying a home in Israel](https://nestisrael.com/guides/buying-a-home-in-israel/).
 
 - Decide what to ship and what to buy here.
 - Make a detailed list of what's packed, with receipts for appliances. Both customs and the mover will ask for it.
@@ -4388,7 +4388,7 @@ Olim aged 17 and over, and the right has to be used within 18 months of aliyah. 
 
 The Ministry's 2026 guide for olim puts the general eligibility at 1.5 years from aliyah, and says that under the current temporary order help can be given up to 10 years from aliyah. Those two lines describe different routes, so ask your advisor which one applies to you rather than assuming you have ten years.
 
-Eighteen months goes faster than anyone expects. The first months go on the flat, work and the children's school, and then the deadline has passed. Someone who made aliyah in the spring, spent the summer looking for work and the autumn starting a new job, can find themselves in the second winter with a few weeks left. Register early, even if the course starts later. It's one of the items on our [first-week checklist](https://nestisrael.com/guides/first-week-in-israel/) for that reason.
+Eighteen months goes faster than anyone expects. The first months go on the apartment, work and the children's school, and then the deadline has passed. Someone who made aliyah in the spring, spent the summer looking for work and the autumn starting a new job, can find themselves in the second winter with a few weeks left. Register early, even if the course starts later. It's one of the items on our [first-week checklist](https://nestisrael.com/guides/first-week-in-israel/) for that reason.
 
 ## Can you extend the ulpan deadline?
 
@@ -4565,7 +4565,7 @@ Expect a short interview and a pile of forms. Banks have to identify customers u
 
 Every bank asks you to sign a declaration of tax residency. You state whether you're a tax resident of Israel only, or of Israel and other countries, and give a tax ID number for each country. Signing is a condition for opening the account. If your account is reportable, the bank passes its details to the other country's tax authority.
 
-Banks aren't allowed to give tax advice. The clerk can hand you the form but can't tell you which box to tick, so if you're unsure, ask an accountant before you sign rather than guessing at the counter.
+Banks aren't allowed to give tax advice. The clerk can hand you the form but can't tell you which box to check, so if you're unsure, ask an accountant before you sign rather than guessing at the counter.
 
 ### US citizens: FATCA forms at the bank
 
@@ -5942,7 +5942,7 @@ You don't get it while you:
 - Live in government-arranged sheltered housing for the elderly or a nursing home.
 - Rent from a body that gets ongoing public housing support.
 
-Owning an apartment in Israel means you aren't "without a home". A share in an inherited flat, a co-owned apartment, a plot: if anything like that applies and you're not sure, ask the service center before you build a budget around the payment.
+Owning an apartment in Israel means you aren't "without a home". A share in an inherited home, a co-owned apartment, a plot: if anything like that applies and you're not sure, ask the service center before you build a budget around the payment.
 
 ### Trips abroad
 
@@ -6305,7 +6305,7 @@ Category: Laws · Checked on: 2026-12-20 · Updated: 2026-12-21
 
 > The law lists the payments a landlord can pass on to a tenant. Everything else stays with the owner.
 
-The va'ad bayit (often typed vaad bayit) is the committee that runs a shared apartment building in Israel and collects a monthly fee for cleaning, lighting, the lift and other upkeep. Under the Fair Rental Law, in force in 2026, a tenant can be asked to pay only the regular, ongoing upkeep. Renovations and other special payments stay with the owner.
+The va'ad bayit (often typed vaad bayit) is the committee that runs a shared apartment building in Israel and collects a monthly fee for cleaning, lighting, the elevator and other upkeep. Under the Fair Rental Law, in force in 2026, a tenant can be asked to pay only the regular, ongoing upkeep. Renovations and other special payments stay with the owner.
 
 [If you're renting](https://nestisrael.com/guides/renting-an-apartment-in-israel/), the practical question is how much the fee is and what's in it. If you own an apartment here and rent it out, you'll want the owner's side too, which has its own section below.
 
@@ -6320,9 +6320,9 @@ The va'ad bayit (often typed vaad bayit) is the committee that runs a shared apa
 
 ## What the va'ad bayit does
 
-It represents all the owners in the building and runs the shared parts: the stairwell, the roof, the lift, the garden, the shelter. The general assembly of owners elects it. It can have up to five members, they don't have to be owners, and nobody is paid for it.
+It represents all the owners in the building and runs the shared parts: the stairwell, the roof, the elevator, the garden, the shelter. The general assembly of owners elects it. It can have up to five members, they don't have to be owners, and nobody is paid for it.
 
-Day to day, the va'ad opens a bank account in its own name, collects the fee, hires cleaners, gardeners and the lift company, and keeps the invoices and receipts. A financial report is prepared every six months and presented at the annual assembly. When no owner wants the job, the owners can hire a management company (chevrat nihul), but a committee still has to supervise it. In a big new tower you'll usually deal with the company; in an older building, often with a neighbor on the second floor who keeps the receipts in a folder.
+Day to day, the va'ad opens a bank account in its own name, collects the fee, hires cleaners, gardeners and the elevator company, and keeps the invoices and receipts. A financial report is prepared every six months and presented at the annual assembly. When no owner wants the job, the owners can hire a management company (chevrat nihul), but a committee still has to supervise it. In a big new tower you'll usually deal with the company; in an older building, often with a neighbor on the second floor who keeps the receipts in a folder.
 
 If the Hebrew in the building's WhatsApp group is new to you, our [Hebrew words for home seekers](https://nestisrael.com/guides/hebrew-glossary/) covers the terms you'll see.
 
@@ -6330,7 +6330,7 @@ If the Hebrew in the building's WhatsApp group is new to you, our [Hebrew words 
 
 There's no national figure. The owners decide the amount at the general assembly by simple majority. Unless all the owners agree on another formula, each apartment pays in proportion to its floor area out of the total floor area of all the apartments.
 
-So an 80 m² apartment in a building where the apartments add up to 800 m² pays 10% of the costs. Buildings with a lift, a garden, a pool or a concierge usually charge more than a small walk-up, which is why two apartments at the same rent can have very different va'ad bills.
+So an 80 m² apartment in a building where the apartments add up to 800 m² pays 10% of the costs. Buildings with an elevator, a garden, a pool or a concierge usually charge more than a small walk-up, which is why two apartments at the same rent can have very different va'ad bills.
 
 ## What the fee covers
 
@@ -6342,7 +6342,7 @@ Building costs come in two kinds: the regular running costs every month, and occ
 | Garden upkeep | Replacing the mailboxes |
 | Electricity for the common areas | Waterproofing the roof |
 | Central heating: maintenance, fuel and pipe repairs | Repairing cracks and plaster |
-| Running and repairing the lift | Filling gaps between the building's stones |
+| Running and repairing the elevator | Filling gaps between the building's stones |
 
 The left column is what a tenant can be asked to pay. The right column is where arguments start, and that's the subject of the next two sections.
 
@@ -6389,7 +6389,7 @@ Ask the seller and the va'ad about the monthly fee, any arrears, and any renovat
 ## Va'ad bayit step by step for tenants
 
 - When you view the apartment: ask the landlord or a neighbor how much the va'ad is and whether there's a management company.
-- Before you sign: ask what it covers (cleaning, lift, garden, heating) and whether a special payment or renovation has been decided or is planned.
+- Before you sign: ask what it covers (cleaning, elevator, garden, heating) and whether a special payment or renovation has been decided or is planned.
 - In the lease: the monthly amount, who you pay and how, and one sentence saying special building payments stay with the landlord.
 - On moving in: introduce yourself to the va'ad or the management company and set up a standing order or bank transfer.
 - Every month: keep proof of payment.
@@ -6430,7 +6430,7 @@ This is general information, not legal advice. Check your own case with a lawyer
 
 ### Do tenants pay va'ad bayit in Israel?
 
-Usually, yes. The Fair Rental Law lets a landlord ask the tenant to pay for regular upkeep: cleaning, common-area electricity, the lift. If the lease says the landlord pays, they can't collect it from you.
+Usually, yes. The Fair Rental Law lets a landlord ask the tenant to pay for regular upkeep: cleaning, common-area electricity, the elevator. If the lease says the landlord pays, they can't collect it from you.
 
 ### Who pays for a building renovation, the tenant or the landlord?
 
@@ -6438,7 +6438,7 @@ The landlord. A renovation charge isn't regular upkeep, and the law doesn't let 
 
 ### How much is va'ad bayit?
 
-There's no national amount. The owners set it by majority at the general assembly, and by default each apartment pays by floor area. A building with a lift, a garden or a management company usually costs more, so ask before signing.
+There's no national amount. The owners set it by majority at the general assembly, and by default each apartment pays by floor area. A building with an elevator, a garden or a management company usually costs more, so ask before signing.
 
 ### Can a tenant be made to pay building insurance?
 
@@ -6474,7 +6474,7 @@ Category: Money and tax · Checked on: 2026-12-20 · Updated: 2026-12-21
 
 Rent from a home in Israel is taxed by one of three routes you choose each year: a full exemption up to ₪5,654 a month in 2026, a flat 10% on all the rent, or the regular route with expenses deducted. You can pick a different route for each apartment, and the choice can change the betterment tax you pay years later when you sell.
 
-This matters to olim who kept or bought an apartment, returning residents, and owners who live abroad and let their Israeli flat. The numbers below are 2026 figures unless marked otherwise.
+This matters to olim who kept or bought an apartment, returning residents, and owners who live abroad and rent out their Israeli home. The numbers below are 2026 figures unless marked otherwise.
 
 ## The short answer
 
@@ -6505,7 +6505,7 @@ Say the rent is ₪7,000 a month. That's ₪1,346 over the ceiling, so the exemp
 
 ### All your apartments count together
 
-The ceiling covers combined rent from all your residential apartments, whether let as homes or to a business, and it also counts a spouse who lives with you and your children under 18. Two apartments at ₪5,000 and ₪2,000 a month make ₪7,000, so the exemption is ₪4,308, not ₪7,000. You can still use the exemption on one apartment and another route on the other.
+The ceiling covers combined rent from all your residential apartments, whether rented out as homes or to a business, and it also counts a spouse who lives with you and your children under 18. Two apartments at ₪5,000 and ₪2,000 a month make ₪7,000, so the exemption is ₪4,308, not ₪7,000. You can still use the exemption on one apartment and another route on the other.
 
 The full exemption needs no action from you. If you're over the ceiling and using the partial exemption, the Tax Authority's guide says you have to report and open a file for rental income at your local assessing office. If you file an annual return anyway (because you're [self-employed](https://nestisrael.com/guides/osek-patur-murshe-self-employed/), for instance), declare the rent and your route on it and attach the lease.
 
@@ -6522,7 +6522,7 @@ The 10% route and the partial exemption can't be combined on the same apartment 
 
 ### If you rent out your home and rent another one
 
-If the apartment you let is your only residential apartment and you rent another home in Israel to live in, you can deduct the rent you pay from the rent you receive on the 10% route, up to ₪90,000 a year and no more than your rental income, and pay 10% on what's left. This applies from tax year 2023, and also covers annual payments for you, or a spouse who lives with you, in a nursing home or geriatric hospital.
+If the apartment you rent out is your only residential apartment and you rent another home in Israel to live in, you can deduct the rent you pay from the rent you receive on the 10% route, up to ₪90,000 a year and no more than your rental income, and pay 10% on what's left. This applies from tax year 2023, and also covers annual payments for you, or a spouse who lives with you, in a nursing home or geriatric hospital.
 
 The Tax Authority's own example: you receive ₪120,000 a year for your only apartment and pay ₪70,000 a year for the home you rent. You pay 10% on ₪50,000, which is ₪5,000. If you pay more rent than you receive, there's no tax, but the difference isn't a loss you can use.
 
@@ -6564,7 +6564,7 @@ If you moved abroad and rent out the home you used to live in, keep the lease sa
 
 ## Rental income tax: what to do and when
 
-- Before you let the apartment: write in the lease that it's for residential use only, and keep a copy.
+- Before you rent out the apartment: write in the lease that it's for residential use only, and keep a copy.
 - In January: add up last year's rent from all your apartments (and your spouse's and minor children's) and choose a route for each.
 - On the 10% route: report and pay by the end of January for the year before. Check the exact date with the Tax Authority.
 - On the regular route: keep receipts all year and file the annual return on time.
@@ -6596,7 +6596,7 @@ Rent from an apartment in Israel goes through these routes from your first year.
 
 ### Ages 65 and over moving to a care home
 
-If you let your home after moving to a care home, a separate exemption covers rent up to half of what you pay the home that year.
+If you rent out your home after moving to a care home, a separate exemption covers rent up to half of what you pay the home that year.
 
 ### Urban renewal
 
@@ -6614,7 +6614,7 @@ This is general information, not tax advice. Check your own case with an account
 
 ### Is rental income in Israel tax-free in 2026?
 
-Up to ₪5,654 a month it can be, counting all your residential apartments together. Above that the exempt part shrinks shekel for shekel and disappears at ₪11,308. The apartment has to be let as a home to an individual.
+Up to ₪5,654 a month it can be, counting all your residential apartments together. Above that the exempt part shrinks shekel for shekel and disappears at ₪11,308. The apartment has to be rented out as a home to an individual.
 
 ### How does the 10% rental tax route work?
 
@@ -7753,7 +7753,7 @@ The exemption covers apartments up to a set value. For 2024 to 2027 the ceiling 
 
 ### A small share in another apartment
 
-Holding no more than a third of another apartment doesn't, on its own, take away the exemption when you sell your main home. The same goes for a share of up to half in an apartment you inherited, and for an apartment let under protected tenancy (dayarut mugenet) since before 1 January 1997.
+Holding no more than a third of another apartment doesn't, on its own, take away the exemption when you sell your main home. The same goes for a share of up to half in an apartment you inherited, and for an apartment rented out under protected tenancy (dayarut mugenet) since before 1 January 1997.
 
 ## Single-home exemption or linear calculation: side by side
 
@@ -10239,7 +10239,7 @@ You can take the help on the terms for olim, or on the terms set for veteran fam
 
 "Without a home" is a defined term with its own rules, and it covers your family members too, not only you. In general, all of the following have to be true.
 
-In the 10 years before you apply, you had no rights in an apartment, in part of one, or in one under construction. Rights here is a broad word. It includes ownership, a long lease, protected tenancy, and rights through inheritance (even if you gave the inheritance up), a gift or a trust. A share in a parent's flat that you never thought of as yours can still count.
+In the 10 years before you apply, you had no rights in an apartment, in part of one, or in one under construction. Rights here is a broad word. It includes ownership, a long lease, protected tenancy, and rights through inheritance (even if you gave the inheritance up), a gift or a trust. A share in a parent's apartment that you never thought of as yours can still count.
 
 You also can't have had a government housing loan or grant, eviction compensation, or public housing before. A rent-participation grant doesn't count against you.
 
