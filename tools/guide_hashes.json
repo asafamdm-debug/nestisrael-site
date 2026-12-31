@@ -20,8 +20,8 @@
   "sha1": "d2a2ec6f0e7cd8bced034c3f988ae877abbc0798"
  },
  "guide-buying": {
-  "modified": "2026-12-30",
-  "sha1": "97799f0ef5780f5ab0dee8a862717750c5e6f0b5"
+  "modified": "2026-12-31",
+  "sha1": "09a1775e84f6b5afd83c2fcc8723d0acc56103d6"
  },
  "guide-car": {
   "modified": "2026-12-20",
@@ -83,6 +83,10 @@
   "modified": "2026-12-21",
   "sha1": "83ed34c8e0dd09b8f05c4a3ad1feaf43da5ca95d"
  },
+ "guide-home-inspection": {
+  "modified": "2026-12-31",
+  "sha1": "e29abd6dfb80dff57b30e8e878a6e70d11224b04"
+ },
  "guide-jobs": {
   "modified": "2026-12-20",
   "sha1": "567f8c3ff2636e26be2cbf00b1b989b4576339be"
@@ -100,8 +104,8 @@
   "sha1": "a2b72db50e133031030da1fc9ee0de2be59e6bec"
  },
  "guide-new-build": {
-  "modified": "2026-12-20",
-  "sha1": "587305887e79500762cc1cb186deb495225b0e95"
+  "modified": "2026-12-31",
+  "sha1": "c68e2fa2ad6a0c84e9f1af04fa11ae3d8618bf53"
  },
  "guide-olim-mortgage": {
   "modified": "2026-12-20",

@@ -106,6 +106,7 @@ Guides are based on official sources (gov.il, Bituach Leumi, the Israel Tax Auth
 - [Cost of living in Israel: a monthly budget](https://nestisrael.com/guides/cost-of-living-israel/): What an Israeli household spends a month, average rent by city in 2026, and the official prices of electricity, water, buses and health insurance.
 - [Renting or buying a home in Israel as a new oleh](https://nestisrael.com/guides/renting-vs-buying-israel-olim/): Renting or buying as a new oleh: the equity a bank needs before and after aliyah, olim benefits with time limits, and what buying does to rental assistance.
 - [Buying a home in Israel before aliyah, as a foreign resident](https://nestisrael.com/guides/buying-a-home-before-aliyah/): Buying in Israel before aliyah: the 50% mortgage cap for foreign residents, purchase tax at 8% or at olim rates, and the deadlines that decide which.
+- [Home inspection (bedek bayit) in Israel](https://nestisrael.com/guides/home-inspection-bedek-bayit/): When to get a home inspection in Israel, what it cost in 2026, and how long a developer must repair defects in a new apartment: from 1 year to 20.
 
 ## Hebrew guides (מדריכים בעברית)
 
@@ -167,6 +168,7 @@ Guides are based on official sources (gov.il, Bituach Leumi, the Israel Tax Auth
 - [יוקר המחיה בישראל: תקציב חודשי למשפחה וליחיד](https://nestisrael.com/he/guides/cost-of-living-israel/): כמה מוציא משק בית בישראל בחודש, שכר דירה ממוצע לפי עיר ב-2026, והמחירים הרשמיים של חשמל, מים, תחבורה ציבורית וביטוח בריאות.
 - [לשכור או לקנות דירה בישראל: מדריך לעולים חדשים](https://nestisrael.com/he/guides/renting-vs-buying-israel-olim/): לשכור או לקנות כעולים חדשים: כמה הון עצמי צריך לפני העלייה ואחריה, ההטבות לעולים שהזמן שלהן מוגבל, ומה קורה לסיוע בשכר דירה כשקונים.
 - [קניית דירה בישראל לפני העלייה, כתושבי חוץ](https://nestisrael.com/he/guides/buying-a-home-before-aliyah/): קונים דירה בישראל לפני העלייה? תקרת משכנתא של 50% לתושבי חוץ, מס רכישה של 8% או בשיעורי עולים, והמועדים שקובעים מה תשלמו.
+- [בדק בית לפני קנייה ובקבלת דירה מקבלן](https://nestisrael.com/he/guides/home-inspection-bedek-bayit/): מתי להזמין בדק בית, כמה זה עלה ב-2026, ועד מתי מודיעים לקבלן על ליקויים: שנה לליקויים גלויים, ותקופות בדק של עד 20 שנה לשלד.
 
 ## Optional
 

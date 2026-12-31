@@ -394,6 +394,11 @@ GUIDES = {
         title_he='קניית דירה בישראל לפני העלייה, כתושבי חוץ',
         desc_en='Buying in Israel before aliyah: the 50% mortgage cap for foreign residents, purchase tax at 8% or at olim rates, and the deadlines that decide which.',
         desc_he='קונים דירה בישראל לפני העלייה? תקרת משכנתא של 50% לתושבי חוץ, מס רכישה של 8% או בשיעורי עולים, והמועדים שקובעים מה תשלמו.'),
+    'guide-home-inspection': dict(slug='home-inspection-bedek-bayit',
+        title_en='Home inspection (bedek bayit) in Israel',
+        title_he='בדק בית לפני קנייה ובקבלת דירה מקבלן',
+        desc_en='When to get a home inspection in Israel, what it cost in 2026, and how long a developer must repair defects in a new apartment: from 1 year to 20.',
+        desc_he='מתי להזמין בדק בית, כמה זה עלה ב-2026, ועד מתי מודיעים לקבלן על ליקויים: שנה לליקויים גלויים, ותקופות בדק של עד 20 שנה לשלד.'),
 }
 
 for _g, _v in GUIDES.items():
@@ -514,7 +519,7 @@ for _k, _c in HUB_KEY.items():
             (_k, _l, len(HUBS[_c]["title_" + _l]), len(HUBS[_c]["desc_" + _l]))
 # guides about a home: they also link to the "your home" page and the packages page, under "Related guides"
 HOME_LINKS = ["guide-" + x for x in ("renting buying purchase-tax mortgage new-build tabu rental-tax vaad-bayit "
-                                     "mortgage-insurance renovation betterment-tax olim-mortgage tel-aviv rent-vs-buy buy-before-aliyah").split()]
+                                     "mortgage-insurance renovation betterment-tax olim-mortgage tel-aviv rent-vs-buy buy-before-aliyah home-inspection").split()]
 assert all(x in GUIDES for x in HOME_LINKS)
 # "Start here" on the guides hub, in reading order
 START_HERE = ["guide-first-week", "guide-bank", "guide-health", "guide-sal-klita", "guide-ulpan",
@@ -588,6 +593,7 @@ tel-aviv: renting schools arnona buying
 cost-of-living: renting electricity transport arnona
 rent-vs-buy: renting buying purchase-tax olim-mortgage
 buy-before-aliyah: buying purchase-tax mortgage tabu
+home-inspection: buying new-build renovation vaad-bayit
 """
 RELATED = {}
 for _line in _REL.strip().splitlines():
@@ -763,7 +769,8 @@ PUBLISHED = {
 "guide-tel-aviv": "2026-12-22",
 "guide-cost-of-living": "2026-12-24",
 "guide-rent-vs-buy": "2026-12-27",
-"guide-buy-before-aliyah": "2026-12-29"
+"guide-buy-before-aliyah": "2026-12-29",
+"guide-home-inspection": "2026-12-31"
 }
 
 # ------------------------------------------------------------- read source --
