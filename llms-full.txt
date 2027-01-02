@@ -2058,7 +2058,7 @@ This page walks through how the market works for new olim, returning residents a
 
 An Israeli rental is a contract with a start date and an end date. When it ends, the landlord doesn't have to renew it and you don't have to stay. Most people sign for a year, and many leases give one side or both an option to extend for another year on terms written in advance.
 
-The Fair Rental Law, a July 2017 amendment to the Rental and Loan Law, sets the ground rules for most ordinary leases. It covers a lease of more than three months (or one that can run past three months), of up to ten years (unless the landlord can end it sooner), with rent of up to ₪20,000 a month. It doesn't cover hotel rooms or holiday lets, care facilities, sheltered housing, student or worker dormitories, or tenancies under the Tenant Protection Law. Some rules, including the guarantee cap, don't apply between close relatives. The law doesn't limit the rent when a new lease is signed. The six main rules are set out in our guide to [tenant rights under the Fair Rental Law](https://nestisrael.com/guides/fair-rental-law/).
+The Fair Rental Law, a July 2017 amendment to the Rental and Loan Law, sets the ground rules for most ordinary leases. It covers a lease of more than three months (or one that can run past three months), of up to ten years (unless the landlord can end it sooner), with rent of up to ₪20,000 a month. It doesn't cover hotel rooms or vacation rentals, care facilities, sheltered housing, student or worker dormitories, or tenancies under the Tenant Protection Law. Some rules, including the guarantee cap, don't apply between close relatives. The law doesn't limit the rent when a new lease is signed. The six main rules are set out in our guide to [tenant rights under the Fair Rental Law](https://nestisrael.com/guides/fair-rental-law/).
 
 Apartments come through listing sites and apps, local Facebook and WhatsApp groups, brokers and word of mouth. A lot of listings are Hebrew only, and the same dozen words come up in every one of them. Learn them first with our [Hebrew words for home seekers](https://nestisrael.com/guides/hebrew-glossary/), and you'll read a listing in a minute instead of guessing.
 
@@ -2263,7 +2263,7 @@ The tenant protections apply only when every one of these is true. If one is mis
 - The lease is for more than three months, or can be extended past three months.
 - It's for no more than ten years, or the landlord can end it before ten years.
 - The rent is no more than ₪20,000 a month.
-- It isn't a hotel room or holiday let, a care facility, sheltered housing, or a student, pupil or worker dormitory.
+- It isn't a hotel room or vacation rental, a care facility, sheltered housing, or a student, pupil or worker dormitory.
 - The apartment isn't under the Tenant Protection Law (the old key-money system).
 - Between close relatives (spouses, siblings, parents, grandparents, children, or the spouses of any of them), several rules can be set aside by agreement. More on that under special cases.
 
@@ -6548,7 +6548,7 @@ So the rough rule: under the ceiling, the exemption wins. Above it, 10% usually 
 
 ## The catch when you sell
 
-The exemption and 10% routes don't deduct depreciation. When you sell, though, the Tax Authority counts the depreciation you could have claimed for the years the apartment was let, as if you had. That lowers your cost basis and raises the betterment tax (mas shevach).
+The exemption and 10% routes don't deduct depreciation. When you sell, though, the Tax Authority counts the depreciation you could have claimed for the years the apartment was rented out, as if you had. That lowers your cost basis and raises the betterment tax (mas shevach).
 
 To show the arithmetic: if the depreciation counted over your years of renting comes to ₪300,000 and the sale is taxed at 25%, the tax on the sale goes up by about ₪75,000. An accountant can work out the real figure for your apartment.
 
@@ -6586,7 +6586,7 @@ The most common one we see is checking the ceiling apartment by apartment. It co
 - Missing the January deadline on the 10% route. Interest and linkage start running.
 - Choosing only by this year's tax. The depreciation counted on a sale can outweigh years of savings.
 - Trying to split one apartment between routes. One apartment, one route, one year.
-- Letting to a business and expecting the exemption. It requires a tenant who lives there.
+- Renting to a business and expecting the exemption. It requires a tenant who lives there.
 
 ## Olim, retirees, urban renewal and multiple apartments
 
@@ -7338,9 +7338,9 @@ The most common one we see is skipping the meter photos on move-in day, and then
 - Calling the private supplier in a power cut. Faults go to the IEC on 103.
 - Signing a commitment without asking for the no-commitment option. The supplier has to offer one.
 
-## Short lets, prepaid meters and solar homes
+## Short-term rentals, prepaid meters and solar homes
 
-- Short lets and furnished rentals: if electricity is included in the rent, the account is the landlord's and only the landlord can switch.
+- Short-term and furnished rentals: if electricity is included in the rent, the account is the landlord's and only the landlord can switch.
 - Prepaid meters: a home with a prepaid meter can't switch to a private supplier.
 - Solar homes: a smart meter is required, and the IEC keeps paying for what you generate.
 
@@ -9518,7 +9518,7 @@ The emergency numbers in Israel are police 100, ambulance 101 (Magen David Adom)
 | 103 | Israel Electric Corporation | Power cuts and electrical faults |
 | 104 | Home Front Command | Civil defense, alerts and guidance in a security situation |
 | 105 | National child online protection hotline | Any harm to minors online, including bullying, sexual abuse and harmful content |
-| 106 | Your municipality's hotline | Water leaks in the street, fallen trees, hazards, rubbish, problems in public spaces |
+| 106 | Your municipality's hotline | Water leaks in the street, fallen trees, hazards, trash, problems in public spaces |
 | 110 | Police call center | Non-emergency matters, such as a question about a traffic ticket |
 | 04-7771900 | National Poison Information Center | Swallowed medicine, cleaning products, plants or other substances |
 
@@ -9526,7 +9526,7 @@ The emergency numbers in Israel are police 100, ambulance 101 (Magen David Adom)
 
 If someone's life is in danger, it's one of three: 100, 101 or 102. When you're not sure which fits, call 101 for anything medical and 100 for everything else. Don't lose time deciding.
 
-The rest of the table is for things that are urgent but not life-threatening. A power cut in the building is 103, not 100. Water gushing from a pipe in the street is 106, your municipality's hotline, which also takes fallen trees, hazards and rubbish. And a routine question for the police, such as a traffic ticket, goes to 110 so that 100 stays free.
+The rest of the table is for things that are urgent but not life-threatening. A power cut in the building is 103, not 100. Water gushing from a pipe in the street is 106, your municipality's hotline, which also takes fallen trees, hazards and trash. And a routine question for the police, such as a traffic ticket, goes to 110 so that 100 stays free.
 
 United Hatzalah (1221) is a volunteer service whose medics are often close by. You can call it as well, but 101 is the national ambulance service.
 

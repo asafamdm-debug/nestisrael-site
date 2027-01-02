@@ -57,15 +57,15 @@
  },
  "guide-electricity": {
   "modified": "2027-01-01",
-  "sha1": "48129f6f57eea5ebddd19a0a1014d2d0bf1addda"
+  "sha1": "9a6c94592abc5ef8ff70f65979bd93ef0a224ca2"
  },
  "guide-emergency": {
   "modified": "2026-12-20",
-  "sha1": "298900b2441ba9b0421096454759bc7becd9ae84"
+  "sha1": "816db994294860150d530a00748c6356bdd157ac"
  },
  "guide-fair-rental-law": {
   "modified": "2026-12-20",
-  "sha1": "a4e294bd1d65bf5d383fc221f76f6090454ee6a6"
+  "sha1": "21bb1a4d59e42a6aef6b68e4e405ae5d4d7ebe54"
  },
  "guide-first-week": {
   "modified": "2026-12-20",
@@ -145,11 +145,11 @@
  },
  "guide-rental-tax": {
   "modified": "2026-12-21",
-  "sha1": "045adbf0bb4a5e1d58c4f8d313e44b09823a7aa7"
+  "sha1": "dd47b304a23fcb6a3509d1256d3c253ce5c6be42"
  },
  "guide-renting": {
   "modified": "2026-12-20",
-  "sha1": "4b85aefaaa8f7e8b49d0463f430cdcc7ac65518f"
+  "sha1": "aa04df3c2cf57ceca260202aa4ea48531b23a0c7"
  },
  "guide-returning": {
   "modified": "2026-12-20",
